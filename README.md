@@ -31,7 +31,7 @@ An exploratory data analysis of City of Minneapolis food inspection records (202
 | `CLAUDE.md` | Standing rules Claude Code reads at the start of every session |
 | `data/raw/` | Files exactly as downloaded; never edited |
 | `data/processed/` | Analysis-ready files written by the scripts |
-| `documentation/` | Proposal, provenance, audit, codebook, wrangling log, prompt log, postmortem |
+| `documentation/` | Proposal, provenance, audit, cleaning plan, codebook, wrangling log, prompt log, postmortem |
 | `scripts/` | Numbered R scripts, run in order by one master script |
 | `output/tables/` | Summary tables |
 | `output/figures/` | Figures for the reports |
