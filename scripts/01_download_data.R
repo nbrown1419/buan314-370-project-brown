@@ -120,6 +120,20 @@ dat <- read_csv(data_path, col_types = cols(.default = col_character()),
 n_rows <- nrow(dat)
 n_cols <- ncol(dat)
 
+# ---- What one row is: checks on ViolationIDNumber and InspectionIDNumber ----
+# Read-only counts used as evidence in data_provenance.md. Nothing is changed.
+vid          <- dat$ViolationIDNumber
+no_viol      <- !is.na(vid) & vid == "-1"
+n_no_viol    <- sum(no_viol)
+n_viol_rows  <- sum(!no_viol & !is.na(vid))
+n_vid_na     <- sum(is.na(vid))
+n_viol_ids   <- length(unique(vid[!no_viol & !is.na(vid)]))
+n_inspect    <- length(unique(dat$InspectionIDNumber))
+insp_no_viol <- unique(dat$InspectionIDNumber[no_viol])
+# inspections that have a -1 row AND also a row with a real violation ID
+n_mixed      <- length(intersect(insp_no_viol, dat$InspectionIDNumber[!no_viol & !is.na(vid)]))
+n_dup_rows   <- sum(duplicated(dat[, setdiff(names(dat), "OBJECTID")]))
+
 # ---- Files placed by hand: size, checksum, rows and columns (read only) ----
 manual_rows <- vapply(manual_files, function(m) {
   p <- file.path(raw_dir, m$file)
@@ -174,6 +188,20 @@ lines <- c(
           commas(n_cols), checked_at),
   sprintf("| Record count reported by the publisher's data service | %s | %s | %s |",
           ifelse(is.na(publisher_count), "not available", commas(publisher_count)), count_url, checked_at),
+  "",
+  "## Row structure of the data file (checked by this script)",
+  "",
+  "| Check on `data/raw/Food_Inspections.csv` | Count |",
+  "|---|---|",
+  sprintf("| Rows | %s |", commas(n_rows)),
+  sprintf("| Rows with `ViolationIDNumber` = -1 | %s |", commas(n_no_viol)),
+  sprintf("| Rows with any other `ViolationIDNumber` | %s |", commas(n_viol_rows)),
+  sprintf("| Rows with `ViolationIDNumber` blank | %s |", commas(n_vid_na)),
+  sprintf("| Distinct `ViolationIDNumber` values among those other rows | %s |", commas(n_viol_ids)),
+  sprintf("| Distinct `InspectionIDNumber` values | %s |", commas(n_inspect)),
+  sprintf("| Distinct inspections that have a -1 row | %s |", commas(length(insp_no_viol))),
+  sprintf("| ...of which also have a row with another `ViolationIDNumber` | %s |", commas(n_mixed)),
+  sprintf("| Rows that exactly repeat another row (ignoring `OBJECTID`) | %s |", commas(n_dup_rows)),
   "",
   "## Files placed in `data/raw/` by hand",
   "",

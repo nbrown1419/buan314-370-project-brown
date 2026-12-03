@@ -24,9 +24,23 @@ _The sections down to the marker line are written by `scripts/01_download_data.R
 
 | Item | Value | Where it comes from | Checked |
 |---|---|---|---|
-| Rows in `Food_Inspections.csv` (not counting the header) | 50,122 | `data/raw/Food_Inspections.csv` | 2026-12-02 21:42:26 CST |
-| Columns in `Food_Inspections.csv` | 38 | `data/raw/Food_Inspections.csv` | 2026-12-02 21:42:26 CST |
-| Record count reported by the publisher's data service | 50,122 | https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Food_Inspections/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json | 2026-12-02 21:42:26 CST |
+| Rows in `Food_Inspections.csv` (not counting the header) | 50,122 | `data/raw/Food_Inspections.csv` | 2026-12-02 21:52:35 CST |
+| Columns in `Food_Inspections.csv` | 38 | `data/raw/Food_Inspections.csv` | 2026-12-02 21:52:35 CST |
+| Record count reported by the publisher's data service | 50,122 | https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Food_Inspections/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json | 2026-12-02 21:52:35 CST |
+
+## Row structure of the data file (checked by this script)
+
+| Check on `data/raw/Food_Inspections.csv` | Count |
+|---|---|
+| Rows | 50,122 |
+| Rows with `ViolationIDNumber` = -1 | 8,130 |
+| Rows with any other `ViolationIDNumber` | 41,992 |
+| Rows with `ViolationIDNumber` blank | 0 |
+| Distinct `ViolationIDNumber` values among those other rows | 39,599 |
+| Distinct `InspectionIDNumber` values | 10,453 |
+| Distinct inspections that have a -1 row | 7,683 |
+| ...of which also have a row with another `ViolationIDNumber` | 5,884 |
+| Rows that exactly repeat another row (ignoring `OBJECTID`) | 2,817 |
 
 ## Files placed in `data/raw/` by hand
 
@@ -47,10 +61,12 @@ These are not downloaded by the script and are not on GitHub.
 
 Every entry quotes or points to its support. **UNVERIFIED** means no supporting statement was found on the publisher's pages; it is left for the analyst to settle.
 
-Sources read on 2026-12-02:
+Sources read on 2026-12-02 ([H] and [P] added on the same day in a second pass):
 
 - **[L]** Landing page: https://www.minneapolismn.gov/business-services/business-assistance/run/food-safety/health-inspection-reports/bulk/
 - **[D]** Data dictionary: `data/raw/Bulk-data-field-descriptions.pdf` ("Bulk data field descriptions", 2 pages)
+- **[H]** Health Inspection Report page, which the dictionary points to: https://www.minneapolismn.gov/business-services/business-assistance/run/food-safety/health-inspection-reports/ (page shows "Last updated on November 3, 2026")
+- **[P]** City of Minneapolis Open Data Policy, linked from the open data portal's footer: https://www.minneapolismn.gov/government/charter-and-code-of-ordinances/city-policies/open-data-policy/
 - **[O]** Open-data record for the data set, as served to the open data page https://opendata.minneapolismn.gov/datasets/food-inspections (read through https://opendata.minneapolismn.gov/api/v3/datasets/4eea8bf452e34f8c9d9ac07c54c0b4ab_0 and https://www.arcgis.com/sharing/rest/content/items/4eea8bf452e34f8c9d9ac07c54c0b4ab?f=json)
 
 ### 1. Source and publisher
@@ -76,7 +92,6 @@ See **Sources** and **Files in `data/raw/`** above (written by the script): exac
 | Record count the publisher reported at download: 50,122 | [O] `recordCount`: 50122 (also in **Shape of the data file** above) |
 | Data dictionary version: September 2024 | [D] footer, both pages: "Last updated September 2024" |
 | Landing page version: February 6, 2025 | [L] "Last updated on February 6, 2025" |
-| No release number or named vintage | UNVERIFIED: none found on [L], [D] or [O] |
 
 ### 4. License and citation
 
@@ -85,7 +100,7 @@ See **Sources** and **Files in `data/raw/`** above (written by the script): exac
 | License: Creative Commons CC0 1.0 (public domain dedication) | [O] `structuredLicense`: "Public Domain Dedication", type "CC0-1.0", https://creativecommons.org/publicdomain/zero/1.0 |
 | Terms of use, quoted | [O] `licenseInfo`, "Access and Use Constraints": "To the extent possible under law, City of Minneapolis has waived all copyright and related or neighboring rights to Open Data." |
 | Disclaimer, quoted | [O] `licenseInfo`: "The City of Minneapolis does not warrant or guarantee that the Geographic Information Systems (GIS) data or maps are complete, current, or accurate." |
-| Citation the publisher asks for | **UNVERIFIED**: no requested citation found on [L], [D] or [O] |
+| Citation the publisher asks for | **UNVERIFIED**: no requested citation found on [L], [D], [H], [P] or [O]. The portal's footer links only to the CC0 license and [P]; its "Terms of Use" menu item has no address. |
 
 **Suggested citation.** The publisher gives no preferred form (see UNVERIFIED above). The draft below uses only facts recorded in this file. It is not the publisher's wording.
 
@@ -107,12 +122,16 @@ See **Files in `data/raw/`**, **Shape of the data file** and **Files placed in `
 
 | What is recorded | Support |
 |---|---|
-| What one row is | **UNVERIFIED**: the publisher does not state it. The nearest pointer is [D] `ViolationIDNumber`: "Unique identification number for the instance of the individual violation". (CLAUDE.md records the analyst's approved reading: one row per violation.) |
+| What one row is | **UNVERIFIED**: the publisher does not state it. The nearest pointer is [D] `ViolationIDNumber`: "Unique identification number for the instance of the individual violation". The script's checks (see **Row structure of the data file** above) do not settle it: 41,992 rows carry a violation ID but only 39,599 distinct IDs; 8,130 rows carry `ViolationIDNumber` = -1, spread over 7,683 inspections, 5,884 of which also have rows with other violation IDs; 2,817 rows exactly repeat another row. The meaning of -1 is UNDOCUMENTED. (CLAUDE.md records the analyst's approved reading: one row per violation.) |
 | Period: the current year and the 3 previous years | [D] p. 2: "Routine and follow-up inspections are included for the current year and 3 previous years." |
 | Place: Minneapolis | [D] p. 2: "food businesses inspected by the Minneapolis Health Department" |
 | Population: currently active food businesses; routine and follow-up inspections | [D] p. 2: "inspections at currently active food businesses"; "Routine and follow-up inspections are included" |
 | Facility types included | [D] `FacilityCategory`: "Restaurant" includes bars, coffee shops and prepared-food departments; "Grocery" and "Institution" are also defined |
-| How the publisher collected it | Partly **UNVERIFIED**: the records come from Health Department inspections ([D] p. 2, above), but no page describes how inspection results are recorded or compiled into the data set |
+| Records come from on-site inspections by Health Department inspectors | [H]: "Health inspection reports describe what the health inspector saw at an inspection." |
+| Inspections are unannounced | [H]: "Health inspections are unannounced." |
+| What inspectors check | [H]: "Health Inspectors check how food is received, stored, prepared and cooked." |
+| How violations and scores are assigned | [H]: "Any practices that do not meet Minnesota Food Code or Minneapolis food ordinances are reported as violations." and "Violation points are subtracted from 100 to determine the final score for a business." |
+| When routine and follow-up inspections happen | [H]: "Businesses have a routine inspection every 12, 18 or 24 months." and "A follow-up inspection is done if a business scored 91 points or lower on their most recent inspection." |
 
 ### 8. Known limits
 
@@ -127,4 +146,8 @@ See **Files in `data/raw/`**, **Shape of the data file** and **Files placed in `
 | Columns `X` and `Y` are in the file but not in the dictionary | Comparison of the file's 38 column names with [D]'s 36 field names. The meaning of `X` and `Y` is UNDOCUMENTED. |
 | The dictionary spells `DateofInspection`; the file's column is `DateOfInspection` (capital O) | Same comparison: [D] p. 1 field list vs. the file's header row |
 | The dictionary describes `Latitude` as "X coordinate of the parcel" and `Longitude` as "Y coordinate of the parcel" | [D] p. 2, quoted as written |
-| Who else might be missing, or changes in definitions other than the score | **UNVERIFIED**: nothing further found on [L], [D] or [O] |
+| Breweries, nursing homes and care centers, and hospitals are not included | [H]: "These businesses are inspected by state agencies. They are not inspected by the Minneapolis Health Department." |
+| The most recent inspections may not appear yet | [H]: "Health inspection reports are posted within seven business days of the inspection." |
+| Follow-ups above a score of 91 are at the inspector's discretion | [H]: "health inspectors have the discretion to do a follow-up inspection on significant issues." |
+| The City's portal-wide disclaimer also applies | [P] section V: "The City does not warrant or guarantee the completeness, accuracy, content or fitness for any particular purpose" |
+| Other gaps or definition changes | None stated beyond the items above on [L], [D], [H], [P] or [O] (all read on 2026-12-02) |
