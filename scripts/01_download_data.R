@@ -38,6 +38,16 @@ sources <- list(
 )
 
 # ---- Helpers ----
+# Files the analyst placed in data/raw/ by hand. The script never downloads,
+# changes or deletes these; it only records their size, checksum and shape.
+# They are kept off GitHub (see .gitignore) because they contain InspectorComments.
+manual_files <- list(
+  list(file   = "Food_Inspections_2026-12-01_desktop.csv",
+       origin = "Earlier copy of `Food_Inspections.csv` the analyst saved on their computer (file dated 2026-12-01 21:41:24 CST); where and how it was downloaded was not recorded.",
+       placed = "2026-12-02 21:38:51 CST",
+       steps  = "Copied unchanged from the analyst's Desktop folder into `data/raw/`, renamed with its date so it does not replace the script's download, then made read-only.")
+)
+
 now_text <- function() format(Sys.time(), "%Y-%m-%d %H:%M:%S %Z", tz = "America/Chicago")
 sha256   <- function(path) digest(file = path, algo = "sha256")
 commas   <- function(x) format(x, big.mark = ",", scientific = FALSE)
@@ -110,6 +120,18 @@ dat <- read_csv(data_path, col_types = cols(.default = col_character()),
 n_rows <- nrow(dat)
 n_cols <- ncol(dat)
 
+# ---- Files placed by hand: size, checksum, rows and columns (read only) ----
+manual_rows <- vapply(manual_files, function(m) {
+  p <- file.path(raw_dir, m$file)
+  if (!file.exists(p)) {
+    return(sprintf("| `%s` | %s | not on this computer | | | | %s |", m$file, m$placed, m$origin))
+  }
+  d <- read_csv(p, col_types = cols(.default = col_character()),
+                progress = FALSE, show_col_types = FALSE)
+  sprintf("| `%s` | %s | %s | `%s` | %s | %s | %s |", m$file, m$placed,
+          commas(file.size(p)), sha256(p), commas(nrow(d)), ncol(d), m$origin)
+}, character(1))
+
 # ---- Record count the publisher's data service reports right now ----
 publisher_count <- tryCatch(fromJSON(count_url)$count, error = function(e) NA)
 checked_at      <- now_text()
@@ -153,9 +175,18 @@ lines <- c(
   sprintf("| Record count reported by the publisher's data service | %s | %s | %s |",
           ifelse(is.na(publisher_count), "not available", commas(publisher_count)), count_url, checked_at),
   "",
+  "## Files placed in `data/raw/` by hand",
+  "",
+  "These are not downloaded by the script and are not on GitHub.",
+  "",
+  "| File | Placed (date and time) | Size (bytes) | SHA-256 checksum | Rows | Columns | Origin |",
+  "|---|---|---|---|---|---|---|",
+  manual_rows,
+  "",
   "## Manual steps",
   "",
-  "None. Both files are downloaded by this script; the site needs no click-through or sign-in."
+  "- The two downloaded files need no manual steps: the site needs no click-through or sign-in.",
+  vapply(manual_files, function(m) sprintf("- `%s`: %s", m$file, m$steps), character(1))
 )
 writeLines(lines, provenance_path)
 

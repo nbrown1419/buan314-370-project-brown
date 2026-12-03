@@ -24,10 +24,19 @@ _Written by `scripts/01_download_data.R`. Do not edit by hand; rerun the script.
 
 | Item | Value | Where it comes from | Checked |
 |---|---|---|---|
-| Rows in `Food_Inspections.csv` (not counting the header) | 50,122 | `data/raw/Food_Inspections.csv` | 2026-12-02 21:34:21 CST |
-| Columns in `Food_Inspections.csv` | 38 | `data/raw/Food_Inspections.csv` | 2026-12-02 21:34:21 CST |
-| Record count reported by the publisher's data service | 50,122 | https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Food_Inspections/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json | 2026-12-02 21:34:21 CST |
+| Rows in `Food_Inspections.csv` (not counting the header) | 50,122 | `data/raw/Food_Inspections.csv` | 2026-12-02 21:39:07 CST |
+| Columns in `Food_Inspections.csv` | 38 | `data/raw/Food_Inspections.csv` | 2026-12-02 21:39:07 CST |
+| Record count reported by the publisher's data service | 50,122 | https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Food_Inspections/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json | 2026-12-02 21:39:07 CST |
+
+## Files placed in `data/raw/` by hand
+
+These are not downloaded by the script and are not on GitHub.
+
+| File | Placed (date and time) | Size (bytes) | SHA-256 checksum | Rows | Columns | Origin |
+|---|---|---|---|---|---|---|
+| `Food_Inspections_2026-12-01_desktop.csv` | 2026-12-02 21:38:51 CST | 29,279,876 | `7dea3dd9d7996c5fcbe99f00252e392487ba6fc4ca762878ebab64b50e4ba0d0` | 50,122 | 38 | Earlier copy of `Food_Inspections.csv` the analyst saved on their computer (file dated 2026-12-01 21:41:24 CST); where and how it was downloaded was not recorded. |
 
 ## Manual steps
 
-None. Both files are downloaded by this script; the site needs no click-through or sign-in.
+- The two downloaded files need no manual steps: the site needs no click-through or sign-in.
+- `Food_Inspections_2026-12-01_desktop.csv`: Copied unchanged from the analyst's Desktop folder into `data/raw/`, renamed with its date so it does not replace the script's download, then made read-only.

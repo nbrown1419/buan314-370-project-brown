@@ -69,3 +69,4 @@ id_ed25519*
 # The food inspection CSV contains InspectorComments (staff first names and
 # contact details). scripts/01_download_data.R downloads it again on any computer.
 data/raw/Food_Inspections.csv
+data/raw/Food_Inspections_*.csv
