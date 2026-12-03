@@ -1,172 +1,164 @@
 # 01_download_data.R
-# Downloads the Minneapolis food inspection data and its data dictionary into
-# data/raw/ under their original names, then writes documentation/data_provenance.md.
+# Downloads the Minneapolis food inspection data file and its data dictionary into
+# data/raw/ under their original names, then writes documentation/data_provenance.md
+# (addresses, date and time, size, SHA-256 checksum, rows and columns).
 #
-# Rules followed:
-# - Files in data/raw/ are never edited or overwritten.
-# - If a file is already in data/raw/ and its SHA-256 checksum matches the one
-#   recorded in data_provenance.md, it is not downloaded again.
-# - No passwords or keys: both addresses are public.
+# Rules this script follows:
+#   - A file in data/raw/ is never edited or overwritten.
+#   - If a file is already in data/raw/ with the checksum recorded in
+#     data_provenance.md, it is not downloaded again.
+#   - Both addresses are public: no passwords or keys.
 #
-# Run from the project root (the folder holding the .Rproj file).
+# Run from the project root (the folder holding the .Rproj file),
+# normally through scripts/00_run_all.R.
 
 suppressPackageStartupMessages({
   library(curl)
   library(digest)
-  library(readr)
   library(jsonlite)
+  library(readr)
 })
 
 raw_dir         <- file.path("data", "raw")
 provenance_path <- file.path("documentation", "data_provenance.md")
 
-landing_page <- "https://www.minneapolismn.gov/business-services/business-assistance/run/food-safety/health-inspection-reports/bulk/"
-open_data_page <- "https://opendata.minneapolismn.gov/datasets/food-inspections/explore"
+# ---- Addresses ----
+landing_page    <- "https://www.minneapolismn.gov/business-services/business-assistance/run/food-safety/health-inspection-reports/bulk/"
+open_data_page  <- "https://opendata.minneapolismn.gov/datasets/food-inspections/explore"
 feature_service <- "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Food_Inspections/FeatureServer/0"
+count_url       <- paste0(feature_service, "/query?where=1%3D1&returnCountOnly=true&f=json")
 
 sources <- list(
-  list(
-    item = "Data file",
-    file = "Food_Inspections.csv",
-    url  = "https://opendata.minneapolismn.gov/api/download/v1/items/4eea8bf452e34f8c9d9ac07c54c0b4ab/csv?layers=0"
-  ),
-  list(
-    item = "Data dictionary",
-    file = "Bulk-data-field-descriptions.pdf",
-    url  = "https://www.minneapolismn.gov/media/-www-content-assets/documents/Bulk-data-field-descriptions.pdf"
-  )
+  list(item = "Data file",
+       file = "Food_Inspections.csv",
+       url  = "https://opendata.minneapolismn.gov/api/download/v1/items/4eea8bf452e34f8c9d9ac07c54c0b4ab/csv?layers=0"),
+  list(item = "Data dictionary",
+       file = "Bulk-data-field-descriptions.pdf",
+       url  = "https://www.minneapolismn.gov/media/-www-content-assets/documents/Bulk-data-field-descriptions.pdf")
 )
 
+# ---- Helpers ----
 now_text <- function() format(Sys.time(), "%Y-%m-%d %H:%M:%S %Z", tz = "America/Chicago")
 sha256   <- function(path) digest(file = path, algo = "sha256")
+commas   <- function(x) format(x, big.mark = ",", scientific = FALSE)
 
-# ---- Read what was recorded before (so a skipped file keeps its original details) ----
-read_previous <- function(path) {
+# Read the file table from an earlier run, so a file that is kept keeps the
+# download time and checksum recorded when it was first downloaded.
+read_recorded <- function(path) {
   if (!file.exists(path)) return(list())
-  lines <- readLines(path, warn = FALSE)
-  rows  <- grep("^\\| `[^`]+` \\|", lines, value = TRUE)
-  out <- list()
+  rows <- grep("^\\| `[^`]+` \\|", readLines(path, warn = FALSE), value = TRUE)
+  out  <- list()
   for (r in rows) {
-    cells <- trimws(strsplit(sub("^\\|", "", sub("\\|$", "", r)), "\\|")[[1]])
-    name  <- gsub("`", "", cells[1])
-    out[[name]] <- list(downloaded = cells[2], bytes = cells[3],
-                        sha256 = gsub("`", "", cells[4]))
+    cells <- trimws(strsplit(gsub("^\\||\\|$", "", r), "\\|")[[1]])
+    if (length(cells) < 4) next
+    out[[gsub("`", "", cells[1])]] <- list(downloaded = cells[2],
+                                           bytes      = cells[3],
+                                           sha256     = gsub("`", "", cells[4]))
   }
   out
 }
-previous <- read_previous(provenance_path)
 
-# ---- Download one file to a temporary location, retrying while the server prepares it ----
+# Download to a temporary file. The open-data site sometimes answers with a short
+# JSON "still preparing" message instead of the CSV; wait and try again if so.
 fetch <- function(url, dest) {
   for (attempt in 1:10) {
-    res <- curl_fetch_disk(url, dest, handle = new_handle(followlocation = TRUE))
-    if (res$status_code == 200) {
-      # A JSON reply starting with "{" means the server is still preparing the file
-      first <- readBin(dest, "raw", 1)
-      if (length(first) == 1 && first != charToRaw("{")) return(invisible(res))
-    }
-    message("  Server not ready (status ", res$status_code, "), waiting 15 seconds...")
+    res   <- curl_fetch_disk(url, dest, handle = new_handle(followlocation = TRUE))
+    first <- readBin(dest, "raw", 1)
+    if (res$status_code == 200 && length(first) == 1 && first != charToRaw("{")) return(invisible(TRUE))
+    message("  Server not ready (status ", res$status_code, "); waiting 15 seconds...")
     Sys.sleep(15)
   }
   stop("Download failed after 10 attempts: ", url)
 }
 
+# ---- Download (or keep) each file ----
 dir.create(raw_dir, showWarnings = FALSE, recursive = TRUE)
-records <- list()
+recorded <- read_recorded(provenance_path)
+files    <- list()
 
 for (s in sources) {
   dest <- file.path(raw_dir, s$file)
-  prev <- previous[[s$file]]
+  rec  <- recorded[[s$file]]
 
   if (file.exists(dest)) {
-    current <- sha256(dest)
-    if (!is.null(prev) && identical(current, prev$sha256)) {
-      message(s$file, ": already present with the recorded checksum; not downloaded again.")
-      records[[s$file]] <- c(s, prev, status = "kept (checksum matches)")
+    if (!is.null(rec) && identical(sha256(dest), rec$sha256)) {
+      message(s$file, ": already in data/raw/ with the recorded checksum; not downloaded again.")
+      files[[s$file]] <- c(s, rec, status = "kept (checksum matches)")
       next
     }
-    stop(s$file, " is already in data/raw/ but its checksum does not match the recorded one. ",
-         "Raw files are never overwritten, so the script stops here. Ask the analyst what to do.")
+    stop(s$file, " is already in data/raw/ but its checksum does not match the recorded one ",
+         "(or none is recorded). Raw files are never overwritten, so the script stops here.")
   }
 
   message(s$file, ": downloading...")
-  tmp <- tempfile(fileext = paste0(".", tools::file_ext(s$file)))
+  tmp <- tempfile()
   fetch(s$url, tmp)
   stamp <- now_text()
-  ok <- file.copy(tmp, dest, overwrite = FALSE)
+  if (!file.copy(tmp, dest, overwrite = FALSE)) stop("Could not save ", dest)
   unlink(tmp)
-  if (!ok) stop("Could not save ", dest)
-  Sys.chmod(dest, mode = "0444")   # make the raw file read-only
-  records[[s$file]] <- c(s, list(downloaded = stamp,
-                                 bytes = format(file.size(dest), big.mark = ",", scientific = FALSE),
-                                 sha256 = sha256(dest)),
-                         status = "downloaded")
-  if (!is.null(prev) && !identical(records[[s$file]]$sha256, prev$sha256)) {
-    message("  Note: this copy differs from the one recorded before (the publisher has updated it).")
-  }
+  Sys.chmod(dest, mode = "0444")   # read-only, so it cannot be edited by accident
+  files[[s$file]] <- c(s, list(downloaded = stamp,
+                               bytes      = commas(file.size(dest)),
+                               sha256     = sha256(dest)),
+                       status = "downloaded")
 }
 
-# ---- Rows and columns of the data file (read only, nothing changed) ----
-data_file <- file.path(raw_dir, "Food_Inspections.csv")
-dat <- read_csv(data_file, col_types = cols(.default = col_character()),
+# ---- Rows and columns of the data file (read only; nothing is changed) ----
+data_path <- file.path(raw_dir, "Food_Inspections.csv")
+dat <- read_csv(data_path, col_types = cols(.default = col_character()),
                 progress = FALSE, show_col_types = FALSE)
 n_rows <- nrow(dat)
 n_cols <- ncol(dat)
 
-# ---- Record count reported by the publisher's data service, at the time of this run ----
-publisher_count <- tryCatch(
-  fromJSON(paste0(feature_service, "/query?where=1%3D1&returnCountOnly=true&f=json"))$count,
-  error = function(e) NA
-)
-count_checked <- now_text()
+# ---- Record count the publisher's data service reports right now ----
+publisher_count <- tryCatch(fromJSON(count_url)$count, error = function(e) NA)
+checked_at      <- now_text()
 
 # ---- Write documentation/data_provenance.md ----
-fmt <- function(x) format(x, big.mark = ",", scientific = FALSE)
+csv <- files[["Food_Inspections.csv"]]
+pdf <- files[["Bulk-data-field-descriptions.pdf"]]
+
 lines <- c(
   "# Data Provenance",
   "",
-  "_This file is written by `scripts/01_download_data.R`. Do not edit by hand._",
+  "_Written by `scripts/01_download_data.R`. Do not edit by hand; rerun the script._",
   "",
   "## Sources",
   "",
-  "| Item | Detail | Source (URL) | Date accessed |",
+  "| Item | Detail | Address | Date accessed |",
   "|---|---|---|---|",
-  sprintf("| Dataset | Bulk Health Inspections Data (Food Inspections) | %s | %s |",
-          landing_page, records[["Food_Inspections.csv"]]$downloaded),
+  "| Dataset | Bulk Health Inspections Data (Food Inspections) | | |",
   "| Publisher | Environmental Health division, Minneapolis Health Department | | |",
-  sprintf("| Open data page | Interactive table the landing page embeds | %s | %s |",
-          open_data_page, records[["Food_Inspections.csv"]]$downloaded),
-  sprintf("| Data file | `Food_Inspections.csv` | %s | %s |",
-          sources[[1]]$url, records[["Food_Inspections.csv"]]$downloaded),
-  sprintf("| Data dictionary | `Bulk-data-field-descriptions.pdf` (\"Bulk data field descriptions\") | %s | %s |",
-          sources[[2]]$url, records[["Bulk-data-field-descriptions.pdf"]]$downloaded),
+  sprintf("| Landing page | Publisher's page for the bulk data | %s | %s |", landing_page, csv$downloaded),
+  sprintf("| Open data page | Table the landing page links to | %s | %s |", open_data_page, csv$downloaded),
+  sprintf("| Data file | `%s` | %s | %s |", csv$file, csv$url, csv$downloaded),
+  sprintf("| Data dictionary | `%s` (\"Bulk data field descriptions\") | %s | %s |", pdf$file, pdf$url, pdf$downloaded),
   "",
   "## Files in `data/raw/`",
   "",
-  "| File | Downloaded (date and time) | Size (bytes) | SHA-256 checksum | Last run |",
+  "| File | Downloaded (date and time) | Size (bytes) | SHA-256 checksum | This run |",
   "|---|---|---|---|---|",
-  vapply(records, function(r) sprintf("| `%s` | %s | %s | `%s` | %s |",
-                                      r$file, r$downloaded, r$bytes, r$sha256, r$status),
+  vapply(files, function(f) sprintf("| `%s` | %s | %s | `%s` | %s |",
+                                    f$file, f$downloaded, f$bytes, f$sha256, f$status),
          character(1)),
   "",
   "## Shape of the data file",
   "",
-  "| Item | Detail | Source (URL) | Date accessed |",
+  "| Item | Value | Where it comes from | Checked |",
   "|---|---|---|---|",
-  sprintf("| Rows in `Food_Inspections.csv` (excluding header) | %s | data/raw/Food_Inspections.csv | %s |",
-          fmt(n_rows), count_checked),
-  sprintf("| Columns in `Food_Inspections.csv` | %s | data/raw/Food_Inspections.csv | %s |",
-          fmt(n_cols), count_checked),
-  sprintf("| Record count reported by the publisher's data service | %s | %s/query?where=1%%3D1&returnCountOnly=true&f=json | %s |",
-          ifelse(is.na(publisher_count), "not available", fmt(publisher_count)),
-          feature_service, count_checked),
+  sprintf("| Rows in `Food_Inspections.csv` (not counting the header) | %s | `data/raw/Food_Inspections.csv` | %s |",
+          commas(n_rows), checked_at),
+  sprintf("| Columns in `Food_Inspections.csv` | %s | `data/raw/Food_Inspections.csv` | %s |",
+          commas(n_cols), checked_at),
+  sprintf("| Record count reported by the publisher's data service | %s | %s | %s |",
+          ifelse(is.na(publisher_count), "not available", commas(publisher_count)), count_url, checked_at),
   "",
   "## Manual steps",
   "",
-  "None. Both files are downloaded by the script; no click-through or sign-in is needed."
+  "None. Both files are downloaded by this script; the site needs no click-through or sign-in."
 )
 writeLines(lines, provenance_path)
 
-message("Rows: ", fmt(n_rows), "  Columns: ", n_cols,
-        "  Publisher's count: ", ifelse(is.na(publisher_count), "n/a", fmt(publisher_count)))
+message("Rows: ", commas(n_rows), " | Columns: ", n_cols,
+        " | Publisher's count: ", ifelse(is.na(publisher_count), "not available", commas(publisher_count)))
 message("Wrote ", provenance_path)

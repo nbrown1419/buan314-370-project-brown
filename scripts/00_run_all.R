@@ -1,6 +1,7 @@
 # 00_run_all.R
 # Master script: runs every numbered script in order.
-# Open "BUAN-314 Final Project.Rproj" in RStudio, then run: source("scripts/00_run_all.R")
+# Open "BUAN-314 Final Project.Rproj" in RStudio, then run:
+#   source("scripts/00_run_all.R")
 
 scripts <- c(
   "scripts/01_download_data.R"

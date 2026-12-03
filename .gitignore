@@ -64,3 +64,8 @@ id_ed25519*
 *.gz
 *.7z
 *.tar
+
+# ---- Raw data kept off the public repository ----
+# The food inspection CSV contains InspectorComments (staff first names and
+# contact details). scripts/01_download_data.R downloads it again on any computer.
+data/raw/Food_Inspections.csv
