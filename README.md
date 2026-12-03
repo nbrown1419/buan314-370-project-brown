@@ -21,7 +21,7 @@ An exploratory data analysis of City of Minneapolis food inspection records (202
 
 1. Install R and RStudio.
 2. Open `BUAN-314 Final Project.Rproj` in RStudio.
-3. Run the master script: `source("scripts/00_run_all.R")` *(not written yet)*.
+3. Run the master script: `source("scripts/00_run_all.R")`.
 4. The master script downloads the raw data into `data/raw/`, runs the numbered scripts in order, and writes results to `data/processed/`, `output/tables/` and `output/figures/`.
 
 ## Folder guide
