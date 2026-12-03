@@ -1,6 +1,6 @@
 # Data Provenance
 
-_Written by `scripts/01_download_data.R`. Do not edit by hand; rerun the script._
+_The sections down to the marker line are written by `scripts/01_download_data.R`; rerun the script rather than editing them. The sections after the marker are written by hand and kept by the script._
 
 ## Sources
 
@@ -24,9 +24,9 @@ _Written by `scripts/01_download_data.R`. Do not edit by hand; rerun the script.
 
 | Item | Value | Where it comes from | Checked |
 |---|---|---|---|
-| Rows in `Food_Inspections.csv` (not counting the header) | 50,122 | `data/raw/Food_Inspections.csv` | 2026-12-02 21:39:07 CST |
-| Columns in `Food_Inspections.csv` | 38 | `data/raw/Food_Inspections.csv` | 2026-12-02 21:39:07 CST |
-| Record count reported by the publisher's data service | 50,122 | https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Food_Inspections/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json | 2026-12-02 21:39:07 CST |
+| Rows in `Food_Inspections.csv` (not counting the header) | 50,122 | `data/raw/Food_Inspections.csv` | 2026-12-02 21:42:26 CST |
+| Columns in `Food_Inspections.csv` | 38 | `data/raw/Food_Inspections.csv` | 2026-12-02 21:42:26 CST |
+| Record count reported by the publisher's data service | 50,122 | https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Food_Inspections/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json | 2026-12-02 21:42:26 CST |
 
 ## Files placed in `data/raw/` by hand
 
@@ -40,3 +40,91 @@ These are not downloaded by the script and are not on GitHub.
 
 - The two downloaded files need no manual steps: the site needs no click-through or sign-in.
 - `Food_Inspections_2026-12-01_desktop.csv`: Copied unchanged from the analyst's Desktop folder into `data/raw/`, renamed with its date so it does not replace the script's download, then made read-only.
+
+<!-- HAND-WRITTEN BELOW THIS LINE: the script keeps everything from here down unchanged -->
+
+## Course provenance fields
+
+Every entry quotes or points to its support. **UNVERIFIED** means no supporting statement was found on the publisher's pages; it is left for the analyst to settle.
+
+Sources read on 2026-12-02:
+
+- **[L]** Landing page: https://www.minneapolismn.gov/business-services/business-assistance/run/food-safety/health-inspection-reports/bulk/
+- **[D]** Data dictionary: `data/raw/Bulk-data-field-descriptions.pdf` ("Bulk data field descriptions", 2 pages)
+- **[O]** Open-data record for the data set, as served to the open data page https://opendata.minneapolismn.gov/datasets/food-inspections (read through https://opendata.minneapolismn.gov/api/v3/datasets/4eea8bf452e34f8c9d9ac07c54c0b4ab_0 and https://www.arcgis.com/sharing/rest/content/items/4eea8bf452e34f8c9d9ac07c54c0b4ab?f=json)
+
+### 1. Source and publisher
+
+| What is recorded | Support |
+|---|---|
+| Data set name on the landing page: "Bulk health inspection data" | [L] page heading: "Bulk health inspection data" |
+| Data set name on the open data portal: "Food Inspections" (service name `Food_Inspections`, summary "Minneapolis Food Inspections") | [O] fields `name`, `title`, `snippet` |
+| Collected by the Minneapolis Health Department | [D] p. 2: "inspections at currently active food businesses inspected by the Minneapolis Health Department" |
+| Published by Environmental Health, Minneapolis Health Department | [L] "Contact us" block: "Environmental Health / Minneapolis Health Department"; [D] letterhead: "Minneapolis Health Department / Environmental Health" |
+| Hosted on the City's open data portal, owner account City of Minneapolis, source listed as "MapIT Minneapolis" | [O] fields `owner`: "City_of_Minneapolis"; `source`: "MapIT Minneapolis" |
+
+### 2. Address and date
+
+See **Sources** and **Files in `data/raw/`** above (written by the script): exact page and file addresses, and the download date and time of each file.
+
+### 3. Version
+
+| What is recorded | Support |
+|---|---|
+| Data last updated by the publisher: 2026-11-27 08:05 UTC (2026-11-27 02:05 CST), before our download on 2026-12-02 | [O] `modified` = 1795766701675, which the record says comes from `layer.editingInfo.lastEditDate` |
+| Refresh schedule: weekly | [O] description: "The data set is refreshed on a weekly basis on Fridays at 2:45 AM." |
+| Record count the publisher reported at download: 50,122 | [O] `recordCount`: 50122 (also in **Shape of the data file** above) |
+| Data dictionary version: September 2024 | [D] footer, both pages: "Last updated September 2024" |
+| Landing page version: February 6, 2025 | [L] "Last updated on February 6, 2025" |
+| No release number or named vintage | UNVERIFIED: none found on [L], [D] or [O] |
+
+### 4. License and citation
+
+| What is recorded | Support |
+|---|---|
+| License: Creative Commons CC0 1.0 (public domain dedication) | [O] `structuredLicense`: "Public Domain Dedication", type "CC0-1.0", https://creativecommons.org/publicdomain/zero/1.0 |
+| Terms of use, quoted | [O] `licenseInfo`, "Access and Use Constraints": "To the extent possible under law, City of Minneapolis has waived all copyright and related or neighboring rights to Open Data." |
+| Disclaimer, quoted | [O] `licenseInfo`: "The City of Minneapolis does not warrant or guarantee that the Geographic Information Systems (GIS) data or maps are complete, current, or accurate." |
+| Citation the publisher asks for | **UNVERIFIED**: no requested citation found on [L], [D] or [O] |
+
+**Suggested citation.** The publisher gives no preferred form (see UNVERIFIED above). The draft below uses only facts recorded in this file. It is not the publisher's wording.
+
+> Minneapolis Health Department, Environmental Health. *Food Inspections* (Bulk health inspection data) [data set]. City of Minneapolis open data portal. Last updated November 27, 2026. https://opendata.minneapolismn.gov/datasets/food-inspections. Downloaded December 2, 2026. License: CC0 1.0.
+
+### 5. How obtained
+
+| What is recorded | Support |
+|---|---|
+| Scripted download of `Food_Inspections.csv` and `Bulk-data-field-descriptions.pdf` by `scripts/01_download_data.R`; no click-through or sign-in | The script's addresses are the file links reached from [L] ("Download bulk data" and "Bulk data field descriptions") |
+| `Food_Inspections_2026-12-01_desktop.csv` placed by hand | See **Manual steps** above. How the analyst originally downloaded it is **UNVERIFIED**. |
+| The downloadable file can lag the portal | [O] description: "Sometimes the downloadable file does not reflect the updates to the data in the portal." |
+
+### 6. File facts
+
+See **Files in `data/raw/`**, **Shape of the data file** and **Files placed in `data/raw/` by hand** above: file name, size, SHA-256 checksum, rows (50,122) and columns (38), written by the script.
+
+### 7. What it covers
+
+| What is recorded | Support |
+|---|---|
+| What one row is | **UNVERIFIED**: the publisher does not state it. The nearest pointer is [D] `ViolationIDNumber`: "Unique identification number for the instance of the individual violation". (CLAUDE.md records the analyst's approved reading: one row per violation.) |
+| Period: the current year and the 3 previous years | [D] p. 2: "Routine and follow-up inspections are included for the current year and 3 previous years." |
+| Place: Minneapolis | [D] p. 2: "food businesses inspected by the Minneapolis Health Department" |
+| Population: currently active food businesses; routine and follow-up inspections | [D] p. 2: "inspections at currently active food businesses"; "Routine and follow-up inspections are included" |
+| Facility types included | [D] `FacilityCategory`: "Restaurant" includes bars, coffee shops and prepared-food departments; "Grocery" and "Institution" are also defined |
+| How the publisher collected it | Partly **UNVERIFIED**: the records come from Health Department inspections ([D] p. 2, above), but no page describes how inspection results are recorded or compiled into the data set |
+
+### 8. Known limits
+
+| What is recorded | Support |
+|---|---|
+| Businesses that are no longer active are not included | [D] p. 2: "contains data for inspections at currently active food businesses" |
+| Only routine and follow-up inspections; other inspection types are not stated as included | [D] p. 2: "Routine and follow-up inspections are included" |
+| The scoring method changed over time; scores are recalculated with the current method | [D] `InspectionScore`: "Over the date range contained in this data set, the method for calculating "Inspection Score" has changed." |
+| Risk level reflects food preparation, not past inspection results | [D] `RiskLevel`: "is not determined through previous performance on inspections" |
+| The download can lag the portal by up to about 30 minutes after a refresh | [O] description: "After a delay (duration has been variable; up to 30 minutes), the file will be updated on the server" |
+| No guarantee of completeness, currency or accuracy | [O] `licenseInfo` disclaimer (quoted in section 4) |
+| Columns `X` and `Y` are in the file but not in the dictionary | Comparison of the file's 38 column names with [D]'s 36 field names. The meaning of `X` and `Y` is UNDOCUMENTED. |
+| The dictionary spells `DateofInspection`; the file's column is `DateOfInspection` (capital O) | Same comparison: [D] p. 1 field list vs. the file's header row |
+| The dictionary describes `Latitude` as "X coordinate of the parcel" and `Longitude` as "Y coordinate of the parcel" | [D] p. 2, quoted as written |
+| Who else might be missing, or changes in definitions other than the score | **UNVERIFIED**: nothing further found on [L], [D] or [O] |

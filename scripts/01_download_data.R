@@ -143,7 +143,7 @@ pdf <- files[["Bulk-data-field-descriptions.pdf"]]
 lines <- c(
   "# Data Provenance",
   "",
-  "_Written by `scripts/01_download_data.R`. Do not edit by hand; rerun the script._",
+  "_The sections down to the marker line are written by `scripts/01_download_data.R`; rerun the script rather than editing them. The sections after the marker are written by hand and kept by the script._",
   "",
   "## Sources",
   "",
@@ -188,7 +188,17 @@ lines <- c(
   "- The two downloaded files need no manual steps: the site needs no click-through or sign-in.",
   vapply(manual_files, function(m) sprintf("- `%s`: %s", m$file, m$steps), character(1))
 )
-writeLines(lines, provenance_path)
+# Keep the hand-written part of the file (everything from the marker line down),
+# so rerunning this script never erases it.
+marker <- "<!-- HAND-WRITTEN BELOW THIS LINE: the script keeps everything from here down unchanged -->"
+kept <- character(0)
+if (file.exists(provenance_path)) {
+  old <- readLines(provenance_path, warn = FALSE)
+  at  <- match(marker, old)
+  if (!is.na(at)) kept <- old[at:length(old)]
+}
+if (length(kept) == 0) kept <- marker
+writeLines(c(lines, "", kept), provenance_path)
 
 message("Rows: ", commas(n_rows), " | Columns: ", n_cols,
         " | Publisher's count: ", ifelse(is.na(publisher_count), "not available", commas(publisher_count)))
