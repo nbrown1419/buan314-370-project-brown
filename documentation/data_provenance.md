@@ -24,9 +24,9 @@ _The sections down to the marker line are written by `scripts/01_download_data.R
 
 | Item | Value | Where it comes from | Checked |
 |---|---|---|---|
-| Rows in `Food_Inspections.csv` (not counting the header) | 50,122 | `data/raw/Food_Inspections.csv` | 2026-12-02 21:52:35 CST |
-| Columns in `Food_Inspections.csv` | 38 | `data/raw/Food_Inspections.csv` | 2026-12-02 21:52:35 CST |
-| Record count reported by the publisher's data service | 50,122 | https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Food_Inspections/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json | 2026-12-02 21:52:35 CST |
+| Rows in `Food_Inspections.csv` (not counting the header) | 50,122 | `data/raw/Food_Inspections.csv` | 2026-12-03 14:31:01 CST |
+| Columns in `Food_Inspections.csv` | 38 | `data/raw/Food_Inspections.csv` | 2026-12-03 14:31:01 CST |
+| Record count reported by the publisher's data service | 50,122 | https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Food_Inspections/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json | 2026-12-03 14:31:01 CST |
 
 ## Row structure of the data file (checked by this script)
 

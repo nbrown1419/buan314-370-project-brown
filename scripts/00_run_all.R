@@ -4,7 +4,8 @@
 #   source("scripts/00_run_all.R")
 
 scripts <- c(
-  "scripts/01_download_data.R"
+  "scripts/01_download_data.R",
+  "scripts/02_audit_raw_data.R"
 )
 
 for (s in scripts) {
