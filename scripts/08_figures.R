@@ -266,3 +266,86 @@ write.csv(fig02_summary, file.path("output", "tables", "fig02_inspections_per_ne
 cat("\nTable behind fig02 (output/tables/fig02_inspections_per_neighborhood_summary.csv):\n")
 print(fig02_summary, row.names = FALSE)
 cat("\nPer-neighborhood counts: output/tables/fig02_inspections_per_neighborhood.csv\n")
+
+# ---- fig03: sub-question 3, Priority 1 violations per inspection ------------
+# Bars: inspections at each number of Priority 1 violations (n_priority1,
+# 0 to 8), one bar per value. Color: pass_no_p1, so the bar at 0 is the
+# "No Priority 1 violation" group and the bars at 1 or more together make the
+# "At least one Priority 1 violation" group. Each bar is labelled with its
+# count and share of all inspections; a bracket over bars 1 to 8 gives that
+# group's total.
+fig03_table <- dat %>%
+  count(n_priority1, pass_no_p1, name = "inspections") %>%
+  mutate(share_pct = round(100 * inspections / n_rows, 1),
+         group = fig_label("pass_no_p1", pass_no_p1),
+         fewer_than_30 = ifelse(inspections < 30, "yes", ""))
+stopifnot(sum(fig03_table$inspections) == n_rows,
+          # pass_no_p1 = 1 exactly when n_priority1 = 0
+          all((fig03_table$n_priority1 == 0) == (fig03_table$pass_no_p1 == 1)))
+
+# Same numbers as the sub-question 3 tables from 06_explore.R?
+q03b <- read.csv(file.path("output", "tables", "q03b_priority1_count.csv"), check.names = FALSE)
+stopifnot(all(fig03_table$inspections == q03b[[2]][match(fig03_table$n_priority1, q03b[[1]])]))
+write.csv(fig03_table, file.path("output", "tables", "fig03_priority1_count.csv"), row.names = FALSE)
+
+n_none <- sum(fig03_table$inspections[fig03_table$pass_no_p1 == 1])
+n_some <- n_rows - n_none
+max_p1 <- max(fig03_table$n_priority1)
+y_top3 <- max(fig03_table$inspections)
+fig03_plot <- fig03_table %>%
+  mutate(bar = factor(n_priority1, levels = 0:max_p1),
+         value_text = paste0(fmt(inspections), "\n",
+                            ifelse(share_pct < 0.1, "<0.1", format(share_pct, nsmall = 1)), "%"))
+bracket_y <- max(fig03_table$inspections[fig03_table$n_priority1 >= 1]) + y_top3 * 0.2
+
+fig03 <- ggplot(fig03_plot, aes(x = bar, y = inspections, fill = group)) +
+  geom_col(width = 0.75) +
+  geom_text(aes(label = value_text), vjust = -0.25, lineheight = 0.9,
+            size = FIG_BASE * 0.62 / .pt, colour = fig_ink[["text"]]) +
+  # bracket over the bars with at least one Priority 1 violation
+  annotate("segment", x = 1.6, xend = max_p1 + 1.4, y = bracket_y, yend = bracket_y,
+           colour = fig_ink[["text_muted"]], linewidth = 0.4) +
+  annotate("segment", x = c(1.6, max_p1 + 1.4), xend = c(1.6, max_p1 + 1.4),
+           y = bracket_y, yend = bracket_y - y_top3 * 0.04,
+           colour = fig_ink[["text_muted"]], linewidth = 0.4) +
+  annotate("text", x = (max_p1 + 3) / 2, y = bracket_y, vjust = -0.5,
+           label = paste0("At least one Priority 1 violation (1 to ", max_p1, "): ",
+                          fmt(n_some), " (", pct(n_some), "%)"),
+           size = FIG_BASE * 0.7 / .pt, colour = fig_ink[["text"]], fontface = "bold") +
+  scale_fill_project("pass_no_p1") +
+  scale_y_continuous(limits = c(0, y_top3 * 1.18), expand = c(0, 0), labels = fmt) +
+  labs(title = paste0("2,751 inspections with at least one Priority 1 violation (59%) and\n",
+                      "1,912 inspections with no Priority 1 violation (41%)"),
+       x = axis_title("n_priority1"),
+       y = "Inspections (count)",
+       caption = paste0(SOURCE_NOTE, "\n",
+                        "Bar labels: inspections and % of all ", fmt(n_rows), ". ",
+                        "Color: ", axis_title("pass_no_p1"), ".")) +
+  theme_project(base_size = FIG_BASE) +
+  theme(panel.grid.major.x = element_blank())
+save_figure(fig03, "fig03_priority1_count", width = FIG_WIDTH, height = 4.75,
+            formats = c("png", "pdf"), dpi = 300)
+
+fig03_summary <- data.frame(
+  measure = c("Inspections (rows)",
+              "No Priority 1 violation (n_priority1 = 0, pass_no_p1 = 1): n",
+              "No Priority 1 violation: % of all",
+              "At least one Priority 1 violation (n_priority1 >= 1, pass_no_p1 = 0): n",
+              "At least one Priority 1 violation: % of all",
+              "Exactly 1 Priority 1 violation: n", "2 or more: n", "2 or more: % of all",
+              "Most Priority 1 violations in one inspection",
+              "Mean Priority 1 violations per inspection",
+              "Bars with fewer than 30 inspections"),
+  value = c(fmt(n_rows), fmt(n_none), pct(n_none), fmt(n_some), pct(n_some),
+            fmt(sum(dat$n_priority1 == 1)), fmt(sum(dat$n_priority1 >= 2)),
+            pct(sum(dat$n_priority1 >= 2)), max_p1,
+            format(round(mean(dat$n_priority1), 2), nsmall = 2),
+            paste(fig03_table$n_priority1[fig03_table$inspections < 30], collapse = ", "))
+)
+write.csv(fig03_summary, file.path("output", "tables", "fig03_priority1_count_summary.csv"),
+          row.names = FALSE)
+cat("\nTable behind fig03 (output/tables/fig03_priority1_count_summary.csv):\n")
+print(fig03_summary, row.names = FALSE)
+cat("\nPer-bar counts (output/tables/fig03_priority1_count.csv):\n")
+print(select(fig03_table, n_priority1, pass_no_p1, inspections, share_pct, fewer_than_30),
+      row.names = FALSE)
