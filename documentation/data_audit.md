@@ -1,6 +1,6 @@
 # Data Audit (raw data before cleaning)
 
-_Written by `scripts/02_audit_raw_data.R` on 2026-12-03 14:31:24 CST. Report only: nothing was fixed, dropped or saved. Rerun the script rather than editing by hand._
+_Written by `scripts/02_audit_raw_data.R` on 2026-12-06 18:47:06 CST. Report only: nothing was fixed, dropped or saved. Rerun the script rather than editing by hand._
 
 File: `data/raw/Food_Inspections.csv`, 50,122 rows, 38 columns. Intended unit: one routine inspection of one Minneapolis restaurant (`FacilityCategory` = "RESTAURANT", `InspectionType` = "Routine"), identified by `InspectionIDNumber`: 4,664 such inspections on 30,109 rows.
 
@@ -291,7 +291,7 @@ Examples:
 - `RiskLevel` other than 1, 2 or 3: 0 rows.
 - Category values spelled more than one way (same letters and digits once case, spaces and punctuation are ignored): 0 groups; none. Columns checked: `FacilityCategory`, `InspectionType`, `InspectionResult`, `ViolationPriority`, `ViolationStatus`, `StreetType`, `PostDir`, `City`, `State`, `County`, `Neighborhood`, `StreetName` .
 - Same restaurant (`HealthFacilityIDNumber`) recorded under more than one `BusinessName`: 0 restaurants. Could be a respelling or a change of business at the same facility; the data do not say which.
-- `DateOfInspection` outside the stated period (2023-01-01 to 2026-12-03: "the current year and 3 previous years"): 0 rows; earliest 2023-01-03 04:00, latest 2026-11-20 09:00 (Central time); 0 rows could not be read as a date.
+- `DateOfInspection` outside the stated period (2023-01-01 to 2026-12-06: "the current year and 3 previous years"): 0 rows; earliest 2023-01-03 04:00, latest 2026-11-20 09:00 (Central time); 0 rows could not be read as a date.
 - `YearOfInspection` differs from the year in `DateOfInspection`: 0 rows using the date as stored (UTC); 0 rows after converting to Minneapolis time.
 - `DateOfInspection` stored in UTC ("+00"): rows whose calendar date changes when converted to Minneapolis time: 0 rows (0 routine restaurant inspections) fall on the previous day in Minneapolis time. Matters for month and week in S2 and S3.
 
