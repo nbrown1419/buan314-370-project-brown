@@ -22,4 +22,6 @@
   --year-2026: #073F37;  /* 2026 (partial year) */
   --score-100-100: #2B6CB0;  /* Perfect score (100) */
   --score-100-below 100: #7F95AC;  /* Below 100 */
+  --nbhd-count-restaurants: #91B3DC;  /* Distinct restaurants */
+  --nbhd-count-inspections: #2B6CB0;  /* Routine inspections */
 }

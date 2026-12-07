@@ -13,3 +13,5 @@
 "year","2026","2026 (partial year)","#073F37","ordered",0.331,11.83
 "score_100","100","Perfect score (100)","#2B6CB0","categorical",0.524,5.42
 "score_100","below 100","Below 100","#7F95AC","categorical",0.661,3.09
+"nbhd_count","restaurants","Distinct restaurants","#91B3DC","ordered",0.756,2.17
+"nbhd_count","inspections","Routine inspections","#2B6CB0","ordered",0.524,5.42

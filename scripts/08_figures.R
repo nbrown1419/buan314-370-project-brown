@@ -168,42 +168,75 @@ stopifnot(nrow(q02_check) == nrow(fig02_table),
 write.csv(fig02_table, file.path("output", "tables", "fig02_inspections_per_neighborhood.csv"),
           row.names = FALSE)
 
+# Review fixes (prompt-log row 53):
+#  1. Restaurants are a light bar inside the dark inspections bar (always
+#     fewer or equal), so neither hides the other, and both numbers are printed.
+#  2. Every bar is labelled "inspections / restaurants", so the short bars in
+#     the second panel can still be read; panel titles say the split is by rank.
+#  3. "(no neighborhood)" is moved below a dashed line at the end of the list,
+#     renamed "No neighborhood recorded", and not ranked with the neighborhoods.
+#  4. A subtitle states what the bars measure and that the data have no
+#     density or land-use variable (the title is the analyst's sentence).
+#  5. Larger names and numbers; the axis title names both measures.
+NO_NBHD_LABEL <- "No neighborhood recorded"
 n_nbhd <- nrow(fig02_table)
-half <- ceiling(n_nbhd / 2)
-fig02_plot <- fig02_table %>%
-  mutate(panel = factor(ifelse(rank <= half,
-                               paste0("Ranks 1 to ", half),
-                               paste0("Ranks ", half + 1, " to ", n_nbhd)),
-                        levels = c(paste0("Ranks 1 to ", half),
-                                   paste0("Ranks ", half + 1, " to ", n_nbhd))),
-         # one level per neighborhood, most inspections at the top of each panel
-         label = factor(neighborhood, levels = rev(neighborhood)))
+real <- filter(fig02_table, neighborhood != NO_NBHD)
+n_real <- nrow(real)
+half <- ceiling(n_real / 2)
+panel_names <- c(paste0("Ranks 1 to ", half),
+                 paste0("Ranks ", half + 1, " to ", n_real, " (",
+                        max(real$inspections[(half + 1):n_real]), " or fewer)"))
+fig02_plot <- bind_rows(
+    mutate(real, plot_rank = row_number()),
+    fig02_table %>% filter(neighborhood == NO_NBHD) %>%
+      mutate(neighborhood = NO_NBHD_LABEL, plot_rank = n_real + 1)) %>%
+  mutate(panel = factor(ifelse(plot_rank <= half, panel_names[1], panel_names[2]),
+                        levels = panel_names),
+         # one level per row, most inspections at the top of each panel
+         label = factor(neighborhood, levels = rev(neighborhood)),
+         value_text = paste0(inspections, " / ", restaurants))
+count_cols <- fig_colors("nbhd_count")
+x_max <- max(fig02_plot$inspections)
 
 fig02 <- ggplot(fig02_plot, aes(y = label)) +
-  geom_col(aes(x = inspections, fill = "Routine inspections"), width = 0.7) +
-  geom_point(aes(x = restaurants, shape = "Distinct restaurants"),
-             size = 1.6, fill = fig_ink[["text"]], colour = "white", stroke = 0.3) +
+  geom_col(aes(x = inspections, fill = "Routine inspections"), width = 0.78) +
+  geom_col(aes(x = restaurants, fill = "Distinct restaurants"), width = 0.4) +
+  # numbers beside each bar; inside the bar (in white) when the bar is long
+  geom_text(data = function(d) filter(d, inspections <= x_max * 0.6),
+            aes(x = inspections, label = value_text), hjust = 0, nudge_x = x_max * 0.015,
+            size = FIG_BASE * 0.6 / .pt, colour = fig_ink[["text"]]) +
+  geom_text(data = function(d) filter(d, inspections > x_max * 0.6),
+            aes(x = inspections, label = value_text), hjust = 1, nudge_x = -x_max * 0.015,
+            size = FIG_BASE * 0.6 / .pt, colour = "white", fontface = "bold") +
+  # dashed line separating the no-neighborhood row from the ranked neighborhoods
+  geom_hline(data = data.frame(panel = factor(panel_names[2], levels = panel_names)),
+             aes(yintercept = 1.5), linetype = "22", colour = fig_ink[["text_muted"]],
+             linewidth = 0.4) +
   facet_wrap(~ panel, ncol = 2, scales = "free_y") +
-  scale_fill_manual(values = c("Routine inspections" = fig_ink[["single"]])) +
-  scale_shape_manual(values = c("Distinct restaurants" = 21)) +
-  scale_x_continuous(expand = expansion(mult = c(0, 0.04)), labels = fmt,
-                     breaks = seq(0, 800, 200)) +
+  scale_fill_manual(values = count_cols, limits = rev(names(count_cols)),
+                    breaks = rev(names(count_cols))) +
+  scale_x_continuous(limits = c(0, x_max * 1.3), expand = c(0, 0), labels = fmt,
+                     breaks = seq(0, 750, 250)) +
   labs(title = paste0("Hundreds of inspections in heavily concentrated, high-density areas,\n",
                       "and significantly less inspections in residential areas."),
-       x = "Count (inspections or restaurants)",
+       subtitle = paste0("Routine inspections (dark bar) and distinct restaurants (light bar) ",
+                         "in each neighborhood;\nnumbers show inspections / restaurants. ",
+                         "The data contain no population-density or land-use variable."),
+       x = "Number of routine inspections or distinct restaurants",
        y = axis_title("neighborhood"),
        caption = paste0(SOURCE_NOTE, "\n",
-                        n_nbhd - 1, " neighborhoods plus ", fmt(sum(is.na(dat$neighborhood))),
-                        " inspections with no neighborhood, shown as \"", NO_NBHD, "\".\n",
-                        "Bar: routine inspections. Dot: distinct restaurants (",
-                        axis_title("facility_id"), ") inspected there.")) +
+                        n_real, " neighborhoods, sorted by inspections and split in two ",
+                        "panels on the same scale.\nBelow the dashed line: ",
+                        fmt(sum(is.na(dat$neighborhood))), " inspections with no neighborhood ",
+                        "recorded (not ranked). Restaurants: distinct ",
+                        axis_title("facility_id"), ".")) +
   theme_project(base_size = FIG_BASE) +
-  theme(axis.text.y = element_text(size = rel(0.62)),
-        axis.text.x = element_text(size = rel(0.7)),
+  theme(axis.text.y = element_text(size = rel(0.68)),
+        axis.text.x = element_text(size = rel(0.68)),
         panel.grid.major.y = element_blank(),
-        panel.spacing.x = unit(1.2, "lines"),
-        legend.box = "horizontal")
-save_figure(fig02, "fig02_inspections_per_neighborhood", width = FIG_WIDTH, height = 9,
+        panel.spacing.x = unit(1, "lines"),
+        strip.text = element_text(size = rel(0.72), face = "bold", hjust = 0))
+save_figure(fig02, "fig02_inspections_per_neighborhood", width = FIG_WIDTH, height = 9.5,
             formats = c("png", "pdf"), dpi = 300)
 
 fig02_summary <- data.frame(

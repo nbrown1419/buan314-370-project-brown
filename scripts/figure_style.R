@@ -21,27 +21,36 @@ if (!interactive()) pdf(NULL)   # draw off-screen: no stray Rplots.pdf
 #   100 against everything below 100, for figures that pick out the 100s
 #   (figure 1). Blue = 100 (a score of 100 has no violations, so no Priority 1
 #   violation either), slate = below 100.
+# - nbhd_count is not a column either: it names the two counts drawn for each
+#   neighborhood in figure 2. Restaurants are always a subset of inspections,
+#   so they are drawn as a light bar inside the dark inspections bar (one
+#   blue, light to dark).
 fig_palette <- data.frame(
   variable = c(rep("pass_no_p1", 2), rep("prev_pass_no_p1", 3),
-               rep("risk_level", 3), rep("year", 4), rep("score_100", 2)),
+               rep("risk_level", 3), rep("year", 4), rep("score_100", 2),
+               rep("nbhd_count", 2)),
   value = c("1", "0",
             "1", "0", "NA",
             "1", "2", "3",
             "2023", "2024", "2025", "2026",
-            "100", "below 100"),
+            "100", "below 100",
+            "restaurants", "inspections"),
   label = c("No Priority 1 violation", "At least one Priority 1 violation",
             "Previous: no Priority 1 violation",
             "Previous: at least one Priority 1 violation",
             "No earlier routine inspection",
             "Risk Level 1", "Risk Level 2", "Risk Level 3",
             "2023", "2024", "2025", "2026 (partial year)",
-            "Perfect score (100)", "Below 100"),
+            "Perfect score (100)", "Below 100",
+            "Distinct restaurants", "Routine inspections"),
   hex = c("#2B6CB0", "#D3600F",
           "#2B6CB0", "#D3600F", "#8C8C8C",
           "#C4A8E8", "#8B5FCF", "#4B2390",
           "#7FBFB1", "#3E9C8C", "#1A6F63", "#073F37",
-          "#2B6CB0", "#7F95AC"),
-  kind = c(rep("categorical", 5), rep("ordered", 7), rep("categorical", 2)),
+          "#2B6CB0", "#7F95AC",
+          "#91B3DC", "#2B6CB0"),
+  kind = c(rep("categorical", 5), rep("ordered", 7), rep("categorical", 2),
+           rep("ordered", 2)),
   stringsAsFactors = FALSE
 )
 
