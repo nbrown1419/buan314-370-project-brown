@@ -92,6 +92,15 @@ cat_codes <- function(nm) {
   a <- allowed_of(nm)
   if (grepl("^0 = ", a) || grepl("^0 or 1", a)) return(c("0", "1"))
   if (grepl("^1 < 2 < 3", a)) return(c("1", "2", "3"))
+  sec <- regmatches(a, regexpr('listed under "[^"]+"', a))  # e.g. neighborhood: a list in its own codebook section
+  if (length(sec)) {
+    header <- paste("##", sub('^listed under "([^"]+)"$', "\\1", sec))
+    at <- match(header, cb_lines)
+    if (is.na(at)) return(character(0))
+    body <- cb_lines[(at + 1):length(cb_lines)]
+    body <- body[seq_len(min(c(which(grepl("^## ", body)), length(body) + 1)) - 1)]
+    return(sub("^- ", "", grep("^- ", body, value = TRUE)))
+  }
   m <- regmatches(a, regexpr("[0-9]+ values: [^.]+", a))     # e.g. "13 values: 1, 2, ..., 13"
   if (length(m)) return(trimws(strsplit(sub("^[0-9]+ values: ", "", m), ",")[[1]]))
   character(0)                                               # the codebook lists no values
@@ -107,7 +116,8 @@ for (nm in cat_vars) {
   bad <- setdiff(unique(na.omit(x)), codes)
   na_bad <- anyNA(x) && !allows_na(nm)
   add(sprintf("4. `%s` takes only its codebook values", nm), length(bad) == 0 && !na_bad,
-      sprintf("codebook values: %s; values not in the codebook: %s%s", paste(codes, collapse = ", "),
+      sprintf("codebook values: %s; values not in the codebook: %s%s",
+              if (length(codes) > 15) sprintf("%d names (codebook section)", length(codes)) else paste(codes, collapse = ", "),
               if (length(bad)) paste(bad, collapse = ", ") else "none",
               if (na_bad) "; missing values present but the codebook reports none" else ""))
 }

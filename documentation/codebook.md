@@ -1,6 +1,6 @@
 # Codebook
 
-_Written by `scripts/04_write_codebook.R` on 2026-12-06 18:56 CST. Ranges and missing shares are computed from `data/processed/restaurant_inspections.rds` (4,663 rows, 21 columns). Rerun the script rather than editing by hand; labels typed into blank Label cells are kept._
+_Written by `scripts/04_write_codebook.R` on 2026-12-06 19:05 CST. Ranges and missing shares are computed from `data/processed/restaurant_inspections.rds` (4,663 rows, 21 columns). Rerun the script rather than editing by hand; labels typed into blank Label cells are kept._
 
 Definitions are quoted from the publisher's data dictionary, `data/raw/Bulk-data-field-descriptions.pdf` ("Bulk data field descriptions", last updated September 2024), with page and field name. Where the dictionary does not define a variable, the Notes say UNDOCUMENTED and the Label is left blank for the analyst. Step numbers refer to `documentation/wrangling_log.md`.
 
@@ -16,7 +16,7 @@ Definitions are quoted from the publisher's data dictionary, `data/raw/Bulk-data
 | `score` | Inspection score | Whole number | Points | Whole number, at most 100 (100 minus a sum of violation points) (dictionary p. 2). Observed: 32 to 100 | 0.0% (0 of 4,663) | `InspectionScore` | Renamed; stored as a number (steps 15, 16). 39 rows flagged in `score_mismatch` (step 9) | Dictionary p. 2, `InspectionScore`: "100 minus the sum of "Violation Points" for each inspection. Over the date range contained in this data set, the method for calculating "Inspection Score" has changed. The "Inspection Score" in this dataset is calculated using the current method to most accurately compare inspections over time." Regression target (S2); outcome for S1. |
 | `pass_no_p1` |  | Category | none | 0 = at least one Priority 1 violation, 1 = none (by construction). Observed: 0 = 2,751; 1 = 1,912 | 0.0% (0 of 4,663) | `ViolationPriority` | 1 if no row of the inspection has `ViolationPriority` = "Priority1", else 0 (step 17) | UNDOCUMENTED: the dictionary does not define this variable. Built from `ViolationPriority`; dictionary p. 1, `ViolationPriority`: "Severity of the violation. "Priority1" violations are the most serious." Yes-or-no target (S2). |
 | `risk_level` | Facility risk level | Category (ordered) | none | 1 < 2 < 3 (dictionary p. 1 (Risk 1, 2 and 3 described)). Observed: 1 = 3,848; 2 = 707; 3 = 108 | 0.0% (0 of 4,663) | `RiskLevel` | Renamed; stored as an ordered category (steps 15, 16) | Dictionary p. 1, `RiskLevel`: "Categorization of facilities depending upon food preparation methods. This risk level determines how often the facility is inspected and is not determined through previous performance on inspections. Risk 1 facilities are typically full-service restaurants. Risk 2 facilities are restaurants that do not prepare large amounts of food in advance. Risk 3 facilities are very limited in their handling of food, often serving pre-packaged items." |
-| `neighborhood` | Neighborhood where the restaurant is located | Category | none | Not stated by the dictionary. Observed: 84 distinct values | 2.0% (93 of 4,663) | `Neighborhood` | Renamed (step 15); missing values kept as missing (step 12) | Dictionary p. 2, `Neighborhood`: "Neighborhood where the facility is located" |
+| `neighborhood` | Neighborhood where the restaurant is located | Category | none | 84 approved names, listed under "Allowed neighborhood names" below (analyst's approval, 2026-12-06; not stated by the dictionary). Observed: 84 distinct values | 2.0% (93 of 4,663) | `Neighborhood` | Renamed (step 15); missing values kept as missing (step 12) | Dictionary p. 2, `Neighborhood`: "Neighborhood where the facility is located" |
 | `ward` | City ward where the restaurant is located | Category | none | Not stated by the dictionary. Observed: 13 values: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13 | 2.0% (93 of 4,663) | `Ward` | Renamed; kept as text, not a number (steps 15, 16); missing values kept as missing (step 12) | Dictionary p. 2, `Ward`: "Ward number where facility is located" |
 | `prev_score` |  | Whole number | Points | Whole number, at most 100 (same rule as `score`) (dictionary p. 2). Observed: 32 to 100 | 33.3% (1,555 of 4,663) | `InspectionScore`, `HealthFacilityIDNumber`, `DateOfInspection` | `score` of the same restaurant's most recent routine inspection on an earlier date; for 2026 rows only 2023-2025 inspections count; missing when there is none (step 19) | UNDOCUMENTED: the dictionary does not define this variable. Built from `InspectionScore` (dictionary p. 2). |
 | `prev_pass_no_p1` |  | Category | none | 0 or 1 (same coding as `pass_no_p1`) (by construction). Observed: 0 = 1,891; 1 = 1,217 | 33.3% (1,555 of 4,663) | `ViolationPriority`, `HealthFacilityIDNumber`, `DateOfInspection` | `pass_no_p1` of that same previous inspection (step 19) | UNDOCUMENTED: the dictionary does not define this variable. Built from `ViolationPriority` (dictionary p. 1). |
@@ -33,7 +33,96 @@ Definitions are quoted from the publisher's data dictionary, `data/raw/Bulk-data
 - Rows in this codebook: 21. Columns in the processed file: 21. They match.
 - Variables whose definition the dictionary gives: 8. UNDOCUMENTED (label left for the analyst): 13.
 - Variables with observed values outside their stated allowed values: none.
-- `neighborhood` and `ward` have no stated allowed values, so they are not checked.
+- `ward` has no stated allowed values, so it is not checked here.
+
+## Allowed neighborhood names
+
+The 84 names below are the allowed values of `neighborhood`, approved by the analyst on 2026-12-06 as the names found in the processed data at that date. The publisher's dictionary does not list neighborhoods.
+
+- Armatage
+- Audubon Park
+- Bancroft
+- Beltrami
+- Bottineau
+- Bryn - Mawr
+- Camden Industrial
+- Cedar - Isles - Dean
+- Cedar Riverside
+- Central
+- Cleveland
+- Columbia Park
+- Como
+- Cooper
+- Corcoran
+- Diamond Lake
+- Downtown East
+- Downtown West
+- East Bde Maka Ska
+- East Harriet
+- East Isles
+- East Phillips
+- Elliot Park
+- Ericsson
+- Field
+- Folwell
+- Fulton
+- Hale
+- Harrison
+- Hawthorne
+- Hiawatha
+- Holland
+- Howe
+- Jordan
+- Keewaydin
+- Kenny
+- Kenwood
+- King Field
+- Lind - Bohanon
+- Linden Hills
+- Logan Park
+- Longfellow
+- Loring Park
+- Lowry Hill
+- Lowry Hill East
+- Lyndale
+- Lynnhurst
+- Marcy Holmes
+- Marshall Terrace
+- McKinley
+- Mid - City Industrial
+- Midtown Phillips
+- Minnehaha
+- Morris Park
+- Near - North
+- Nicollet Island - East Bank
+- North Loop
+- Northeast Park
+- Northrop
+- Page
+- Phillips West
+- Powderhorn Park
+- Prospect Park - East River Road
+- Seward
+- Sheridan
+- Shingle Creek
+- South Uptown
+- St. Anthony East
+- St. Anthony West
+- Standish
+- Steven's Square - Loring Heights
+- Sumner - Glenwood
+- Tangletown
+- University of Minnesota
+- Ventura Village
+- Victory
+- Waite Park
+- Webber - Camden
+- Wenonah
+- West Maka Ska
+- Whittier
+- Willard - Hay
+- Windom
+- Windom Park
 
 ## Columns dropped during cleaning
 
