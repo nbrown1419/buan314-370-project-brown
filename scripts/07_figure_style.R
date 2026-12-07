@@ -86,7 +86,7 @@ message("Saved docs/figure_colors.css")
 # One swatch per category, grouped by variable. Not data.
 sample <- fig_palette
 sample$variable <- factor(sample$variable,
-                          levels = c("pass_no_p1", "prev_pass_no_p1", "risk_level", "year"))
+                          levels = c("pass_no_p1", "prev_pass_no_p1", "risk_level", "year", "score_100"))
 sample$pos <- ave(seq_len(nrow(sample)), sample$variable, FUN = seq_along)
 sample$text_col <- ifelse(sample$lightness > 0.7, fig_ink[["text"]], "#FFFFFF")
 
@@ -107,4 +107,4 @@ p <- ggplot(sample, aes(x = pos, y = 1)) +
   theme_project() +
   theme(axis.text = element_blank(), panel.grid.major = element_blank(),
         axis.line.x = element_blank())
-save_figure(p, "style_sample", width = 12, height = 9)
+save_figure(p, "style_sample", width = 12, height = 11)

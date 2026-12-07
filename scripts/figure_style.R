@@ -6,6 +6,7 @@
 # colors, writes them for the HTML report and draws a sample figure.
 
 library(ggplot2)
+if (!interactive()) pdf(NULL)   # draw off-screen: no stray Rplots.pdf
 
 # ---- 1. Fixed colors --------------------------------------------------------
 # One row per category. `value` is the value stored in the processed data
@@ -16,24 +17,31 @@ library(ggplot2)
 #   result reuses the same blue and orange so the meaning stays the same.
 # - risk_level and year are ordered, so each uses one hue from light (first)
 #   to dark (last).
+# - score_100 is not a column in the data: it groups `score` into a perfect
+#   100 against everything below 100, for figures that pick out the 100s
+#   (figure 1). Blue = 100 (a score of 100 has no violations, so no Priority 1
+#   violation either), slate = below 100.
 fig_palette <- data.frame(
   variable = c(rep("pass_no_p1", 2), rep("prev_pass_no_p1", 3),
-               rep("risk_level", 3), rep("year", 4)),
+               rep("risk_level", 3), rep("year", 4), rep("score_100", 2)),
   value = c("1", "0",
             "1", "0", "NA",
             "1", "2", "3",
-            "2023", "2024", "2025", "2026"),
+            "2023", "2024", "2025", "2026",
+            "100", "below 100"),
   label = c("No Priority 1 violation", "At least one Priority 1 violation",
             "Previous: no Priority 1 violation",
             "Previous: at least one Priority 1 violation",
             "No earlier routine inspection",
             "Risk Level 1", "Risk Level 2", "Risk Level 3",
-            "2023", "2024", "2025", "2026 (partial year)"),
+            "2023", "2024", "2025", "2026 (partial year)",
+            "Perfect score (100)", "Below 100"),
   hex = c("#2B6CB0", "#D3600F",
           "#2B6CB0", "#D3600F", "#8C8C8C",
           "#C4A8E8", "#8B5FCF", "#4B2390",
-          "#7FBFB1", "#3E9C8C", "#1A6F63", "#073F37"),
-  kind = c(rep("categorical", 5), rep("ordered", 7)),
+          "#7FBFB1", "#3E9C8C", "#1A6F63", "#073F37",
+          "#2B6CB0", "#7F95AC"),
+  kind = c(rep("categorical", 5), rep("ordered", 7), rep("categorical", 2)),
   stringsAsFactors = FALSE
 )
 
@@ -44,9 +52,7 @@ fig_ink <- c(
   text_muted = "#555555",   # axis text, captions
   grid       = "#E6E6E6",   # light gridlines
   axis       = "#BDBDBD",   # baseline
-  single     = "#2B6CB0",   # the one color for a figure with no categories,
-                            # and the highlighted group when one is picked out
-  context    = "#A6A6A6"    # everything else, when one group is picked out
+  single     = "#2B6CB0"    # the one color for a figure with no categories
 )
 
 # ---- 2. Helpers -------------------------------------------------------------
@@ -116,13 +122,25 @@ theme_project <- function(base_size = 18) {
     )
 }
 
-# Save a figure the same way every time: PNG, white background, 200 dpi,
-# 10 x 6.25 in (16:10, fits a slide and a LaTeX page).
-save_figure <- function(plot, name, width = 10, height = 6.25) {
-  path <- file.path("output", "figures", paste0(name, ".png"))
-  ggsave(path, plot, width = width, height = height, dpi = 200, bg = "white")
-  message("Saved ", path)
-  invisible(path)
+# Save a figure the same way every time: white background, 200 dpi PNG,
+# 10 x 6.25 in by default (16:10, fits a slide and a LaTeX page).
+# formats = c("png", "pdf") also writes a PDF (R's standard PDF device, which
+# uses the Helvetica font every PDF reader and Overleaf already has).
+save_figure <- function(plot, name, width = 10, height = 6.25,
+                        formats = "png", dpi = 200) {
+  paths <- character(0)
+  for (ext in formats) {
+    path <- file.path("output", "figures", paste0(name, ".", ext))
+    if (ext == "pdf") {
+      ggsave(path, plot, width = width, height = height, bg = "white",
+             device = grDevices::pdf, useDingbats = FALSE)
+    } else {
+      ggsave(path, plot, width = width, height = height, dpi = dpi, bg = "white")
+    }
+    message("Saved ", path)
+    paths <- c(paths, path)
+  }
+  invisible(paths)
 }
 
 # ---- 4. Color-vision check --------------------------------------------------
