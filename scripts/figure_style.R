@@ -64,7 +64,8 @@ fig_ink <- c(
   text_muted = "#555555",   # axis text, captions
   grid       = "#E6E6E6",   # light gridlines
   axis       = "#BDBDBD",   # baseline
-  single     = "#2B6CB0"    # the one color for a figure with no categories
+  single     = "#2B6CB0",    # the one color for a figure with no categories
+  box_fill   = "#C9D9EE"    # fill of box plots (blue tint); white = small group
 )
 
 # ---- 2. Helpers -------------------------------------------------------------

@@ -487,3 +487,120 @@ write.csv(fig04_summary, file.path("output", "tables", "fig04_risk_level_summary
           row.names = FALSE)
 cat("\nTable behind fig04 (output/tables/fig04_risk_level_summary.csv):\n")
 print(fig04_summary, row.names = FALSE)
+
+# ---- fig05: sub-question 5, inspection scores by neighborhood ---------------
+# One horizontal box plot of `score` per neighborhood, sorted by median score
+# (ties: by mean, then name, the same order as the q05 table), with the
+# number of inspections (n) beside each name. Box: first to third quartile;
+# line in the box: median; whiskers: up to 1.5 x the box length; dots:
+# inspections beyond the whiskers. Neighborhoods with fewer than 30
+# inspections have a hollow box. The 84 neighborhoods are split into two
+# panels on the same score scale; the inspections with no neighborhood are
+# shown last, below a dashed line, and not ranked (as in figure 2).
+fig05_stats <- dat %>%
+  mutate(neighborhood = ifelse(is.na(neighborhood), NO_NBHD, as.character(neighborhood))) %>%
+  group_by(neighborhood) %>%
+  summarise(inspections = n(),
+            median = median(score), mean = round(mean(score), 2),
+            q1 = quantile(score, 0.25, type = 7), q3 = quantile(score, 0.75, type = 7),
+            min = min(score), max = max(score), .groups = "drop") %>%
+  arrange(desc(median), desc(mean), neighborhood) %>%
+  mutate(fewer_than_30 = ifelse(inspections < 30, "yes", ""))
+stopifnot(sum(fig05_stats$inspections) == n_rows)
+
+# Same numbers as the sub-question 5 table from 06_explore.R?
+q05 <- read.csv(file.path("output", "tables", "q05_score_by_neighborhood.csv"), check.names = FALSE)
+q05_check <- merge(fig05_stats, setNames(q05[, 2:5], c("neighborhood", "n5", "med5", "mean5")),
+                   by = "neighborhood")
+stopifnot(nrow(q05_check) == nrow(fig05_stats),
+          all(q05_check$inspections == q05_check$n5),
+          all(q05_check$median == q05_check$med5),
+          all(abs(q05_check$mean - q05_check$mean5) < 0.006))
+
+real5 <- filter(fig05_stats, neighborhood != NO_NBHD) %>% mutate(rank = row_number())
+n_real5 <- nrow(real5)
+half5 <- ceiling(n_real5 / 2)
+fig05_stats <- bind_rows(real5, filter(fig05_stats, neighborhood == NO_NBHD) %>%
+                           mutate(rank = NA_integer_))
+write.csv(fig05_stats, file.path("output", "tables", "fig05_score_by_neighborhood.csv"),
+          row.names = FALSE)
+
+panel5 <- c(paste0("Ranks 1 to ", half5),
+            paste0("Ranks ", half5 + 1, " to ", n_real5))
+row_label <- function(name, n) paste0(name, " (", fmt(n), ")")
+fig05_order <- fig05_stats %>%
+  mutate(label = row_label(ifelse(neighborhood == NO_NBHD, NO_NBHD_LABEL, neighborhood),
+                           inspections),
+         panel = factor(ifelse(!is.na(rank) & rank <= half5, panel5[1], panel5[2]),
+                        levels = panel5),
+         small = inspections < 30)
+fig05_plot <- dat %>%
+  mutate(neighborhood = ifelse(is.na(neighborhood), NO_NBHD, as.character(neighborhood))) %>%
+  inner_join(select(fig05_order, neighborhood, label, panel, small), by = "neighborhood") %>%
+  mutate(label = factor(label, levels = rev(fig05_order$label)),
+         box_fill = ifelse(small, "Fewer than 30 inspections (hollow)", "30 or more inspections"))
+city_median <- median(dat$score)
+
+fig05 <- ggplot(fig05_plot, aes(x = score, y = label)) +
+  geom_vline(xintercept = city_median, colour = fig_ink[["text_muted"]],
+             linewidth = 0.4, linetype = "22") +
+  geom_boxplot(aes(fill = box_fill), colour = fig_ink[["single"]], width = 0.7,
+               linewidth = 0.35, outlier.size = 0.5, outlier.colour = fig_ink[["single"]],
+               outlier.alpha = 0.7, median.linewidth = 0.9) +
+  geom_hline(data = data.frame(panel = factor(panel5[2], levels = panel5)),
+             aes(yintercept = 1.5), linetype = "22", colour = fig_ink[["text_muted"]],
+             linewidth = 0.4) +
+  facet_wrap(~ panel, ncol = 2, scales = "free_y") +
+  scale_fill_manual(values = c("30 or more inspections" = fig_ink[["box_fill"]],
+                               "Fewer than 30 inspections (hollow)" = "white")) +
+  scale_x_continuous(breaks = seq(40, 100, 20), limits = c(min(dat$score) - 1, 101)) +
+  labs(title = paste0("Neighborhoods ranked in the top 5 and and bottom 8 have less inspections,\n",
+                      "and everything between that shows consistent high inspection numbers,\n",
+                      "with the exception of some outliers"),
+       x = axis_title("score"),
+       y = paste0(axis_title("neighborhood"), " (inspections)"),
+       caption = paste0(SOURCE_NOTE, "\n",
+                        n_real5, " neighborhoods sorted by median score, highest first; inspections ",
+                        "in brackets. Box: middle half; line: median;\n",
+                        "dots: inspections beyond 1.5 x the box length. Dashed vertical line: ",
+                        "median of all ", fmt(n_rows), " inspections (", city_median, ").\n",
+                        "Below the dashed line: ", fmt(sum(is.na(dat$neighborhood))),
+                        " inspections with no neighborhood recorded (not ranked).")) +
+  theme_project(base_size = FIG_BASE) +
+  theme(axis.text.y = element_text(size = rel(0.58)),
+        axis.text.x = element_text(size = rel(0.68)),
+        panel.grid.major.y = element_blank(),
+        panel.spacing.x = unit(1, "lines"),
+        strip.text = element_text(size = rel(0.72), face = "bold", hjust = 0),
+        legend.text = element_text(size = rel(0.68)),
+        plot.title = element_text(size = rel(0.95)))
+save_figure(fig05, "fig05_score_by_neighborhood", width = FIG_WIDTH, height = 9.5,
+            formats = c("png", "pdf"), dpi = 300)
+
+fig05_summary <- data.frame(
+  measure = c("Inspections (rows)", "Neighborhoods ranked", "Inspections with no neighborhood",
+              "Median score, all inspections",
+              "Highest median: neighborhood (n)", "Highest median",
+              "Lowest median: neighborhood (n)", "Lowest median",
+              "Neighborhoods with median 100", "Neighborhoods with median below 90",
+              "Neighborhoods with fewer than 30 inspections",
+              "Top 5 by median: inspections (n)", "Bottom 8 by median: inspections (n)",
+              "Ranks 6 to 76: inspections (n)"),
+  value = c(fmt(n_rows), n_real5, fmt(sum(is.na(dat$neighborhood))), city_median,
+            row_label(real5$neighborhood[1], real5$inspections[1]), real5$median[1],
+            row_label(real5$neighborhood[n_real5], real5$inspections[n_real5]),
+            real5$median[n_real5],
+            sum(real5$median == 100), sum(real5$median < 90),
+            sum(real5$inspections < 30),
+            fmt(sum(real5$inspections[1:5])),
+            fmt(sum(real5$inspections[(n_real5 - 7):n_real5])),
+            fmt(sum(real5$inspections[6:(n_real5 - 8)])))
+)
+write.csv(fig05_summary, file.path("output", "tables", "fig05_score_by_neighborhood_summary.csv"),
+          row.names = FALSE)
+cat("\nTable behind fig05 (output/tables/fig05_score_by_neighborhood_summary.csv):\n")
+print(fig05_summary, row.names = FALSE)
+cat("\nTop 5 and bottom 8 by median (all rows in output/tables/fig05_score_by_neighborhood.csv):\n")
+print(as.data.frame(real5[c(1:5, (n_real5 - 7):n_real5),
+                          c("rank", "neighborhood", "inspections", "median", "mean", "q1", "q3")]),
+      row.names = FALSE)
