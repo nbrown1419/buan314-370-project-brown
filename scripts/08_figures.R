@@ -29,9 +29,13 @@ cb_cells <- lapply(cb_rows, function(r) trimws(strsplit(gsub("^\\||\\|$", "", r)
 cb_names <- gsub("`", "", vapply(cb_cells, `[`, "", 1))
 cb_label <- setNames(vapply(cb_cells, `[`, "", 2), cb_names)
 cb_units <- setNames(vapply(cb_cells, `[`, "", 4), cb_names)
-axis_title <- function(v) {
+# `blank` is used only while the codebook Label cell is empty; it must be
+# taken from the codebook's own definition of the variable. Once a label is
+# written in the codebook, the label wins.
+axis_title <- function(v, blank = NULL) {
   if (!v %in% cb_names) stop("Variable not in the codebook: ", v)
-  l <- if (nzchar(cb_label[[v]])) cb_label[[v]] else paste0(v, " (no label yet)")
+  l <- if (nzchar(cb_label[[v]])) cb_label[[v]] else
+    if (!is.null(blank)) blank else paste0(v, " (no label yet)")
   u <- cb_units[[v]]
   if (nzchar(u) && u != "none") paste0(l, " (", tolower(u), ")") else l
 }
@@ -288,41 +292,60 @@ q03b <- read.csv(file.path("output", "tables", "q03b_priority1_count.csv"), chec
 stopifnot(all(fig03_table$inspections == q03b[[2]][match(fig03_table$n_priority1, q03b[[1]])]))
 write.csv(fig03_table, file.path("output", "tables", "fig03_priority1_count.csv"), row.names = FALSE)
 
+# Review fixes (prompt-log row 56):
+#  1. Left panel: the two groups as two bars, so the 59% and 41% are drawn at
+#     their true size. Right panel: how the 59% splits by number of
+#     Priority 1 violations (1 to 8).
+#  2. Axis and group names come from the codebook's definitions while the
+#     Label cells for n_priority1 and pass_no_p1 are blank.
+#  3. Vertical axis in % of all inspections, the unit of the title.
+#  4. Bars with fewer than 30 inspections are marked with an asterisk.
+#  5. No bracket and no legend: every bar is labelled directly, and the
+#     left-hand bars are named 0 (none) and 1 or more on the axis.
 n_none <- sum(fig03_table$inspections[fig03_table$pass_no_p1 == 1])
 n_some <- n_rows - n_none
 max_p1 <- max(fig03_table$n_priority1)
-y_top3 <- max(fig03_table$inspections)
-fig03_plot <- fig03_table %>%
-  mutate(bar = factor(n_priority1, levels = 0:max_p1),
-         value_text = paste0(fmt(inspections), "\n",
-                            ifelse(share_pct < 0.1, "<0.1", format(share_pct, nsmall = 1)), "%"))
-bracket_y <- max(fig03_table$inspections[fig03_table$n_priority1 >= 1]) + y_top3 * 0.2
+p1_title <- axis_title("n_priority1", blank = "Priority 1 violations in the inspection")
+panel3 <- c(paste0("All ", fmt(n_rows), " inspections"),
+            paste0("The ", fmt(n_some), " with 1 or more, by number"))
+grp <- fig_colors("pass_no_p1")
+share_text <- function(p) ifelse(p < 0.1, "<0.1", format(p, nsmall = 1))
+fig03_plot <- bind_rows(
+    tibble(panel = panel3[1], x = c("0", "1 or more"), inspections = c(n_none, n_some),
+           group = factor(names(grp), levels = names(grp))),
+    fig03_table %>% filter(n_priority1 >= 1) %>%
+      transmute(panel = panel3[2], x = as.character(n_priority1), inspections,
+                group = factor(group, levels = names(grp)))) %>%
+  mutate(panel = factor(panel, levels = panel3),
+         x = factor(x, levels = c("0", "1 or more", as.character(1:max_p1))),
+         share_pct = round(100 * inspections / n_rows, 1),
+         small = inspections < 30,
+         value_text = paste0(share_text(share_pct), "%", ifelse(small, "*", ""),
+                             "\n(", fmt(inspections), ")"))
+y_top3 <- max(fig03_plot$share_pct)
 
-fig03 <- ggplot(fig03_plot, aes(x = bar, y = inspections, fill = group)) +
-  geom_col(width = 0.75) +
-  geom_text(aes(label = value_text), vjust = -0.25, lineheight = 0.9,
+fig03 <- ggplot(fig03_plot, aes(x = x, y = share_pct, fill = group)) +
+  geom_col(width = 0.72) +
+  geom_text(aes(label = value_text), vjust = -0.2, lineheight = 0.9,
             size = FIG_BASE * 0.62 / .pt, colour = fig_ink[["text"]]) +
-  # bracket over the bars with at least one Priority 1 violation
-  annotate("segment", x = 1.6, xend = max_p1 + 1.4, y = bracket_y, yend = bracket_y,
-           colour = fig_ink[["text_muted"]], linewidth = 0.4) +
-  annotate("segment", x = c(1.6, max_p1 + 1.4), xend = c(1.6, max_p1 + 1.4),
-           y = bracket_y, yend = bracket_y - y_top3 * 0.04,
-           colour = fig_ink[["text_muted"]], linewidth = 0.4) +
-  annotate("text", x = (max_p1 + 3) / 2, y = bracket_y, vjust = -0.5,
-           label = paste0("At least one Priority 1 violation (1 to ", max_p1, "): ",
-                          fmt(n_some), " (", pct(n_some), "%)"),
-           size = FIG_BASE * 0.7 / .pt, colour = fig_ink[["text"]], fontface = "bold") +
-  scale_fill_project("pass_no_p1") +
-  scale_y_continuous(limits = c(0, y_top3 * 1.18), expand = c(0, 0), labels = fmt) +
+  scale_x_discrete(labels = c("0" = "0\n(none)", "1 or more" = "1 or\nmore")) +
+  facet_grid(. ~ panel, scales = "free_x", space = "free_x") +
+  scale_fill_manual(values = grp, guide = "none") +
+
+  scale_y_continuous(limits = c(0, y_top3 * 1.2), expand = c(0, 0),
+                     labels = function(x) paste0(x, "%")) +
   labs(title = paste0("2,751 inspections with at least one Priority 1 violation (59%) and\n",
                       "1,912 inspections with no Priority 1 violation (41%)"),
-       x = axis_title("n_priority1"),
-       y = "Inspections (count)",
+       x = p1_title,
+       y = paste0("Share of inspections (% of ", fmt(n_rows), ")"),
        caption = paste0(SOURCE_NOTE, "\n",
-                        "Bar labels: inspections and % of all ", fmt(n_rows), ". ",
-                        "Color: ", axis_title("pass_no_p1"), ".")) +
+                        "Labels: % of all ", fmt(n_rows), " inspections (count). ",
+                        "* Fewer than 30 inspections.\n",
+                        "The right-hand bars add up to the orange bar on the left.")) +
   theme_project(base_size = FIG_BASE) +
-  theme(panel.grid.major.x = element_blank())
+  theme(panel.grid.major.x = element_blank(),
+        strip.text = element_text(size = rel(0.72), face = "bold", hjust = 0),
+        panel.spacing.x = unit(1.5, "lines"))
 save_figure(fig03, "fig03_priority1_count", width = FIG_WIDTH, height = 4.75,
             formats = c("png", "pdf"), dpi = 300)
 
