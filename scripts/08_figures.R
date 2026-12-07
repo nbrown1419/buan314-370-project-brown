@@ -138,3 +138,98 @@ save_figure(fig01, "fig01_score_distribution", width = FIG_WIDTH, height = 4.75,
 cat("\nTable behind fig01 (output/tables/fig01_score_distribution_summary.csv):\n")
 print(transform(fig01_summary, value = format(value, big.mark = ",", drop0trailing = TRUE)),
       row.names = FALSE)
+
+# ---- fig02: sub-question 2, inspections and restaurants per neighborhood ----
+# Horizontal bars: routine inspections per neighborhood, sorted from most to
+# fewest. A dot on each bar: distinct restaurants (facility_id) inspected in
+# that neighborhood. Inspections with no neighborhood are kept as their own
+# row, "(no neighborhood)" (analyst's decision, eda_plan.md). The 85 rows are
+# split into two side-by-side panels on the same scale so the names stay
+# readable at 6.5 inches.
+NO_NBHD <- "(no neighborhood)"
+fig02_table <- dat %>%
+  mutate(neighborhood = ifelse(is.na(neighborhood), NO_NBHD, as.character(neighborhood))) %>%
+  group_by(neighborhood) %>%
+  summarise(inspections = n(), restaurants = n_distinct(facility_id), .groups = "drop") %>%
+  arrange(desc(inspections), neighborhood) %>%
+  mutate(rank = row_number(),
+         share_pct = round(100 * inspections / n_rows, 1),
+         fewer_than_30 = ifelse(inspections < 30, "yes", ""))
+stopifnot(sum(fig02_table$inspections) == n_rows)
+
+# Same numbers as the sub-question 2 table from 06_explore.R?
+q02 <- read.csv(file.path("output", "tables", "q02_inspections_per_neighborhood.csv"),
+                check.names = FALSE)
+q02_check <- merge(fig02_table, setNames(q02[, c(1, 2, 5)], c("neighborhood", "q02_insp", "q02_rest")),
+                   by = "neighborhood")
+stopifnot(nrow(q02_check) == nrow(fig02_table),
+          all(q02_check$inspections == q02_check$q02_insp),
+          all(q02_check$restaurants == q02_check$q02_rest))
+write.csv(fig02_table, file.path("output", "tables", "fig02_inspections_per_neighborhood.csv"),
+          row.names = FALSE)
+
+n_nbhd <- nrow(fig02_table)
+half <- ceiling(n_nbhd / 2)
+fig02_plot <- fig02_table %>%
+  mutate(panel = factor(ifelse(rank <= half,
+                               paste0("Ranks 1 to ", half),
+                               paste0("Ranks ", half + 1, " to ", n_nbhd)),
+                        levels = c(paste0("Ranks 1 to ", half),
+                                   paste0("Ranks ", half + 1, " to ", n_nbhd))),
+         # one level per neighborhood, most inspections at the top of each panel
+         label = factor(neighborhood, levels = rev(neighborhood)))
+
+fig02 <- ggplot(fig02_plot, aes(y = label)) +
+  geom_col(aes(x = inspections, fill = "Routine inspections"), width = 0.7) +
+  geom_point(aes(x = restaurants, shape = "Distinct restaurants"),
+             size = 1.6, fill = fig_ink[["text"]], colour = "white", stroke = 0.3) +
+  facet_wrap(~ panel, ncol = 2, scales = "free_y") +
+  scale_fill_manual(values = c("Routine inspections" = fig_ink[["single"]])) +
+  scale_shape_manual(values = c("Distinct restaurants" = 21)) +
+  scale_x_continuous(expand = expansion(mult = c(0, 0.04)), labels = fmt,
+                     breaks = seq(0, 800, 200)) +
+  labs(title = paste0("Hundreds of inspections in heavily concentrated, high-density areas,\n",
+                      "and significantly less inspections in residential areas."),
+       x = "Count (inspections or restaurants)",
+       y = axis_title("neighborhood"),
+       caption = paste0(SOURCE_NOTE, "\n",
+                        n_nbhd - 1, " neighborhoods plus ", fmt(sum(is.na(dat$neighborhood))),
+                        " inspections with no neighborhood, shown as \"", NO_NBHD, "\".\n",
+                        "Bar: routine inspections. Dot: distinct restaurants (",
+                        axis_title("facility_id"), ") inspected there.")) +
+  theme_project(base_size = FIG_BASE) +
+  theme(axis.text.y = element_text(size = rel(0.62)),
+        axis.text.x = element_text(size = rel(0.7)),
+        panel.grid.major.y = element_blank(),
+        panel.spacing.x = unit(1.2, "lines"),
+        legend.box = "horizontal")
+save_figure(fig02, "fig02_inspections_per_neighborhood", width = FIG_WIDTH, height = 9,
+            formats = c("png", "pdf"), dpi = 300)
+
+fig02_summary <- data.frame(
+  measure = c("Inspections (rows)", "Neighborhoods drawn (incl. no neighborhood)",
+              "Inspections with no neighborhood",
+              "Most inspections: neighborhood", "Most inspections (n)",
+              "Most inspections: distinct restaurants (n)",
+              "Top 4 neighborhoods: inspections (n)", "Top 4 neighborhoods: % of all",
+              "Median inspections per neighborhood",
+              "Neighborhoods with fewer than 30 inspections (n)",
+              "Fewest inspections (n)",
+              "Distinct restaurants overall (n)",
+              "Sum of distinct restaurants across neighborhoods (n)"),
+  value = c(fmt(n_rows), n_nbhd, fmt(sum(is.na(dat$neighborhood))),
+            fig02_table$neighborhood[1], fig02_table$inspections[1],
+            fig02_table$restaurants[1],
+            fmt(sum(fig02_table$inspections[1:4])),
+            round(100 * sum(fig02_table$inspections[1:4]) / n_rows, 1),
+            median(fig02_table$inspections),
+            sum(fig02_table$inspections < 30),
+            min(fig02_table$inspections),
+            fmt(n_distinct(dat$facility_id)),
+            fmt(sum(fig02_table$restaurants)))
+)
+write.csv(fig02_summary, file.path("output", "tables", "fig02_inspections_per_neighborhood_summary.csv"),
+          row.names = FALSE)
+cat("\nTable behind fig02 (output/tables/fig02_inspections_per_neighborhood_summary.csv):\n")
+print(fig02_summary, row.names = FALSE)
+cat("\nPer-neighborhood counts: output/tables/fig02_inspections_per_neighborhood.csv\n")
