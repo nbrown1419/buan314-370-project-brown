@@ -1,6 +1,6 @@
 # Data Audit (raw data before cleaning)
 
-_Written by `scripts/02_audit_raw_data.R` on 2026-12-06 18:47:06 CST. Report only: nothing was fixed, dropped or saved. Rerun the script rather than editing by hand._
+_Written by `scripts/02_audit_raw_data.R` on 2026-12-06 18:56:09 CST. Report only: nothing was fixed, dropped or saved. Rerun the script rather than editing by hand._
 
 File: `data/raw/Food_Inspections.csv`, 50,122 rows, 38 columns. Intended unit: one routine inspection of one Minneapolis restaurant (`FacilityCategory` = "RESTAURANT", `InspectionType` = "Routine"), identified by `InspectionIDNumber`: 4,664 such inspections on 30,109 rows.
 
