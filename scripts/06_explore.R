@@ -1,12 +1,12 @@
 # 06_explore.R
 # Exploration tables: one summary table for each of the 10 approved
 # sub-questions in documentation/eda_plan.md, saved to output/tables/ as qNN_*.csv
-# (sub-question 3 has two parts: q03a and q03b).
+# (sub-question 3 has two parts: q03a and q03b), plus the correlation matrix of
+# every numeric variable and its heat map (output/figures/corr_heatmap.png).
 #
-# Numbers only: no charts and no interpretation. Every mean, median and
-# percentage sits next to the count it is based on. Every table has a column
-# "Fewer than 30 rows" that says "yes" for any group (table row) based on
-# fewer than 30 inspections.
+# No interpretation. Every mean, median and percentage sits next to the count
+# it is based on. Every sub-question table has a column "Fewer than 30 rows"
+# that says "yes" for any group (table row) based on fewer than 30 inspections.
 #
 # Column headings use the variable labels from documentation/codebook.md.
 # Where the codebook label is still blank (an UNDOCUMENTED variable whose
@@ -23,7 +23,9 @@
 #     QUARTILE.INC, so the numbers can be rechecked in a spreadsheet.
 #
 # Reads:  data/processed/restaurant_inspections.rds, documentation/codebook.md
-# Writes: output/tables/q01_*.csv ... q10_*.csv, and all of them in one file,
+# Writes: output/tables/q01_*.csv ... q10_*.csv, the correlation tables
+#         (corr_matrix.csv, corr_rows_used.csv, corr_pairs_0.2_or_more.csv),
+#         output/figures/corr_heatmap.png, and all tables in one file,
 #         output/tables/exploration_tables.md, for reading
 # Run from the project root. Nothing random, so no seed is needed.
 
@@ -39,7 +41,8 @@ dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
 
 # ---- Labels from the codebook ----
 cb_lines <- readLines(file.path("documentation", "codebook.md"), warn = FALSE)
-cb_rows  <- grep("^\\| `[a-z0-9_]+` \\|", cb_lines, value = TRUE)
+cb_main  <- cb_lines[seq_len(min(c(grep("^## ", cb_lines), length(cb_lines) + 1)) - 1)]  # variable table only
+cb_rows  <- grep("^\\| `[a-z0-9_]+` \\|", cb_main, value = TRUE)
 cb_cells <- lapply(cb_rows, function(r) trimws(strsplit(gsub("^\\||\\|$", "", r), "\\|")[[1]]))
 labels   <- setNames(vapply(cb_cells, `[`, "", 2),
                      gsub("`", "", vapply(cb_cells, `[`, "", 1)))
@@ -250,6 +253,81 @@ t10 <- dat %>%
             !!H$small := small(n))
 save(t10, "q10_priority1_by_previous_result",
      "Q10  Share with a Priority 1 violation, by neighborhood and previous result (combinations with no inspections are not listed)")
+
+# ---- Correlation matrix of every numeric variable ----
+# Numeric columns of the processed data, which include the 0/1 variables
+# (`pass_no_p1`, `prev_pass_no_p1`, `same_day_pair`, `score_mismatch`,
+# `low_inspection_id`; their coding is in the codebook). Text, date and
+# category columns are not numeric and are left out: the IDs, the dates,
+# `risk_level` (ordered category), `neighborhood` and `ward` (categories).
+# Pearson correlation, pairwise: each pair uses every row where both values are
+# present, so pairs with `prev_score` or `prev_pass_no_p1` use fewer rows.
+# The rows behind each pair are saved alongside the matrix.
+num_vars <- names(dat)[vapply(dat, is.numeric, logical(1))]
+num_vars <- setdiff(num_vars, "hood")
+cm <- as.matrix(dat[, num_vars])
+# A pair where one variable does not vary over the shared rows has no
+# correlation (n/a): none of the 11 inspections with low_inspection_id = 1 has
+# a previous inspection, so it is always 0 where prev_score is present.
+r_mat <- suppressWarnings(cor(cm, use = "pairwise.complete.obs"))
+na_pairs <- which(is.na(r_mat) & upper.tri(r_mat), arr.ind = TRUE)
+n_mat <- crossprod(!is.na(cm))
+heading <- vapply(num_vars, lab, "")
+
+t_corr <- tibble(!!"Variable" := heading, as_tibble(round(r_mat, 2), .name_repair = "minimal"))
+names(t_corr) <- c("Variable", heading)
+save(t_corr, "corr_matrix", "Correlation matrix of every numeric variable (Pearson, pairwise)")
+t_corr_n <- tibble(!!"Variable" := heading, as_tibble(n_mat, .name_repair = "minimal"))
+names(t_corr_n) <- c("Variable", heading)
+save(t_corr_n, "corr_rows_used", "Rows used for each correlation")
+
+pairs <- which(upper.tri(r_mat), arr.ind = TRUE)
+t_pairs <- tibble(a = num_vars[pairs[, 1]], b = num_vars[pairs[, 2]],
+                  r = r_mat[pairs], n = n_mat[pairs]) %>%
+  filter(abs(r) >= 0.2) %>%
+  arrange(desc(abs(r))) %>%
+  transmute(!!"Rank (by absolute value)" := row_number(),
+            !!"Variable 1" := vapply(a, lab, ""), !!"Variable 2" := vapply(b, lab, ""),
+            !!"Correlation" := round(r, 2), !!"Rows used (n)" := n)
+save(t_pairs, "corr_pairs_0.2_or_more", "Pairs with a correlation of 0.2 or more in absolute value, strongest first")
+
+# Heat map: codebook labels, value printed in each cell, colour scale centred on 0.
+suppressPackageStartupMessages(library(ggplot2))
+fig_dir <- file.path("output", "figures")
+dir.create(fig_dir, showWarnings = FALSE, recursive = TRUE)
+hm <- expand.grid(i = seq_along(num_vars), j = seq_along(num_vars)) %>%
+  mutate(x = factor(heading[j], levels = heading),
+         y = factor(heading[i], levels = rev(heading)),
+         r = r_mat[cbind(i, j)],
+         txt = ifelse(is.na(r), "n/a", formatC(r, format = "f", digits = 2)))
+p_hm <- ggplot(hm, aes(x, y, fill = r)) +
+  geom_tile(colour = "white", linewidth = 0.6) +
+  geom_text(aes(label = txt, colour = !is.na(r) & abs(r) > 0.6), size = 3.2, show.legend = FALSE) +
+  scale_colour_manual(values = c(`FALSE` = "grey15", `TRUE` = "white")) +
+  scale_fill_gradient2(low = "#2166AC", mid = "#F7F7F7", high = "#B2182B", midpoint = 0,
+                       limits = c(-1, 1), breaks = seq(-1, 1, 0.5), name = "Correlation",
+                       na.value = "grey80") +
+  labs(title = "Correlation matrix of the numeric variables",
+       subtitle = sprintf(paste0("Pearson correlation, pairwise. %s routine restaurant inspections; ",
+                                 "pairs with a previous-inspection variable use the %s with a previous inspection."),
+                          format(nrow(dat), big.mark = ","),
+                          format(sum(!is.na(dat$prev_score)), big.mark = ",")),
+       x = NULL, y = NULL,
+       caption = paste("n/a: no correlation, because one variable does not vary over the rows the pair shares.",
+                       "Source: City of Minneapolis food inspections; data/processed/restaurant_inspections.rds",
+                       sep = "\n")) +
+  coord_fixed() +
+  theme_minimal(base_size = 10) +
+  theme(axis.text.x = element_text(angle = 40, hjust = 1), panel.grid = element_blank(),
+        plot.title.position = "plot", plot.caption.position = "plot")
+fig_path <- file.path(fig_dir, "corr_heatmap.png")
+ggsave(fig_path, p_hm, width = 11, height = 9.5, dpi = 200, bg = "white")
+cat("Saved", fig_path, "\n")
+if (nrow(na_pairs) > 0) cat("No correlation (one variable constant over shared rows):",
+                            paste(num_vars[na_pairs[, 1]], "x", num_vars[na_pairs[, 2]], collapse = "; "), "\n")
+cat(sprintf("Correlation rows: %s for pairs of complete variables; %s for pairs with prev_score or prev_pass_no_p1.\n",
+            format(min(n_mat[!grepl("^prev_", num_vars), !grepl("^prev_", num_vars)]), big.mark = ","),
+            format(min(n_mat), big.mark = ",")))
 
 # ---- Check: every neighborhood table accounts for all 4,663 inspections ----
 n_all <- nrow(dat)

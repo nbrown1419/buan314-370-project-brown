@@ -35,7 +35,8 @@ commas <- function(x) format(x, big.mark = ",", scientific = FALSE, trim = TRUE)
 
 # ---- Read the codebook table ----
 split_row <- function(r) trimws(strsplit(gsub("^\\||\\|$", "", r), "\\|")[[1]])
-cb_rows <- grep("^\\| `[a-z0-9_]+` \\|", cb_lines, value = TRUE)
+cb_main <- cb_lines[seq_len(min(c(grep("^## ", cb_lines), length(cb_lines) + 1)) - 1)]  # variable table only
+cb_rows <- grep("^\\| `[a-z0-9_]+` \\|", cb_main, value = TRUE)
 cb <- do.call(rbind, lapply(cb_rows, function(r) {
   c <- split_row(r)
   data.frame(name = gsub("`", "", c[1]), type = c[3], allowed = c[5], missing = c[6])

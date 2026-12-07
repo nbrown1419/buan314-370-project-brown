@@ -1,6 +1,6 @@
 # Codebook
 
-_Written by `scripts/04_write_codebook.R` on 2026-12-06 21:10 CST. Ranges and missing shares are computed from `data/processed/restaurant_inspections.rds` (4,663 rows, 21 columns). Rerun the script rather than editing by hand; labels typed into blank Label cells are kept._
+_Written by `scripts/04_write_codebook.R` on 2026-12-06 21:47 CST. Ranges and missing shares are computed from `data/processed/restaurant_inspections.rds` (4,663 rows, 21 columns). Rerun the script rather than editing by hand; labels typed into blank Label cells are kept._
 
 Definitions are quoted from the publisher's data dictionary, `data/raw/Bulk-data-field-descriptions.pdf` ("Bulk data field descriptions", last updated September 2024), with page and field name. Where the dictionary does not define a variable, the Notes say UNDOCUMENTED and the Label is left blank for the analyst. Step numbers refer to `documentation/wrangling_log.md`.
 
@@ -34,6 +34,18 @@ Definitions are quoted from the publisher's data dictionary, `data/raw/Bulk-data
 - Variables whose definition the dictionary gives: 8. UNDOCUMENTED (label left for the analyst): 13.
 - Variables with observed values outside their stated allowed values: none.
 - `ward` has no stated allowed values, so it is not checked here.
+
+## How the 0 and 1 variables are coded
+
+These variables take only the values 0 and 1. They are created by this project (none is defined in the publisher's dictionary) and are used as numbers in the correlation matrix (`scripts/06_explore.R`).
+
+| Variable | 1 means | 0 means | Missing | Step |
+|---|---|---|---|---|
+| pass_no_p1 | No row of the inspection has `ViolationPriority` = "Priority1" | At least one row of the inspection has `ViolationPriority` = "Priority1" | Never | 17 |
+| prev_pass_no_p1 | The restaurant's previous routine inspection had no Priority 1 violation | The restaurant's previous routine inspection had at least one Priority 1 violation | When the restaurant has no earlier routine inspection in the data | 19 |
+| same_day_pair | Another inspection ID exists for the same restaurant on the same date | No other inspection ID for the same restaurant on that date | Never | 8 |
+| score_mismatch | The score differs from 100 minus the inspection's violation points | The score equals 100 minus the violation points | Never | 9 |
+| low_inspection_id | The inspection ID is under 1,000,000 | The inspection ID is 1,000,000 or more | Never | 14 |
 
 ## Allowed neighborhood names
 

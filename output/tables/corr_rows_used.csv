@@ -1,0 +1,14 @@
+Variable,Year the inspection was completed,month (no label yet),Inspection score,pass_no_p1 (no label yet),prev_score (no label yet),prev_pass_no_p1 (no label yet),n_violations (no label yet),n_priority1 (no label yet),n_priority2 (no label yet),n_priority3 (no label yet),same_day_pair (no label yet),score_mismatch (no label yet),low_inspection_id (no label yet)
+Year the inspection was completed,4663,4663,4663,4663,3108,3108,4663,4663,4663,4663,4663,4663,4663
+month (no label yet),4663,4663,4663,4663,3108,3108,4663,4663,4663,4663,4663,4663,4663
+Inspection score,4663,4663,4663,4663,3108,3108,4663,4663,4663,4663,4663,4663,4663
+pass_no_p1 (no label yet),4663,4663,4663,4663,3108,3108,4663,4663,4663,4663,4663,4663,4663
+prev_score (no label yet),3108,3108,3108,3108,3108,3108,3108,3108,3108,3108,3108,3108,3108
+prev_pass_no_p1 (no label yet),3108,3108,3108,3108,3108,3108,3108,3108,3108,3108,3108,3108,3108
+n_violations (no label yet),4663,4663,4663,4663,3108,3108,4663,4663,4663,4663,4663,4663,4663
+n_priority1 (no label yet),4663,4663,4663,4663,3108,3108,4663,4663,4663,4663,4663,4663,4663
+n_priority2 (no label yet),4663,4663,4663,4663,3108,3108,4663,4663,4663,4663,4663,4663,4663
+n_priority3 (no label yet),4663,4663,4663,4663,3108,3108,4663,4663,4663,4663,4663,4663,4663
+same_day_pair (no label yet),4663,4663,4663,4663,3108,3108,4663,4663,4663,4663,4663,4663,4663
+score_mismatch (no label yet),4663,4663,4663,4663,3108,3108,4663,4663,4663,4663,4663,4663,4663
+low_inspection_id (no label yet),4663,4663,4663,4663,3108,3108,4663,4663,4663,4663,4663,4663,4663

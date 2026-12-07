@@ -287,7 +287,8 @@ v <- v[names(dat)]                          # same order as the file
 if (file.exists(codebook_path)) {
   old <- readLines(codebook_path, warn = FALSE)
   if (!any(old == "| Name | Label | Type | Units | Allowed values | Missing | From | Transformation | Notes |")) old <- character(0)  # only this format has a Label column
-  rows <- grep("^\\| `[a-z0-9_]+` \\|", old, value = TRUE)
+  main_table <- old[seq_len(min(c(grep("^## ", old), length(old) + 1)) - 1)]  # variable table only, before the first "## " section
+  rows <- grep("^\\| `[a-z0-9_]+` \\|", main_table, value = TRUE)
   for (r in rows) {
     cells <- trimws(strsplit(gsub("^\\||\\|$", "", r), "\\|")[[1]])
     nm <- gsub("`", "", cells[1])
@@ -328,6 +329,18 @@ lines <- c(
   sprintf("- Variables with observed values outside their stated allowed values: %s.",
           if (length(outside) == 0) "none" else paste0("`", outside, "`", collapse = ", ")),
   "- `ward` has no stated allowed values, so it is not checked here.",
+  "",
+  "## How the 0 and 1 variables are coded",
+  "",
+  "These variables take only the values 0 and 1. They are created by this project (none is defined in the publisher's dictionary) and are used as numbers in the correlation matrix (`scripts/06_explore.R`).",
+  "",
+  "| Variable | 1 means | 0 means | Missing | Step |",
+  "|---|---|---|---|---|",
+  "| pass_no_p1 | No row of the inspection has `ViolationPriority` = \"Priority1\" | At least one row of the inspection has `ViolationPriority` = \"Priority1\" | Never | 17 |",
+  "| prev_pass_no_p1 | The restaurant's previous routine inspection had no Priority 1 violation | The restaurant's previous routine inspection had at least one Priority 1 violation | When the restaurant has no earlier routine inspection in the data | 19 |",
+  "| same_day_pair | Another inspection ID exists for the same restaurant on the same date | No other inspection ID for the same restaurant on that date | Never | 8 |",
+  "| score_mismatch | The score differs from 100 minus the inspection's violation points | The score equals 100 minus the violation points | Never | 9 |",
+  "| low_inspection_id | The inspection ID is under 1,000,000 | The inspection ID is 1,000,000 or more | Never | 14 |",
   "",
   "## Allowed neighborhood names",
   "",

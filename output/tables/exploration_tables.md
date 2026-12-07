@@ -1015,3 +1015,79 @@ File: `output/tables/q10_priority1_by_previous_result.csv`. 247 rows; 212 flagge
 | Windom Park | Previous 0 = at least one Priority 1 violation | 19 | 11 | 57.9 | yes |
 | Windom Park | Previous 1 = no Priority 1 violation | 9 | 3 | 33.3 | yes |
 | Windom Park | None: no earlier routine inspection in the data | 12 | 9 | 75 | yes |
+
+## Correlation matrix of every numeric variable (Pearson, pairwise)
+
+File: `output/tables/corr_matrix.csv`. 13 rows; 0 flagged as fewer than 30 rows.
+
+| Variable | Year the inspection was completed | month (no label yet) | Inspection score | pass_no_p1 (no label yet) | prev_score (no label yet) | prev_pass_no_p1 (no label yet) | n_violations (no label yet) | n_priority1 (no label yet) | n_priority2 (no label yet) | n_priority3 (no label yet) | same_day_pair (no label yet) | score_mismatch (no label yet) | low_inspection_id (no label yet) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Year the inspection was completed | 1 | -0.06 | 0.06 | 0.05 | 0.05 | 0.02 | -0.08 | -0.04 | -0.07 | -0.07 | -0.02 | -0.03 | -0.05 |
+| month (no label yet) | -0.06 | 1 | -0.02 | -0.04 | -0.01 | -0.03 | 0.02 | 0.03 | 0.01 | 0.02 | -0.01 | -0.03 | 0 |
+| Inspection score | 0.06 | -0.02 | 1 | 0.6 | 0.44 | 0.26 | -0.79 | -0.86 | -0.76 | -0.44 | 0 | -0.24 | 0.03 |
+| pass_no_p1 (no label yet) | 0.05 | -0.04 | 0.6 | 1 | 0.26 | 0.25 | -0.47 | -0.72 | -0.29 | -0.27 | 0 | 0.02 | 0.02 |
+| prev_score (no label yet) | 0.05 | -0.01 | 0.44 | 0.26 | 1 | 0.59 | -0.41 | -0.33 | -0.35 | -0.31 | -0.01 | -0.21 |  |
+| prev_pass_no_p1 (no label yet) | 0.02 | -0.03 | 0.26 | 0.25 | 0.59 | 1 | -0.27 | -0.26 | -0.21 | -0.19 | 0 | 0.03 |  |
+| n_violations (no label yet) | -0.08 | 0.02 | -0.79 | -0.47 | -0.41 | -0.27 | 1 | 0.68 | 0.76 | 0.87 | 0 | -0.01 | -0.01 |
+| n_priority1 (no label yet) | -0.04 | 0.03 | -0.86 | -0.72 | -0.33 | -0.26 | 0.68 | 1 | 0.45 | 0.39 | -0.01 | 0 | -0.03 |
+| n_priority2 (no label yet) | -0.07 | 0.01 | -0.76 | -0.29 | -0.35 | -0.21 | 0.76 | 0.45 | 1 | 0.43 | 0.01 | 0.02 | -0.01 |
+| n_priority3 (no label yet) | -0.07 | 0.02 | -0.44 | -0.27 | -0.31 | -0.19 | 0.87 | 0.39 | 0.43 | 1 | 0 | -0.03 | 0.01 |
+| same_day_pair (no label yet) | -0.02 | -0.01 | 0 | 0 | -0.01 | 0 | 0 | -0.01 | 0.01 | 0 | 1 | -0.01 | 0 |
+| score_mismatch (no label yet) | -0.03 | -0.03 | -0.24 | 0.02 | -0.21 | 0.03 | -0.01 | 0 | 0.02 | -0.03 | -0.01 | 1 | 0 |
+| low_inspection_id (no label yet) | -0.05 | 0 | 0.03 | 0.02 |  |  | -0.01 | -0.03 | -0.01 | 0.01 | 0 | 0 | 1 |
+
+## Rows used for each correlation
+
+File: `output/tables/corr_rows_used.csv`. 13 rows; 0 flagged as fewer than 30 rows.
+
+| Variable | Year the inspection was completed | month (no label yet) | Inspection score | pass_no_p1 (no label yet) | prev_score (no label yet) | prev_pass_no_p1 (no label yet) | n_violations (no label yet) | n_priority1 (no label yet) | n_priority2 (no label yet) | n_priority3 (no label yet) | same_day_pair (no label yet) | score_mismatch (no label yet) | low_inspection_id (no label yet) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Year the inspection was completed | 4663 | 4663 | 4663 | 4663 | 3108 | 3108 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 |
+| month (no label yet) | 4663 | 4663 | 4663 | 4663 | 3108 | 3108 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 |
+| Inspection score | 4663 | 4663 | 4663 | 4663 | 3108 | 3108 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 |
+| pass_no_p1 (no label yet) | 4663 | 4663 | 4663 | 4663 | 3108 | 3108 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 |
+| prev_score (no label yet) | 3108 | 3108 | 3108 | 3108 | 3108 | 3108 | 3108 | 3108 | 3108 | 3108 | 3108 | 3108 | 3108 |
+| prev_pass_no_p1 (no label yet) | 3108 | 3108 | 3108 | 3108 | 3108 | 3108 | 3108 | 3108 | 3108 | 3108 | 3108 | 3108 | 3108 |
+| n_violations (no label yet) | 4663 | 4663 | 4663 | 4663 | 3108 | 3108 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 |
+| n_priority1 (no label yet) | 4663 | 4663 | 4663 | 4663 | 3108 | 3108 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 |
+| n_priority2 (no label yet) | 4663 | 4663 | 4663 | 4663 | 3108 | 3108 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 |
+| n_priority3 (no label yet) | 4663 | 4663 | 4663 | 4663 | 3108 | 3108 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 |
+| same_day_pair (no label yet) | 4663 | 4663 | 4663 | 4663 | 3108 | 3108 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 |
+| score_mismatch (no label yet) | 4663 | 4663 | 4663 | 4663 | 3108 | 3108 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 |
+| low_inspection_id (no label yet) | 4663 | 4663 | 4663 | 4663 | 3108 | 3108 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 |
+
+## Pairs with a correlation of 0.2 or more in absolute value, strongest first
+
+File: `output/tables/corr_pairs_0.2_or_more.csv`. 29 rows; 0 flagged as fewer than 30 rows.
+
+| Rank (by absolute value) | Variable 1 | Variable 2 | Correlation | Rows used (n) |
+|---|---|---|---|---|
+| 1 | n_violations (no label yet) | n_priority3 (no label yet) | 0.87 | 4663 |
+| 2 | Inspection score | n_priority1 (no label yet) | -0.86 | 4663 |
+| 3 | Inspection score | n_violations (no label yet) | -0.79 | 4663 |
+| 4 | Inspection score | n_priority2 (no label yet) | -0.76 | 4663 |
+| 5 | n_violations (no label yet) | n_priority2 (no label yet) | 0.76 | 4663 |
+| 6 | pass_no_p1 (no label yet) | n_priority1 (no label yet) | -0.72 | 4663 |
+| 7 | n_violations (no label yet) | n_priority1 (no label yet) | 0.68 | 4663 |
+| 8 | Inspection score | pass_no_p1 (no label yet) | 0.6 | 4663 |
+| 9 | prev_score (no label yet) | prev_pass_no_p1 (no label yet) | 0.59 | 3108 |
+| 10 | pass_no_p1 (no label yet) | n_violations (no label yet) | -0.47 | 4663 |
+| 11 | n_priority1 (no label yet) | n_priority2 (no label yet) | 0.45 | 4663 |
+| 12 | Inspection score | prev_score (no label yet) | 0.44 | 3108 |
+| 13 | Inspection score | n_priority3 (no label yet) | -0.44 | 4663 |
+| 14 | n_priority2 (no label yet) | n_priority3 (no label yet) | 0.43 | 4663 |
+| 15 | prev_score (no label yet) | n_violations (no label yet) | -0.41 | 3108 |
+| 16 | n_priority1 (no label yet) | n_priority3 (no label yet) | 0.39 | 4663 |
+| 17 | prev_score (no label yet) | n_priority2 (no label yet) | -0.35 | 3108 |
+| 18 | prev_score (no label yet) | n_priority1 (no label yet) | -0.33 | 3108 |
+| 19 | prev_score (no label yet) | n_priority3 (no label yet) | -0.31 | 3108 |
+| 20 | pass_no_p1 (no label yet) | n_priority2 (no label yet) | -0.29 | 4663 |
+| 21 | pass_no_p1 (no label yet) | n_priority3 (no label yet) | -0.27 | 4663 |
+| 22 | prev_pass_no_p1 (no label yet) | n_violations (no label yet) | -0.27 | 3108 |
+| 23 | prev_pass_no_p1 (no label yet) | n_priority1 (no label yet) | -0.26 | 3108 |
+| 24 | Inspection score | prev_pass_no_p1 (no label yet) | 0.26 | 3108 |
+| 25 | pass_no_p1 (no label yet) | prev_score (no label yet) | 0.26 | 3108 |
+| 26 | pass_no_p1 (no label yet) | prev_pass_no_p1 (no label yet) | 0.25 | 3108 |
+| 27 | Inspection score | score_mismatch (no label yet) | -0.24 | 4663 |
+| 28 | prev_pass_no_p1 (no label yet) | n_priority2 (no label yet) | -0.21 | 3108 |
+| 29 | prev_score (no label yet) | score_mismatch (no label yet) | -0.21 | 3108 |
