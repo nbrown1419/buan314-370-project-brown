@@ -372,3 +372,76 @@ print(fig03_summary, row.names = FALSE)
 cat("\nPer-bar counts (output/tables/fig03_priority1_count.csv):\n")
 print(select(fig03_table, n_priority1, pass_no_p1, inspections, share_pct, fewer_than_30),
       row.names = FALSE)
+
+# ---- fig04: sub-question 4, inspections by facility risk level --------------
+# One bar per risk level (1, 2, 3), in order, each in its fixed color from the
+# project palette (one purple, light to dark). Each bar is labelled with its
+# count and share; a bracket over levels 2 and 3 gives their combined total,
+# the comparison the analyst wants seen first (level 1 against 2 and 3).
+fig04_table <- dat %>%
+  count(risk_level, name = "inspections") %>%
+  mutate(risk_level = as.character(risk_level),
+         group = fig_label("risk_level", risk_level),
+         share_pct = round(100 * inspections / n_rows, 1),
+         fewer_than_30 = ifelse(inspections < 30, "yes", ""))
+stopifnot(sum(fig04_table$inspections) == n_rows)
+
+# Same numbers as the sub-question 4 table from 06_explore.R?
+q04 <- read.csv(file.path("output", "tables", "q04_risk_level.csv"), check.names = FALSE)
+stopifnot(all(fig04_table$inspections ==
+              q04[[2]][match(fig04_table$risk_level, as.character(q04[[1]]))]))
+write.csv(fig04_table, file.path("output", "tables", "fig04_risk_level.csv"), row.names = FALSE)
+
+n_l1  <- fig04_table$inspections[fig04_table$risk_level == "1"]
+n_l23 <- n_rows - n_l1
+y_top4 <- max(fig04_table$inspections)
+bracket4_y <- max(fig04_table$inspections[fig04_table$risk_level != "1"]) + y_top4 * 0.12
+
+fig04 <- ggplot(fig04_table, aes(x = group, y = inspections, fill = group)) +
+  geom_col(width = 0.65) +
+  geom_text(aes(label = paste0(fmt(inspections), " (", sprintf("%.1f", share_pct), "%)")),
+            vjust = -0.5, size = FIG_BASE * 0.7 / .pt, colour = fig_ink[["text"]]) +
+  # bracket over levels 2 and 3
+  annotate("segment", x = 1.7, xend = 3.3, y = bracket4_y, yend = bracket4_y,
+           colour = fig_ink[["text_muted"]], linewidth = 0.4) +
+  annotate("segment", x = c(1.7, 3.3), xend = c(1.7, 3.3),
+           y = bracket4_y, yend = bracket4_y - y_top4 * 0.03,
+           colour = fig_ink[["text_muted"]], linewidth = 0.4) +
+  annotate("text", x = 2.5, y = bracket4_y, vjust = -0.5,
+           label = paste0("Levels 2 and 3 combined: ", fmt(n_l23), " (", pct(n_l23), "%)"),
+           size = FIG_BASE * 0.7 / .pt, colour = fig_ink[["text"]], fontface = "bold") +
+  scale_fill_project("risk_level", guide = "none") +
+  scale_y_continuous(limits = c(0, y_top4 * 1.12), expand = c(0, 0), labels = fmt) +
+  labs(title = paste0("3,848 of inspections with a Facility Risk Level 1 (82.5%), 707 of\n",
+                      "inspections with a Facility Risk Level 2 (15.2%), and 108 inspections\n",
+                      "with a Facility Risk Level 3 (2.3%)."),
+       x = axis_title("risk_level"),
+       y = "Inspections (count)",
+       caption = paste0(SOURCE_NOTE, "\n",
+                        "Bar labels: inspections (% of all ", fmt(n_rows), ").")) +
+  theme_project(base_size = FIG_BASE) +
+  theme(panel.grid.major.x = element_blank(),
+        plot.title = element_text(size = rel(1)))
+save_figure(fig04, "fig04_risk_level", width = FIG_WIDTH, height = 4.75,
+            formats = c("png", "pdf"), dpi = 300)
+
+fig04_summary <- data.frame(
+  measure = c("Inspections (rows)",
+              "Risk Level 1: n", "Risk Level 1: % of all",
+              "Risk Level 2: n", "Risk Level 2: % of all",
+              "Risk Level 3: n", "Risk Level 3: % of all",
+              "Levels 2 and 3 combined: n", "Levels 2 and 3 combined: % of all",
+              "Levels with fewer than 30 inspections"),
+  value = c(fmt(n_rows),
+            fmt(n_l1), pct(n_l1),
+            fmt(fig04_table$inspections[2]), pct(fig04_table$inspections[2]),
+            fmt(fig04_table$inspections[3]), pct(fig04_table$inspections[3]),
+            fmt(n_l23), pct(n_l23),
+            ifelse(any(fig04_table$inspections < 30),
+                   paste(fig04_table$risk_level[fig04_table$inspections < 30], collapse = ", "),
+                   "none"))
+)
+write.csv(fig04_summary, file.path("output", "tables", "fig04_risk_level_summary.csv"),
+          row.names = FALSE)
+cat("\nTable behind fig04 (output/tables/fig04_risk_level_summary.csv):\n")
+print(fig04_summary, row.names = FALSE)
