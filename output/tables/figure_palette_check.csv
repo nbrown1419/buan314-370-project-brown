@@ -1,0 +1,14 @@
+"variable","category_1","category_2","normal","protanopia","deuteranopia","tritanopia","worst_cvd","kind","pass"
+"pass_no_p1","No Priority 1 violation","At least one Priority 1 violation",30.1,22.3,28.4,30.5,22.3,"categorical",TRUE
+"prev_pass_no_p1","Previous: no Priority 1 violation","Previous: at least one Priority 1 violation",30.1,22.3,28.4,30.5,22.3,"categorical",TRUE
+"prev_pass_no_p1","Previous: no Priority 1 violation","No earlier routine inspection",17.1,14.3,18.2,13.9,13.9,"categorical",TRUE
+"prev_pass_no_p1","Previous: at least one Priority 1 violation","No earlier routine inspection",16.6,14.6,13.1,20,13.1,"categorical",TRUE
+"risk_level","Risk Level 1","Risk Level 2",20.8,21.2,21.5,19.9,19.9,"ordered",TRUE
+"risk_level","Risk Level 1","Risk Level 3",40.5,38.7,40.3,40.5,38.7,"ordered",TRUE
+"risk_level","Risk Level 2","Risk Level 3",20.4,18.3,19.3,20.7,18.3,"ordered",TRUE
+"year","2023","2024",12.7,11.8,12.6,12.6,11.8,"ordered",TRUE
+"year","2023","2025",26.8,26.4,26.8,26,26,"ordered",TRUE
+"year","2023","2026 (partial year)",42.6,43.1,42.5,42,42,"ordered",TRUE
+"year","2024","2025",14.3,14.7,14.2,13.9,13.9,"ordered",TRUE
+"year","2024","2026 (partial year)",30.3,31.3,30,30.1,30,"ordered",TRUE
+"year","2025","2026 (partial year)",16,16.7,15.8,16.2,15.8,"ordered",TRUE

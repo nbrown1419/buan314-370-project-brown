@@ -1,0 +1,13 @@
+"variable","value","label","hex","kind","lightness","contrast_on_white"
+"pass_no_p1","1","No Priority 1 violation","#2B6CB0","categorical",0.524,5.42
+"pass_no_p1","0","At least one Priority 1 violation","#D3600F","categorical",0.622,3.85
+"prev_pass_no_p1","1","Previous: no Priority 1 violation","#2B6CB0","categorical",0.524,5.42
+"prev_pass_no_p1","0","Previous: at least one Priority 1 violation","#D3600F","categorical",0.622,3.85
+"prev_pass_no_p1","NA","No earlier routine inspection","#8C8C8C","categorical",0.64,3.36
+"risk_level","1","Risk Level 1","#C4A8E8","ordered",0.778,2.08
+"risk_level","2","Risk Level 2","#8B5FCF","ordered",0.584,4.53
+"risk_level","3","Risk Level 3","#4B2390","ordered",0.381,10.81
+"year","2023","2023","#7FBFB1","ordered",0.757,2.1
+"year","2024","2024","#3E9C8C","ordered",0.632,3.31
+"year","2025","2025","#1A6F63","ordered",0.49,6
+"year","2026","2026 (partial year)","#073F37","ordered",0.331,11.83

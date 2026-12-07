@@ -9,7 +9,8 @@ scripts <- c(
   "scripts/03_clean_data.R",
   "scripts/04_write_codebook.R",
   "scripts/05_validate_data.R",
-  "scripts/06_explore.R"
+  "scripts/06_explore.R",
+  "scripts/07_figure_style.R"
 )
 
 for (s in scripts) {
