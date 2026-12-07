@@ -11,3 +11,5 @@
 "Minimum",32
 "Maximum",100
 "Distinct scores (bars)",28
+"Scoring below 70 (n)",50
+"Scoring below 70 (% of n)",1.1
