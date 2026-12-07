@@ -1,0 +1,64 @@
+# Exploratory data analysis plan
+
+**Problem statement (descriptive):** A City of Minneapolis Health Department environmental health operations manager needs to see how routine restaurant inspection scores vary across Minneapolis neighborhoods, to understand whether certain neighborhoods pose a higher health risk than others.
+
+**Data:** `data/processed/restaurant_inspections.rds`, with 4,663 routine restaurant inspections from 2023-01-03 to 2026-11-18. Variable definitions are in `documentation/codebook.md`.
+
+**Status:** Plan only. No analysis has been run. The analyst fills in the last two columns.
+
+## Sub-questions
+
+| # | Sub-question | Variables involved | Summary or comparison that would answer it | Chart form | What I expect | What I found |
+|---|---|---|---|---|---|---|
+| 1 | How are routine inspection scores distributed? | `score` | Count, mean, median, quartiles, minimum and maximum of `score`, plus the count and share of inspections scoring 100 (n = 4,663) | Histogram of `score` (1-point bins) | | |
+| 2 | How many routine inspections and restaurants does each neighborhood have, and how many inspections have no neighborhood? | `neighborhood`, `facility_id` | Per neighborhood: number of inspections and number of distinct restaurants; count of inspections with missing `neighborhood` | Horizontal bar chart of inspections per neighborhood, sorted | | |
+| 3 | What share of routine inspections found at least one Priority 1 violation, and how many Priority 1 violations do inspections have? | `pass_no_p1`, `n_priority1` | Count and share of inspections with `pass_no_p1` = 0 and = 1; counts of inspections with 0, 1, 2, ... Priority 1 violations | Bar chart of counts by `n_priority1` | | |
+| 4 | How are the inspections spread across the city's facility risk levels? | `risk_level` | Count and share of inspections at risk level 1, 2 and 3 | Bar chart of counts by risk level | | |
+| 5 | How do routine inspection scores vary across neighborhoods? | `score`, `neighborhood` | Per neighborhood: n, median, mean and interquartile range of `score`, ranked by median | Box plot for each neighborhood, sorted by median, with n shown | | |
+| 6 | Which neighborhoods have the highest share of inspections with at least one Priority 1 violation? | `pass_no_p1`, `neighborhood` | Per neighborhood: count and share of inspections with `pass_no_p1` = 0, with n, ranked | Ranked dot plot of the share, with n labelled | | |
+| 7 | Do neighborhoods differ in how many Priority 1 violations an inspection finds? | `n_priority1`, `neighborhood` | Per neighborhood: mean and median `n_priority1` per inspection, with n, ranked | Ranked dot plot of the mean, with n labelled | | |
+| 8 | Do neighborhoods differ in their mix of facility risk levels? | `risk_level`, `neighborhood` | Per neighborhood: count and share of inspections at each risk level, with n | 100% stacked bar chart, one bar per neighborhood | | |
+| 9 | How closely do inspection scores line up with the Priority 1 result? | `score`, `pass_no_p1` | n, median, mean and quartiles of `score` for inspections with and without a Priority 1 violation; how much the two ranges overlap | Side-by-side box plots of `score` for `pass_no_p1` = 0 and 1 | | |
+| 10 | Do neighborhood differences in scores still appear when restaurants of the same risk level are compared? | `score`, `neighborhood`, `risk_level` | Median `score` per neighborhood within each risk level, with n in each cell; cells with few inspections marked | Small multiples: one ranked dot plot per risk level | | |
+| 11 | Do the same neighborhoods stand out in every year? | `score`, `pass_no_p1`, `neighborhood`, `year` | Per neighborhood and year: n, median `score` and share with a Priority 1 violation; 2026 marked as a partial year (to 2026-11-18) | Heatmap with neighborhoods as rows and years as columns, n shown in each cell | | |
+| 12 | Within each neighborhood, do restaurants with a Priority 1 violation at their previous routine inspection have one again? | `pass_no_p1`, `prev_pass_no_p1`, `neighborhood` | Per neighborhood: share with `pass_no_p1` = 0, split by `prev_pass_no_p1` = 0 or 1, with n in each group; the 1,555 inspections with no previous inspection are counted separately | Paired dot plot: two dots per neighborhood, one for each previous result | | |
+
+## Which part of the problem statement each sub-question serves
+
+The statement is split into three parts:
+
+- **A:** "routine restaurant inspection scores"
+- **B:** "vary across Minneapolis neighborhoods"
+- **C:** "whether certain neighborhoods pose a higher health risk than others"
+
+| # | Part | How it traces |
+|---|---|---|
+| 1 | A | Describes the scores themselves before comparing them. |
+| 2 | B | Shows how many inspections stand behind each neighborhood's figures. |
+| 3 | C | Describes the Priority 1 measure that sub-questions 6, 7, 9, 11 and 12 use for "health risk". |
+| 4 | C | Describes the city's own risk categories. |
+| 5 | A + B | Compares scores across neighborhoods (the core of the statement). |
+| 6 | C | Asks which neighborhoods have a higher share of Priority 1 findings. |
+| 7 | C | Asks the same question by the number of Priority 1 violations. |
+| 8 | B + C | Asks whether neighborhoods differ in the kind of restaurants inspected. |
+| 9 | A + C | Asks whether scores and the Priority 1 measure tell the same story about risk. |
+| 10 | A + B + C | Compares neighborhoods' scores within each risk level. |
+| 11 | B + C ("certain neighborhoods") | Asks whether the neighborhoods that stand out are the same ones every year. |
+| 12 | C ("pose a higher health risk") | Asks whether Priority 1 findings repeat at the same restaurants, neighborhood by neighborhood. |
+
+**Coverage**
+
+- **One variable:** sub-questions 1, 2, 3 and 4.
+- **Two variables:** sub-questions 5, 6, 7, 8 and 9.
+- **Three variables:** sub-questions 10, 11 and 12.
+- **Time:** sub-question 11 (`year`).
+- **Place:** `neighborhood` in sub-questions 2, 5–8 and 10–12.
+
+The data has no map coordinates, so the charts are rankings rather than maps. `ward` is available as a second place variable but is not part of the statement.
+
+## Decisions left to the analyst (no choice has been made)
+
+- **What counts as "health risk".** The data dictionary defines `ViolationPriority` only as "Severity of the violation". It defines `RiskLevel` as a categorization by food preparation methods that "is not determined through previous performance on inspections". The plan uses three possible measures: score, Priority 1 violations and risk level. Which measure or measures answer the statement is your decision.
+- **Missing neighborhood.** 93 inspections have no neighborhood. They could be shown as a separate "missing" group or left out of the neighborhood comparisons.
+- **Small neighborhoods.** You could set a minimum number of inspections a neighborhood needs before it is ranked.
+- **Flagged rows.** `same_day_pair` (16), `score_mismatch` (39) and `low_inspection_id` (11) are kept in the data. They could be included as they are or shown separately.
