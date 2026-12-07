@@ -15,8 +15,11 @@ if (!interactive()) pdf(NULL)   # draw off-screen: no stray Rplots.pdf
 # - pass_no_p1 / prev_pass_no_p1: blue = no Priority 1 violation,
 #   orange = at least one, grey = no earlier routine inspection. The previous
 #   result reuses the same blue and orange so the meaning stays the same.
-# - risk_level and year are ordered, so each uses one hue from light (first)
-#   to dark (last).
+# - risk_level and year are ordered, so each uses one hue, stepping in
+#   lightness. year runs light (2023) to dark (2026). risk_level runs dark
+#   (Level 1) to light (Level 3): the city's dictionary describes Level 1 as
+#   typically full-service restaurants and Level 3 as very limited food
+#   handling, so the darkest color goes with the most food preparation.
 # - score_100 is not a column in the data: it groups `score` into a perfect
 #   100 against everything below 100, for figures that pick out the 100s
 #   (figure 1). Blue = 100 (a score of 100 has no violations, so no Priority 1
@@ -45,7 +48,7 @@ fig_palette <- data.frame(
             "Distinct restaurants", "Routine inspections"),
   hex = c("#2B6CB0", "#D3600F",
           "#2B6CB0", "#D3600F", "#8C8C8C",
-          "#C4A8E8", "#8B5FCF", "#4B2390",
+          "#4B2390", "#8B5FCF", "#C4A8E8",
           "#7FBFB1", "#3E9C8C", "#1A6F63", "#073F37",
           "#2B6CB0", "#7F95AC",
           "#91B3DC", "#2B6CB0"),

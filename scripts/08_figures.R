@@ -392,38 +392,76 @@ stopifnot(all(fig04_table$inspections ==
               q04[[2]][match(fig04_table$risk_level, as.character(q04[[1]]))]))
 write.csv(fig04_table, file.path("output", "tables", "fig04_risk_level.csv"), row.names = FALSE)
 
+# Review fixes (prompt-log row 59):
+#  1. Two bars: Risk Level 1 against Risk Levels 2 and 3 combined (stacked
+#     Level 2 + Level 3), so the 82.5% against 17.5% comparison is drawn.
+#  2. A subtitle gives the city's definition of the levels (dictionary p. 1,
+#     as quoted in the codebook): set from food preparation, not from
+#     inspection results.
+#  3. Palette changed so Level 1 is the darkest (most food preparation);
+#     the largest bar is no longer the palest.
+#  4. Distinct restaurants are given beside the inspection counts.
+#  5. The axis is in % (the title's unit) and the subtitle names the comparison.
+fig04_table <- fig04_table %>%
+  left_join(dat %>% mutate(risk_level = as.character(risk_level)) %>%
+              group_by(risk_level) %>% summarise(restaurants = n_distinct(facility_id)),
+            by = "risk_level")
 n_l1  <- fig04_table$inspections[fig04_table$risk_level == "1"]
 n_l23 <- n_rows - n_l1
-y_top4 <- max(fig04_table$inspections)
-bracket4_y <- max(fig04_table$inspections[fig04_table$risk_level != "1"]) + y_top4 * 0.12
+r_l1  <- fig04_table$restaurants[fig04_table$risk_level == "1"]
+r_l23 <- sum(fig04_table$restaurants[fig04_table$risk_level != "1"])
+bars4 <- c("Risk Level 1", "Risk Levels 2 and 3")
+fig04_plot <- fig04_table %>%
+  mutate(bar = factor(ifelse(risk_level == "1", bars4[1], bars4[2]), levels = bars4),
+         # Level 2 at the bottom of the stacked bar, Level 3 on top
+         group = factor(group, levels = rev(levels(group))))
+fig04_totals <- data.frame(bar = factor(bars4, levels = bars4),
+                           share = c(100 * n_l1, 100 * n_l23) / n_rows,
+                           label = c(paste0(pct(n_l1), "%\n", fmt(n_l1), " inspections\n",
+                                            fmt(r_l1), " restaurants"),
+                                     paste0(pct(n_l23), "%\n", fmt(n_l23), " inspections\n",
+                                            fmt(r_l23), " restaurants")))
+seg4 <- fig04_table %>% filter(risk_level != "1") %>%
+  mutate(bar = factor(bars4[2], levels = bars4),
+         y = ifelse(risk_level == "2", share_pct / 2,
+                    fig04_table$share_pct[fig04_table$risk_level == "2"] + share_pct / 2),
+         label = paste0("Level ", risk_level, ": ", sprintf("%.1f", share_pct), "% (",
+                        fmt(inspections), " inspections, ", fmt(restaurants), " restaurants)"))
 
-fig04 <- ggplot(fig04_table, aes(x = group, y = inspections, fill = group)) +
-  geom_col(width = 0.65) +
-  geom_text(aes(label = paste0(fmt(inspections), " (", sprintf("%.1f", share_pct), "%)")),
-            vjust = -0.5, size = FIG_BASE * 0.7 / .pt, colour = fig_ink[["text"]]) +
-  # bracket over levels 2 and 3
-  annotate("segment", x = 1.7, xend = 3.3, y = bracket4_y, yend = bracket4_y,
-           colour = fig_ink[["text_muted"]], linewidth = 0.4) +
-  annotate("segment", x = c(1.7, 3.3), xend = c(1.7, 3.3),
-           y = bracket4_y, yend = bracket4_y - y_top4 * 0.03,
-           colour = fig_ink[["text_muted"]], linewidth = 0.4) +
-  annotate("text", x = 2.5, y = bracket4_y, vjust = -0.5,
-           label = paste0("Levels 2 and 3 combined: ", fmt(n_l23), " (", pct(n_l23), "%)"),
-           size = FIG_BASE * 0.7 / .pt, colour = fig_ink[["text"]], fontface = "bold") +
+fig04 <- ggplot(fig04_plot, aes(x = bar, y = share_pct)) +
+  geom_col(aes(fill = group), width = 0.55, colour = "white", linewidth = 0.6) +
+  geom_text(data = fig04_totals, aes(x = bar, y = share, label = label), vjust = -0.15,
+            lineheight = 0.9, size = FIG_BASE * 0.68 / .pt, colour = fig_ink[["text"]]) +
+  # labels for the two parts of the stacked bar, to its right
+  geom_segment(data = seg4, aes(x = 2.29, xend = 2.36, y = y, yend = c(y[1], y[2] + 3)),
+               colour = fig_ink[["text_muted"]], linewidth = 0.3) +
+  geom_text(data = seg4, aes(x = 2.38, y = c(y[1], y[2] + 3), label = label), hjust = 0,
+            size = FIG_BASE * 0.6 / .pt, colour = fig_ink[["text"]]) +
   scale_fill_project("risk_level", guide = "none") +
-  scale_y_continuous(limits = c(0, y_top4 * 1.12), expand = c(0, 0), labels = fmt) +
+  scale_x_discrete(expand = expansion(add = c(0.5, 1.6))) +
+  scale_y_continuous(limits = c(0, 100), breaks = seq(0, 100, 25), expand = c(0, 0),
+                     labels = function(x) paste0(x, "%")) +
+  coord_cartesian(clip = "off") +
   labs(title = paste0("3,848 of inspections with a Facility Risk Level 1 (82.5%), 707 of\n",
                       "inspections with a Facility Risk Level 2 (15.2%), and 108 inspections\n",
                       "with a Facility Risk Level 3 (2.3%)."),
+       subtitle = paste0("Level 1 against Levels 2 and 3 combined. The city sets the level from ",
+                         "food preparation, not inspection results:\n",
+                         "1 = typically full-service restaurants; 2 = do not prepare large ",
+                         "amounts of food in advance;\n3 = very limited food handling, ",
+                         "often pre-packaged items (data dictionary, RiskLevel)."),
        x = axis_title("risk_level"),
-       y = "Inspections (count)",
+       y = paste0("Share of inspections (% of ", fmt(n_rows), ")"),
        caption = paste0(SOURCE_NOTE, "\n",
-                        "Bar labels: inspections (% of all ", fmt(n_rows), ").")) +
+                        "Bars count inspections; restaurants are distinct ",
+                        axis_title("facility_id"), " (each has one risk level).")) +
   theme_project(base_size = FIG_BASE) +
   theme(panel.grid.major.x = element_blank(),
-        plot.title = element_text(size = rel(1)))
-save_figure(fig04, "fig04_risk_level", width = FIG_WIDTH, height = 4.75,
+        plot.title = element_text(size = rel(0.95)),
+        plot.subtitle = element_text(size = rel(0.72)))
+save_figure(fig04, "fig04_risk_level", width = FIG_WIDTH, height = 5.5,
             formats = c("png", "pdf"), dpi = 300)
+write.csv(fig04_table, file.path("output", "tables", "fig04_risk_level.csv"), row.names = FALSE)
 
 fig04_summary <- data.frame(
   measure = c("Inspections (rows)",
@@ -431,7 +469,9 @@ fig04_summary <- data.frame(
               "Risk Level 2: n", "Risk Level 2: % of all",
               "Risk Level 3: n", "Risk Level 3: % of all",
               "Levels 2 and 3 combined: n", "Levels 2 and 3 combined: % of all",
-              "Levels with fewer than 30 inspections"),
+              "Levels with fewer than 30 inspections",
+              "Risk Level 1: distinct restaurants", "Levels 2 and 3: distinct restaurants",
+              "Risk Level 2: distinct restaurants", "Risk Level 3: distinct restaurants"),
   value = c(fmt(n_rows),
             fmt(n_l1), pct(n_l1),
             fmt(fig04_table$inspections[2]), pct(fig04_table$inspections[2]),
@@ -439,7 +479,9 @@ fig04_summary <- data.frame(
             fmt(n_l23), pct(n_l23),
             ifelse(any(fig04_table$inspections < 30),
                    paste(fig04_table$risk_level[fig04_table$inspections < 30], collapse = ", "),
-                   "none"))
+                   "none"),
+            fmt(r_l1), fmt(r_l23),
+            fmt(fig04_table$restaurants[2]), fmt(fig04_table$restaurants[3]))
 )
 write.csv(fig04_summary, file.path("output", "tables", "fig04_risk_level_summary.csv"),
           row.names = FALSE)

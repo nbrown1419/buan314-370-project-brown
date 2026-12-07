@@ -13,9 +13,9 @@
   --prev-pass-no-p1-1: #2B6CB0;  /* Previous: no Priority 1 violation */
   --prev-pass-no-p1-0: #D3600F;  /* Previous: at least one Priority 1 violation */
   --prev-pass-no-p1-missing: #8C8C8C;  /* No earlier routine inspection */
-  --risk-level-1: #C4A8E8;  /* Risk Level 1 */
+  --risk-level-1: #4B2390;  /* Risk Level 1 */
   --risk-level-2: #8B5FCF;  /* Risk Level 2 */
-  --risk-level-3: #4B2390;  /* Risk Level 3 */
+  --risk-level-3: #C4A8E8;  /* Risk Level 3 */
   --year-2023: #7FBFB1;  /* 2023 */
   --year-2024: #3E9C8C;  /* 2024 */
   --year-2025: #1A6F63;  /* 2025 */

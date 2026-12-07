@@ -17,7 +17,7 @@ source("scripts/figure_style.R")
 #   every pair within a variable, under protanopia and deuteranopia:
 #     distance >= 8 (clearly different); tritanopia is reported too
 #   categorical variables: normal-vision distance >= 15 for every pair
-#   ordered variables: lightness rises step by step by at least 0.06
+#   ordered variables: lightness steps one way (up or down) by at least 0.06
 #   every color has contrast >= 3 against white, except the lightest step of
 #   an ordered scale, which needs >= 2 and always gets a label or outline
 checks <- list()
@@ -49,10 +49,13 @@ fig_palette$lightness <- round(fig_lightness(fig_palette$hex), 3)
 fig_palette$contrast_on_white <- round(fig_contrast_on_white(fig_palette$hex), 2)
 for (v in unique(fig_palette$variable[fig_palette$kind == "ordered"])) {
   p <- fig_palette[fig_palette$variable == v, ]
-  steps <- -diff(p$lightness)            # light first, so lightness falls
-  if (any(steps < 0.06)) problems <- c(problems, paste0(v, ": lightness steps under 0.06"))
-  if (p$contrast_on_white[1] < 2) problems <- c(problems, paste0(v, ": lightest step too pale"))
-  if (any(p$contrast_on_white[-1] < 3)) problems <- c(problems, paste0(v, ": a step under 3:1 contrast"))
+  steps <- diff(p$lightness)             # light-to-dark or dark-to-light
+  if (!(all(steps <= -0.06) || all(steps >= 0.06))) {
+    problems <- c(problems, paste0(v, ": lightness must step one way by at least 0.06"))
+  }
+  palest <- which.max(p$lightness)
+  if (p$contrast_on_white[palest] < 2) problems <- c(problems, paste0(v, ": lightest step too pale"))
+  if (any(p$contrast_on_white[-palest] < 3)) problems <- c(problems, paste0(v, ": a step under 3:1 contrast"))
 }
 cat_rows <- fig_palette$kind == "categorical"
 if (any(fig_palette$contrast_on_white[cat_rows] < 3)) {
