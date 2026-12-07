@@ -8,7 +8,8 @@ scripts <- c(
   "scripts/02_audit_raw_data.R",
   "scripts/03_clean_data.R",
   "scripts/04_write_codebook.R",
-  "scripts/05_validate_data.R"
+  "scripts/05_validate_data.R",
+  "scripts/06_explore.R"
 )
 
 for (s in scripts) {

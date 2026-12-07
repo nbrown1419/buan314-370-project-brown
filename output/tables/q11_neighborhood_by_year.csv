@@ -1,0 +1,334 @@
+Neighborhood where the restaurant is located,Year the inspection was completed,Year note,Inspections (n),Inspection score - median,pass_no_p1 (no label yet) = 0 (at least one Priority 1 violation) (n),pass_no_p1 (no label yet) = 0 (at least one Priority 1 violation) (%),Fewer than 30 rows
+(no neighborhood),2023,,19,96,9,47.4,yes
+(no neighborhood),2024,,24,96,16,66.7,yes
+(no neighborhood),2025,,29,96,19,65.5,yes
+(no neighborhood),2026,"partial year, to 2026-11-18",21,96,14,66.7,yes
+Armatage,2023,,5,80,4,80,yes
+Armatage,2024,,6,93,4,66.7,yes
+Armatage,2025,,6,94,3,50,yes
+Armatage,2026,"partial year, to 2026-11-18",7,96,2,28.6,yes
+Audubon Park,2023,,10,96,5,50,yes
+Audubon Park,2024,,9,96,3,33.3,yes
+Audubon Park,2025,,9,98,3,33.3,yes
+Audubon Park,2026,"partial year, to 2026-11-18",13,96,5,38.5,yes
+Bancroft,2026,"partial year, to 2026-11-18",1,98,0,0,yes
+Beltrami,2023,,1,84,1,100,yes
+Beltrami,2024,,2,92,1,50,yes
+Beltrami,2025,,2,97,1,50,yes
+Beltrami,2026,"partial year, to 2026-11-18",1,98,0,0,yes
+Bottineau,2023,,3,94,3,100,yes
+Bottineau,2024,,3,100,1,33.3,yes
+Bottineau,2025,,3,94,3,100,yes
+Bottineau,2026,"partial year, to 2026-11-18",4,98,2,50,yes
+Bryn - Mawr,2023,,3,96,1,33.3,yes
+Bryn - Mawr,2024,,3,92,3,100,yes
+Bryn - Mawr,2025,,3,94,3,100,yes
+Bryn - Mawr,2026,"partial year, to 2026-11-18",2,99,0,0,yes
+Camden Industrial,2023,,1,80,1,100,yes
+Camden Industrial,2024,,1,94,1,100,yes
+Camden Industrial,2025,,1,82,1,100,yes
+Camden Industrial,2026,"partial year, to 2026-11-18",2,71,2,100,yes
+Cedar - Isles - Dean,2023,,6,97,3,50,yes
+Cedar - Isles - Dean,2024,,9,96,5,55.6,yes
+Cedar - Isles - Dean,2025,,10,98,4,40,yes
+Cedar - Isles - Dean,2026,"partial year, to 2026-11-18",12,100,3,25,yes
+Cedar Riverside,2023,,29,96,14,48.3,yes
+Cedar Riverside,2024,,36,96,19,52.8,
+Cedar Riverside,2025,,29,92,20,69,yes
+Cedar Riverside,2026,"partial year, to 2026-11-18",28,94,15,53.6,yes
+Central,2023,,15,94,11,73.3,yes
+Central,2024,,18,94,10,55.6,yes
+Central,2025,,22,97,9,40.9,yes
+Central,2026,"partial year, to 2026-11-18",25,94,15,60,yes
+Cleveland,2023,,1,96,1,100,yes
+Cleveland,2024,,2,83,2,100,yes
+Cleveland,2025,,3,76,3,100,yes
+Cleveland,2026,"partial year, to 2026-11-18",3,92,2,66.7,yes
+Columbia Park,2023,,1,100,0,0,yes
+Columbia Park,2024,,1,94,1,100,yes
+Columbia Park,2025,,1,94,1,100,yes
+Columbia Park,2026,"partial year, to 2026-11-18",1,100,0,0,yes
+Como,2023,,8,96,4,50,yes
+Como,2024,,8,89,6,75,yes
+Como,2025,,9,94,7,77.8,yes
+Como,2026,"partial year, to 2026-11-18",9,92,8,88.9,yes
+Cooper,2023,,9,96,4,44.4,yes
+Cooper,2024,,6,95,4,66.7,yes
+Cooper,2025,,9,98,3,33.3,yes
+Cooper,2026,"partial year, to 2026-11-18",11,98,5,45.5,yes
+Corcoran,2023,,6,100,2,33.3,yes
+Corcoran,2024,,5,96,3,60,yes
+Corcoran,2025,,6,99,2,33.3,yes
+Corcoran,2026,"partial year, to 2026-11-18",2,97,1,50,yes
+Diamond Lake,2023,,6,92,5,83.3,yes
+Diamond Lake,2024,,5,98,2,40,yes
+Diamond Lake,2025,,6,95,3,50,yes
+Diamond Lake,2026,"partial year, to 2026-11-18",5,98,1,20,yes
+Downtown East,2023,,17,94,11,64.7,yes
+Downtown East,2024,,21,88,14,66.7,yes
+Downtown East,2025,,21,90,16,76.2,yes
+Downtown East,2026,"partial year, to 2026-11-18",23,92,20,87,yes
+Downtown West,2023,,176,94,98,55.7,
+Downtown West,2024,,181,94,114,63,
+Downtown West,2025,,196,96,100,51,
+Downtown West,2026,"partial year, to 2026-11-18",195,96,99,50.8,
+East Bde Maka Ska,2023,,3,94,2,66.7,yes
+East Bde Maka Ska,2024,,3,92,3,100,yes
+East Bde Maka Ska,2025,,6,93,5,83.3,yes
+East Bde Maka Ska,2026,"partial year, to 2026-11-18",6,90,5,83.3,yes
+East Harriet,2023,,3,94,1,33.3,yes
+East Harriet,2024,,6,96,3,50,yes
+East Harriet,2025,,5,86,4,80,yes
+East Harriet,2026,"partial year, to 2026-11-18",1,90,1,100,yes
+East Isles,2023,,21,96,12,57.1,yes
+East Isles,2024,,19,94,16,84.2,yes
+East Isles,2025,,21,94,18,85.7,yes
+East Isles,2026,"partial year, to 2026-11-18",23,96,14,60.9,yes
+East Phillips,2023,,11,94,7,63.6,yes
+East Phillips,2024,,11,96,7,63.6,yes
+East Phillips,2025,,10,94,9,90,yes
+East Phillips,2026,"partial year, to 2026-11-18",11,94,7,63.6,yes
+Elliot Park,2023,,6,93,4,66.7,yes
+Elliot Park,2024,,8,91,7,87.5,yes
+Elliot Park,2025,,13,92,10,76.9,yes
+Elliot Park,2026,"partial year, to 2026-11-18",11,92,8,72.7,yes
+Ericsson,2023,,5,86,4,80,yes
+Ericsson,2024,,8,94,6,75,yes
+Ericsson,2025,,6,95,2,33.3,yes
+Ericsson,2026,"partial year, to 2026-11-18",9,96,5,55.6,yes
+Field,2023,,5,90,3,60,yes
+Field,2024,,5,90,4,80,yes
+Field,2025,,4,89,4,100,yes
+Field,2026,"partial year, to 2026-11-18",6,92,5,83.3,yes
+Folwell,2023,,2,70,2,100,yes
+Folwell,2024,,2,91,2,100,yes
+Folwell,2025,,1,56,1,100,yes
+Folwell,2026,"partial year, to 2026-11-18",3,76,3,100,yes
+Fulton,2023,,10,94,8,80,yes
+Fulton,2024,,14,91,7,50,yes
+Fulton,2025,,12,91,8,66.7,yes
+Fulton,2026,"partial year, to 2026-11-18",10,94,7,70,yes
+Hale,2023,,4,96,2,50,yes
+Hale,2024,,4,99,1,25,yes
+Hale,2025,,4,99,1,25,yes
+Hale,2026,"partial year, to 2026-11-18",4,94,3,75,yes
+Harrison,2023,,2,83,1,50,yes
+Harrison,2024,,4,96,1,25,yes
+Harrison,2025,,5,96,2,40,yes
+Harrison,2026,"partial year, to 2026-11-18",5,100,1,20,yes
+Hawthorne,2023,,12,96,7,58.3,yes
+Hawthorne,2024,,16,96,10,62.5,yes
+Hawthorne,2025,,18,96,11,61.1,yes
+Hawthorne,2026,"partial year, to 2026-11-18",14,94,8,57.1,yes
+Hiawatha,2023,,13,94,8,61.5,yes
+Hiawatha,2024,,14,99,3,21.4,yes
+Hiawatha,2025,,13,98,6,46.2,yes
+Hiawatha,2026,"partial year, to 2026-11-18",15,96,7,46.7,yes
+Holland,2023,,14,97,6,42.9,yes
+Holland,2024,,12,98,5,41.7,yes
+Holland,2025,,14,98,6,42.9,yes
+Holland,2026,"partial year, to 2026-11-18",14,96,8,57.1,yes
+Howe,2023,,9,96,5,55.6,yes
+Howe,2024,,9,98,2,22.2,yes
+Howe,2025,,10,99,2,20,yes
+Howe,2026,"partial year, to 2026-11-18",9,98,1,11.1,yes
+Jordan,2023,,3,96,2,66.7,yes
+Jordan,2024,,5,98,1,20,yes
+Jordan,2025,,5,86,4,80,yes
+Jordan,2026,"partial year, to 2026-11-18",7,86,5,71.4,yes
+Keewaydin,2023,,4,91,3,75,yes
+Keewaydin,2024,,4,98,1,25,yes
+Keewaydin,2025,,3,98,0,0,yes
+Keewaydin,2026,"partial year, to 2026-11-18",4,94,3,75,yes
+Kenny,2023,,1,88,1,100,yes
+Kenny,2024,,1,98,0,0,yes
+Kenny,2025,,1,100,0,0,yes
+Kenwood,2023,,1,98,0,0,yes
+Kenwood,2024,,1,70,1,100,yes
+Kenwood,2025,,1,84,1,100,yes
+Kenwood,2026,"partial year, to 2026-11-18",1,96,1,100,yes
+King Field,2023,,14,94,9,64.3,yes
+King Field,2024,,19,92,15,78.9,yes
+King Field,2025,,18,95,10,55.6,yes
+King Field,2026,"partial year, to 2026-11-18",23,96,15,65.2,yes
+Lind - Bohanon,2023,,2,88,2,100,yes
+Lind - Bohanon,2024,,4,82,4,100,yes
+Lind - Bohanon,2025,,3,80,3,100,yes
+Lind - Bohanon,2026,"partial year, to 2026-11-18",3,86,3,100,yes
+Linden Hills,2023,,15,96,6,40,yes
+Linden Hills,2024,,19,96,10,52.6,yes
+Linden Hills,2025,,21,98,10,47.6,yes
+Linden Hills,2026,"partial year, to 2026-11-18",15,100,2,13.3,yes
+Logan Park,2023,,9,94,7,77.8,yes
+Logan Park,2024,,11,98,4,36.4,yes
+Logan Park,2025,,8,100,3,37.5,yes
+Logan Park,2026,"partial year, to 2026-11-18",11,100,4,36.4,yes
+Longfellow,2023,,18,94,11,61.1,yes
+Longfellow,2024,,16,98,4,25,yes
+Longfellow,2025,,16,96,7,43.8,yes
+Longfellow,2026,"partial year, to 2026-11-18",18,100,4,22.2,yes
+Loring Park,2023,,22,90,16,72.7,yes
+Loring Park,2024,,22,94,13,59.1,yes
+Loring Park,2025,,24,95,10,41.7,yes
+Loring Park,2026,"partial year, to 2026-11-18",26,95,13,50,yes
+Lowry Hill,2023,,2,99,0,0,yes
+Lowry Hill,2024,,4,99,1,25,yes
+Lowry Hill,2025,,4,100,0,0,yes
+Lowry Hill,2026,"partial year, to 2026-11-18",3,96,1,33.3,yes
+Lowry Hill East,2023,,26,95,16,61.5,yes
+Lowry Hill East,2024,,34,92,22,64.7,
+Lowry Hill East,2025,,39,94,27,69.2,
+Lowry Hill East,2026,"partial year, to 2026-11-18",30,96,20,66.7,
+Lyndale,2023,,19,94,16,84.2,yes
+Lyndale,2024,,21,92,17,81,yes
+Lyndale,2025,,23,90,19,82.6,yes
+Lyndale,2026,"partial year, to 2026-11-18",20,96,11,55,yes
+Lynnhurst,2023,,3,94,1,33.3,yes
+Lynnhurst,2024,,5,92,5,100,yes
+Lynnhurst,2025,,6,93,4,66.7,yes
+Lynnhurst,2026,"partial year, to 2026-11-18",5,86,4,80,yes
+Marcy Holmes,2023,,39,92,27,69.2,
+Marcy Holmes,2024,,41,92,31,75.6,
+Marcy Holmes,2025,,47,96,24,51.1,
+Marcy Holmes,2026,"partial year, to 2026-11-18",52,95,31,59.6,
+Marshall Terrace,2023,,3,96,2,66.7,yes
+Marshall Terrace,2024,,2,96,0,0,yes
+Marshall Terrace,2025,,3,100,1,33.3,yes
+Marshall Terrace,2026,"partial year, to 2026-11-18",1,100,0,0,yes
+McKinley,2023,,1,92,1,100,yes
+McKinley,2024,,4,98,2,50,yes
+McKinley,2025,,3,96,3,100,yes
+McKinley,2026,"partial year, to 2026-11-18",4,83,4,100,yes
+Mid - City Industrial,2023,,6,93,4,66.7,yes
+Mid - City Industrial,2024,,9,94,4,44.4,yes
+Mid - City Industrial,2025,,10,91,6,60,yes
+Mid - City Industrial,2026,"partial year, to 2026-11-18",7,92,5,71.4,yes
+Midtown Phillips,2023,,18,94,9,50,yes
+Midtown Phillips,2024,,20,94,10,50,yes
+Midtown Phillips,2025,,26,95,15,57.7,yes
+Midtown Phillips,2026,"partial year, to 2026-11-18",30,96,13,43.3,
+Minnehaha,2023,,9,94,6,66.7,yes
+Minnehaha,2024,,8,98,3,37.5,yes
+Minnehaha,2025,,9,94,4,44.4,yes
+Minnehaha,2026,"partial year, to 2026-11-18",7,96,2,28.6,yes
+Morris Park,2023,,2,96,1,50,yes
+Morris Park,2024,,2,98,1,50,yes
+Morris Park,2025,,2,94,1,50,yes
+Morris Park,2026,"partial year, to 2026-11-18",2,96,1,50,yes
+Near - North,2023,,14,94,12,85.7,yes
+Near - North,2024,,12,96,10,83.3,yes
+Near - North,2025,,12,93,7,58.3,yes
+Near - North,2026,"partial year, to 2026-11-18",9,100,2,22.2,yes
+Nicollet Island - East Bank,2023,,28,93,19,67.9,yes
+Nicollet Island - East Bank,2024,,35,94,17,48.6,
+Nicollet Island - East Bank,2025,,36,96,21,58.3,
+Nicollet Island - East Bank,2026,"partial year, to 2026-11-18",33,96,16,48.5,
+North Loop,2023,,45,94,29,64.4,
+North Loop,2024,,55,94,36,65.5,
+North Loop,2025,,60,94,44,73.3,
+North Loop,2026,"partial year, to 2026-11-18",62,94,40,64.5,
+Northeast Park,2023,,7,100,0,0,yes
+Northeast Park,2024,,10,98,4,40,yes
+Northeast Park,2025,,9,98,1,11.1,yes
+Northeast Park,2026,"partial year, to 2026-11-18",10,99,2,20,yes
+Northrop,2023,,3,92,2,66.7,yes
+Northrop,2024,,6,94,5,83.3,yes
+Northrop,2025,,8,97,3,37.5,yes
+Northrop,2026,"partial year, to 2026-11-18",4,98,1,25,yes
+Page,2023,,1,94,0,0,yes
+Page,2024,,1,76,1,100,yes
+Page,2025,,1,96,0,0,yes
+Page,2026,"partial year, to 2026-11-18",1,100,0,0,yes
+Phillips West,2023,,10,96,4,40,yes
+Phillips West,2024,,10,96,5,50,yes
+Phillips West,2025,,12,96,8,66.7,yes
+Phillips West,2026,"partial year, to 2026-11-18",10,95,5,50,yes
+Powderhorn Park,2023,,24,94,14,58.3,yes
+Powderhorn Park,2024,,26,96,18,69.2,yes
+Powderhorn Park,2025,,31,94,24,77.4,
+Powderhorn Park,2026,"partial year, to 2026-11-18",25,92,15,60,yes
+Prospect Park - East River Road,2023,,25,94,15,60,yes
+Prospect Park - East River Road,2024,,33,90,27,81.8,
+Prospect Park - East River Road,2025,,38,88,33,86.8,
+Prospect Park - East River Road,2026,"partial year, to 2026-11-18",40,94,28,70,
+Seward,2023,,13,94,11,84.6,yes
+Seward,2024,,19,98,7,36.8,yes
+Seward,2025,,18,96,10,55.6,yes
+Seward,2026,"partial year, to 2026-11-18",16,99,7,43.8,yes
+Sheridan,2023,,14,100,2,14.3,yes
+Sheridan,2024,,12,96,6,50,yes
+Sheridan,2025,,15,96,9,60,yes
+Sheridan,2026,"partial year, to 2026-11-18",17,100,6,35.3,yes
+Shingle Creek,2025,,1,100,0,0,yes
+South Uptown,2023,,9,94,7,77.8,yes
+South Uptown,2024,,8,92,7,87.5,yes
+South Uptown,2025,,14,94,11,78.6,yes
+South Uptown,2026,"partial year, to 2026-11-18",13,92,13,100,yes
+St. Anthony East,2023,,5,96,2,40,yes
+St. Anthony East,2024,,4,95,2,50,yes
+St. Anthony East,2025,,4,94,2,50,yes
+St. Anthony East,2026,"partial year, to 2026-11-18",3,90,2,66.7,yes
+St. Anthony West,2023,,5,96,4,80,yes
+St. Anthony West,2024,,5,98,1,20,yes
+St. Anthony West,2025,,7,98,3,42.9,yes
+St. Anthony West,2026,"partial year, to 2026-11-18",6,96,4,66.7,yes
+Standish,2023,,13,96,6,46.2,yes
+Standish,2024,,14,97,6,42.9,yes
+Standish,2025,,15,98,3,20,yes
+Standish,2026,"partial year, to 2026-11-18",14,97,7,50,yes
+Steven's Square - Loring Heights,2023,,6,88,5,83.3,yes
+Steven's Square - Loring Heights,2024,,11,92,10,90.9,yes
+Steven's Square - Loring Heights,2025,,11,94,6,54.5,yes
+Steven's Square - Loring Heights,2026,"partial year, to 2026-11-18",10,92,7,70,yes
+Sumner - Glenwood,2023,,2,95,1,50,yes
+Sumner - Glenwood,2024,,1,88,1,100,yes
+Sumner - Glenwood,2025,,2,87,2,100,yes
+Sumner - Glenwood,2026,"partial year, to 2026-11-18",1,96,0,0,yes
+Tangletown,2023,,11,96,7,63.6,yes
+Tangletown,2024,,14,94,11,78.6,yes
+Tangletown,2025,,15,94,9,60,yes
+Tangletown,2026,"partial year, to 2026-11-18",15,96,8,53.3,yes
+University of Minnesota,2023,,13,94,9,69.2,yes
+University of Minnesota,2024,,13,94,9,69.2,yes
+University of Minnesota,2025,,15,94,8,53.3,yes
+University of Minnesota,2026,"partial year, to 2026-11-18",14,92,9,64.3,yes
+Ventura Village,2023,,15,92,11,73.3,yes
+Ventura Village,2024,,14,91,8,57.1,yes
+Ventura Village,2025,,22,94,16,72.7,yes
+Ventura Village,2026,"partial year, to 2026-11-18",18,96,10,55.6,yes
+Victory,2023,,3,96,2,66.7,yes
+Victory,2024,,3,96,1,33.3,yes
+Victory,2025,,1,100,0,0,yes
+Victory,2026,"partial year, to 2026-11-18",3,96,2,66.7,yes
+Waite Park,2023,,2,100,0,0,yes
+Waite Park,2024,,2,94,2,100,yes
+Waite Park,2025,,2,98,1,50,yes
+Waite Park,2026,"partial year, to 2026-11-18",2,100,0,0,yes
+Webber - Camden,2023,,6,94,5,83.3,yes
+Webber - Camden,2024,,8,92,6,75,yes
+Webber - Camden,2025,,10,92,8,80,yes
+Webber - Camden,2026,"partial year, to 2026-11-18",6,88,5,83.3,yes
+Wenonah,2023,,1,92,1,100,yes
+Wenonah,2024,,3,98,1,33.3,yes
+Wenonah,2025,,2,99,0,0,yes
+Wenonah,2026,"partial year, to 2026-11-18",4,96,2,50,yes
+West Maka Ska,2023,,7,94,5,71.4,yes
+West Maka Ska,2024,,7,96,4,57.1,yes
+West Maka Ska,2025,,9,98,4,44.4,yes
+West Maka Ska,2026,"partial year, to 2026-11-18",9,98,1,11.1,yes
+Whittier,2023,,59,92,45,76.3,
+Whittier,2024,,65,96,43,66.2,
+Whittier,2025,,98,96,64,65.3,
+Whittier,2026,"partial year, to 2026-11-18",96,96,57,59.4,
+Willard - Hay,2023,,3,88,3,100,yes
+Willard - Hay,2024,,2,84,2,100,yes
+Willard - Hay,2025,,3,94,2,66.7,yes
+Willard - Hay,2026,"partial year, to 2026-11-18",4,94,2,50,yes
+Windom,2023,,9,88,7,77.8,yes
+Windom,2024,,8,97,3,37.5,yes
+Windom,2025,,9,94,4,44.4,yes
+Windom,2026,"partial year, to 2026-11-18",10,92,8,80,yes
+Windom Park,2023,,9,94,7,77.8,yes
+Windom Park,2024,,8,96,5,62.5,yes
+Windom Park,2025,,11,94,7,63.6,yes
+Windom Park,2026,"partial year, to 2026-11-18",12,98,4,33.3,yes

@@ -1,6 +1,6 @@
 # Codebook
 
-_Written by `scripts/04_write_codebook.R` on 2026-12-06 19:05 CST. Ranges and missing shares are computed from `data/processed/restaurant_inspections.rds` (4,663 rows, 21 columns). Rerun the script rather than editing by hand; labels typed into blank Label cells are kept._
+_Written by `scripts/04_write_codebook.R` on 2026-12-06 21:10 CST. Ranges and missing shares are computed from `data/processed/restaurant_inspections.rds` (4,663 rows, 21 columns). Rerun the script rather than editing by hand; labels typed into blank Label cells are kept._
 
 Definitions are quoted from the publisher's data dictionary, `data/raw/Bulk-data-field-descriptions.pdf` ("Bulk data field descriptions", last updated September 2024), with page and field name. Where the dictionary does not define a variable, the Notes say UNDOCUMENTED and the Label is left blank for the analyst. Step numbers refer to `documentation/wrangling_log.md`.
 

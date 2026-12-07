@@ -1,0 +1,86 @@
+Rank (by share),Neighborhood where the restaurant is located,Inspections (n),pass_no_p1 (no label yet) = 0 (at least one Priority 1 violation) (n),pass_no_p1 (no label yet) = 0 (at least one Priority 1 violation) (%),Fewer than 30 rows
+1,Lind - Bohanon,12,12,100,yes
+2,Folwell,8,8,100,yes
+3,Camden Industrial,5,5,100,yes
+4,Cleveland,9,8,88.9,yes
+5,South Uptown,44,38,86.4,
+6,East Bde Maka Ska,18,15,83.3,yes
+7,McKinley,12,10,83.3,yes
+8,Webber - Camden,30,24,80,
+9,Field,20,16,80,yes
+10,Elliot Park,38,29,76.3,
+11,Lyndale,83,63,75.9,
+12,Prospect Park - East River Road,136,103,75.7,
+13,Willard - Hay,12,9,75,yes
+14,Kenwood,4,3,75,yes
+15,Downtown East,82,61,74.4,
+16,Steven's Square - Loring Heights,38,28,73.7,
+17,Lynnhurst,19,14,73.7,yes
+18,Como,34,25,73.5,
+19,East Isles,84,60,71.4,
+20,East Phillips,43,30,69.8,
+21,Bottineau,13,9,69.2,yes
+22,North Loop,222,149,67.1,
+23,Powderhorn Park,106,71,67,
+24,Sumner - Glenwood,6,4,66.7,yes
+25,King Field,74,49,66.2,
+26,Near - North,47,31,66,
+27,Lowry Hill East,129,85,65.9,
+28,Whittier,318,209,65.7,
+29,Ventura Village,69,45,65.2,
+30,Fulton,46,30,65.2,
+31,Tangletown,55,35,63.6,
+32,University of Minnesota,55,35,63.6,
+33,Bryn - Mawr,11,7,63.6,yes
+34,Marcy Holmes,179,113,63.1,
+35,(no neighborhood),93,58,62.4,
+36,Windom,36,22,61.1,
+37,Ericsson,28,17,60.7,yes
+38,Hawthorne,60,36,60,
+39,Jordan,20,12,60,yes
+40,East Harriet,15,9,60,yes
+41,Mid - City Industrial,32,19,59.4,
+42,Windom Park,40,23,57.5,
+43,Central,80,45,56.2,
+44,Cedar Riverside,122,68,55.7,
+45,Nicollet Island - East Bank,132,73,55.3,
+46,Loring Park,94,52,55.3,
+47,Downtown West,748,411,54.9,
+48,Armatage,24,13,54.2,yes
+49,Seward,66,35,53,
+50,Phillips West,42,22,52.4,
+51,Northrop,21,11,52.4,yes
+52,St. Anthony West,23,12,52.2,yes
+53,Midtown Phillips,94,47,50,
+54,Diamond Lake,22,11,50,yes
+55,St. Anthony East,16,8,50,yes
+56,Victory,10,5,50,yes
+57,Morris Park,8,4,50,yes
+58,Beltrami,6,3,50,yes
+59,Columbia Park,4,2,50,yes
+60,Keewaydin,15,7,46.7,yes
+61,Holland,54,25,46.3,
+62,Logan Park,39,18,46.2,
+63,Cooper,35,16,45.7,
+64,Minnehaha,33,15,45.5,
+65,West Maka Ska,32,14,43.8,
+66,Hale,16,7,43.8,yes
+67,Hiawatha,55,24,43.6,
+68,Corcoran,19,8,42.1,yes
+69,Cedar - Isles - Dean,37,15,40.5,
+70,Linden Hills,70,28,40,
+71,Wenonah,10,4,40,yes
+72,Sheridan,58,23,39.7,
+73,Standish,56,22,39.3,
+74,Audubon Park,41,16,39,
+75,Longfellow,68,26,38.2,
+76,Waite Park,8,3,37.5,yes
+77,Marshall Terrace,9,3,33.3,yes
+78,Kenny,3,1,33.3,yes
+79,Harrison,16,5,31.2,yes
+80,Howe,37,10,27,
+81,Page,4,1,25,yes
+82,Northeast Park,36,7,19.4,
+83,Lowry Hill,13,2,15.4,yes
+84,Bancroft,1,0,0,yes
+85,Shingle Creek,1,0,0,yes

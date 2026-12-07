@@ -1,0 +1,248 @@
+Neighborhood where the restaurant is located,prev_pass_no_p1 (no label yet),Inspections (n),pass_no_p1 (no label yet) = 0 (at least one Priority 1 violation) (n),pass_no_p1 (no label yet) = 0 (at least one Priority 1 violation) (%),Fewer than 30 rows
+(no neighborhood),Previous 0 = at least one Priority 1 violation,39,31,79.5,
+(no neighborhood),Previous 1 = no Priority 1 violation,24,10,41.7,yes
+(no neighborhood),None: no earlier routine inspection in the data,30,17,56.7,
+Armatage,Previous 0 = at least one Priority 1 violation,10,7,70,yes
+Armatage,Previous 1 = no Priority 1 violation,6,0,0,yes
+Armatage,None: no earlier routine inspection in the data,8,6,75,yes
+Audubon Park,Previous 0 = at least one Priority 1 violation,11,5,45.5,yes
+Audubon Park,Previous 1 = no Priority 1 violation,17,4,23.5,yes
+Audubon Park,None: no earlier routine inspection in the data,13,7,53.8,yes
+Bancroft,None: no earlier routine inspection in the data,1,0,0,yes
+Beltrami,Previous 0 = at least one Priority 1 violation,3,0,0,yes
+Beltrami,Previous 1 = no Priority 1 violation,1,1,100,yes
+Beltrami,None: no earlier routine inspection in the data,2,2,100,yes
+Bottineau,Previous 0 = at least one Priority 1 violation,7,4,57.1,yes
+Bottineau,Previous 1 = no Priority 1 violation,2,2,100,yes
+Bottineau,None: no earlier routine inspection in the data,4,3,75,yes
+Bryn - Mawr,Previous 0 = at least one Priority 1 violation,6,4,66.7,yes
+Bryn - Mawr,Previous 1 = no Priority 1 violation,2,2,100,yes
+Bryn - Mawr,None: no earlier routine inspection in the data,3,1,33.3,yes
+Camden Industrial,Previous 0 = at least one Priority 1 violation,3,3,100,yes
+Camden Industrial,None: no earlier routine inspection in the data,2,2,100,yes
+Cedar - Isles - Dean,Previous 0 = at least one Priority 1 violation,12,7,58.3,yes
+Cedar - Isles - Dean,Previous 1 = no Priority 1 violation,12,1,8.3,yes
+Cedar - Isles - Dean,None: no earlier routine inspection in the data,13,7,53.8,yes
+Cedar Riverside,Previous 0 = at least one Priority 1 violation,47,32,68.1,
+Cedar Riverside,Previous 1 = no Priority 1 violation,35,15,42.9,
+Cedar Riverside,None: no earlier routine inspection in the data,40,21,52.5,
+Central,Previous 0 = at least one Priority 1 violation,30,18,60,
+Central,Previous 1 = no Priority 1 violation,23,10,43.5,yes
+Central,None: no earlier routine inspection in the data,27,17,63,yes
+Cleveland,Previous 0 = at least one Priority 1 violation,6,5,83.3,yes
+Cleveland,None: no earlier routine inspection in the data,3,3,100,yes
+Columbia Park,Previous 0 = at least one Priority 1 violation,2,1,50,yes
+Columbia Park,Previous 1 = no Priority 1 violation,1,1,100,yes
+Columbia Park,None: no earlier routine inspection in the data,1,0,0,yes
+Como,Previous 0 = at least one Priority 1 violation,17,15,88.2,yes
+Como,Previous 1 = no Priority 1 violation,7,4,57.1,yes
+Como,None: no earlier routine inspection in the data,10,6,60,yes
+Cooper,Previous 0 = at least one Priority 1 violation,10,6,60,yes
+Cooper,Previous 1 = no Priority 1 violation,13,6,46.2,yes
+Cooper,None: no earlier routine inspection in the data,12,4,33.3,yes
+Corcoran,Previous 0 = at least one Priority 1 violation,6,4,66.7,yes
+Corcoran,Previous 1 = no Priority 1 violation,7,2,28.6,yes
+Corcoran,None: no earlier routine inspection in the data,6,2,33.3,yes
+Diamond Lake,Previous 0 = at least one Priority 1 violation,10,3,30,yes
+Diamond Lake,Previous 1 = no Priority 1 violation,6,3,50,yes
+Diamond Lake,None: no earlier routine inspection in the data,6,5,83.3,yes
+Downtown East,Previous 0 = at least one Priority 1 violation,39,34,87.2,
+Downtown East,Previous 1 = no Priority 1 violation,17,11,64.7,yes
+Downtown East,None: no earlier routine inspection in the data,26,16,61.5,yes
+Downtown West,Previous 0 = at least one Priority 1 violation,292,192,65.8,
+Downtown West,Previous 1 = no Priority 1 violation,217,88,40.6,
+Downtown West,None: no earlier routine inspection in the data,239,131,54.8,
+East Bde Maka Ska,Previous 0 = at least one Priority 1 violation,8,7,87.5,yes
+East Bde Maka Ska,Previous 1 = no Priority 1 violation,1,1,100,yes
+East Bde Maka Ska,None: no earlier routine inspection in the data,9,7,77.8,yes
+East Harriet,Previous 0 = at least one Priority 1 violation,5,3,60,yes
+East Harriet,Previous 1 = no Priority 1 violation,5,4,80,yes
+East Harriet,None: no earlier routine inspection in the data,5,2,40,yes
+East Isles,Previous 0 = at least one Priority 1 violation,43,33,76.7,
+East Isles,Previous 1 = no Priority 1 violation,15,11,73.3,yes
+East Isles,None: no earlier routine inspection in the data,26,16,61.5,yes
+East Phillips,Previous 0 = at least one Priority 1 violation,20,17,85,yes
+East Phillips,Previous 1 = no Priority 1 violation,9,4,44.4,yes
+East Phillips,None: no earlier routine inspection in the data,14,9,64.3,yes
+Elliot Park,Previous 0 = at least one Priority 1 violation,20,16,80,yes
+Elliot Park,Previous 1 = no Priority 1 violation,4,3,75,yes
+Elliot Park,None: no earlier routine inspection in the data,14,10,71.4,yes
+Ericsson,Previous 0 = at least one Priority 1 violation,12,9,75,yes
+Ericsson,Previous 1 = no Priority 1 violation,7,3,42.9,yes
+Ericsson,None: no earlier routine inspection in the data,9,5,55.6,yes
+Field,Previous 0 = at least one Priority 1 violation,11,9,81.8,yes
+Field,Previous 1 = no Priority 1 violation,3,3,100,yes
+Field,None: no earlier routine inspection in the data,6,4,66.7,yes
+Folwell,Previous 0 = at least one Priority 1 violation,5,5,100,yes
+Folwell,None: no earlier routine inspection in the data,3,3,100,yes
+Fulton,Previous 0 = at least one Priority 1 violation,20,14,70,yes
+Fulton,Previous 1 = no Priority 1 violation,11,5,45.5,yes
+Fulton,None: no earlier routine inspection in the data,15,11,73.3,yes
+Hale,Previous 0 = at least one Priority 1 violation,4,3,75,yes
+Hale,Previous 1 = no Priority 1 violation,8,1,12.5,yes
+Hale,None: no earlier routine inspection in the data,4,3,75,yes
+Harrison,Previous 0 = at least one Priority 1 violation,3,1,33.3,yes
+Harrison,Previous 1 = no Priority 1 violation,6,1,16.7,yes
+Harrison,None: no earlier routine inspection in the data,7,3,42.9,yes
+Hawthorne,Previous 0 = at least one Priority 1 violation,23,17,73.9,yes
+Hawthorne,Previous 1 = no Priority 1 violation,16,6,37.5,yes
+Hawthorne,None: no earlier routine inspection in the data,21,13,61.9,yes
+Hiawatha,Previous 0 = at least one Priority 1 violation,16,5,31.2,yes
+Hiawatha,Previous 1 = no Priority 1 violation,23,10,43.5,yes
+Hiawatha,None: no earlier routine inspection in the data,16,9,56.2,yes
+Holland,Previous 0 = at least one Priority 1 violation,16,8,50,yes
+Holland,Previous 1 = no Priority 1 violation,21,10,47.6,yes
+Holland,None: no earlier routine inspection in the data,17,7,41.2,yes
+Howe,Previous 0 = at least one Priority 1 violation,9,2,22.2,yes
+Howe,Previous 1 = no Priority 1 violation,16,3,18.8,yes
+Howe,None: no earlier routine inspection in the data,12,5,41.7,yes
+Jordan,Previous 0 = at least one Priority 1 violation,6,5,83.3,yes
+Jordan,Previous 1 = no Priority 1 violation,5,1,20,yes
+Jordan,None: no earlier routine inspection in the data,9,6,66.7,yes
+Keewaydin,Previous 0 = at least one Priority 1 violation,4,0,0,yes
+Keewaydin,Previous 1 = no Priority 1 violation,7,4,57.1,yes
+Keewaydin,None: no earlier routine inspection in the data,4,3,75,yes
+Kenny,Previous 0 = at least one Priority 1 violation,1,0,0,yes
+Kenny,Previous 1 = no Priority 1 violation,1,0,0,yes
+Kenny,None: no earlier routine inspection in the data,1,1,100,yes
+Kenwood,Previous 0 = at least one Priority 1 violation,2,2,100,yes
+Kenwood,Previous 1 = no Priority 1 violation,1,1,100,yes
+Kenwood,None: no earlier routine inspection in the data,1,0,0,yes
+King Field,Previous 0 = at least one Priority 1 violation,33,23,69.7,
+King Field,Previous 1 = no Priority 1 violation,15,9,60,yes
+King Field,None: no earlier routine inspection in the data,26,17,65.4,yes
+Lind - Bohanon,Previous 0 = at least one Priority 1 violation,8,8,100,yes
+Lind - Bohanon,None: no earlier routine inspection in the data,4,4,100,yes
+Linden Hills,Previous 0 = at least one Priority 1 violation,22,9,40.9,yes
+Linden Hills,Previous 1 = no Priority 1 violation,27,7,25.9,yes
+Linden Hills,None: no earlier routine inspection in the data,21,12,57.1,yes
+Logan Park,Previous 0 = at least one Priority 1 violation,14,9,64.3,yes
+Logan Park,Previous 1 = no Priority 1 violation,13,2,15.4,yes
+Logan Park,None: no earlier routine inspection in the data,12,7,58.3,yes
+Longfellow,Previous 0 = at least one Priority 1 violation,20,8,40,yes
+Longfellow,Previous 1 = no Priority 1 violation,27,6,22.2,yes
+Longfellow,None: no earlier routine inspection in the data,21,12,57.1,yes
+Loring Park,Previous 0 = at least one Priority 1 violation,38,25,65.8,
+Loring Park,Previous 1 = no Priority 1 violation,28,10,35.7,yes
+Loring Park,None: no earlier routine inspection in the data,28,17,60.7,yes
+Lowry Hill,Previous 0 = at least one Priority 1 violation,1,0,0,yes
+Lowry Hill,Previous 1 = no Priority 1 violation,8,1,12.5,yes
+Lowry Hill,None: no earlier routine inspection in the data,4,1,25,yes
+Lowry Hill East,Previous 0 = at least one Priority 1 violation,52,41,78.8,
+Lowry Hill East,Previous 1 = no Priority 1 violation,28,15,53.6,yes
+Lowry Hill East,None: no earlier routine inspection in the data,49,29,59.2,
+Lyndale,Previous 0 = at least one Priority 1 violation,47,38,80.9,
+Lyndale,Previous 1 = no Priority 1 violation,10,5,50,yes
+Lyndale,None: no earlier routine inspection in the data,26,20,76.9,yes
+Lynnhurst,Previous 0 = at least one Priority 1 violation,9,7,77.8,yes
+Lynnhurst,Previous 1 = no Priority 1 violation,3,3,100,yes
+Lynnhurst,None: no earlier routine inspection in the data,7,4,57.1,yes
+Marcy Holmes,Previous 0 = at least one Priority 1 violation,78,59,75.6,
+Marcy Holmes,Previous 1 = no Priority 1 violation,41,18,43.9,
+Marcy Holmes,None: no earlier routine inspection in the data,60,36,60,
+Marshall Terrace,Previous 0 = at least one Priority 1 violation,2,0,0,yes
+Marshall Terrace,Previous 1 = no Priority 1 violation,4,1,25,yes
+Marshall Terrace,None: no earlier routine inspection in the data,3,2,66.7,yes
+McKinley,Previous 0 = at least one Priority 1 violation,5,5,100,yes
+McKinley,Previous 1 = no Priority 1 violation,2,2,100,yes
+McKinley,None: no earlier routine inspection in the data,5,3,60,yes
+Mid - City Industrial,Previous 0 = at least one Priority 1 violation,14,9,64.3,yes
+Mid - City Industrial,Previous 1 = no Priority 1 violation,8,5,62.5,yes
+Mid - City Industrial,None: no earlier routine inspection in the data,10,5,50,yes
+Midtown Phillips,Previous 0 = at least one Priority 1 violation,32,19,59.4,
+Midtown Phillips,Previous 1 = no Priority 1 violation,29,10,34.5,yes
+Midtown Phillips,None: no earlier routine inspection in the data,33,18,54.5,
+Minnehaha,Previous 0 = at least one Priority 1 violation,13,6,46.2,yes
+Minnehaha,Previous 1 = no Priority 1 violation,11,3,27.3,yes
+Minnehaha,None: no earlier routine inspection in the data,9,6,66.7,yes
+Morris Park,Previous 0 = at least one Priority 1 violation,3,1,33.3,yes
+Morris Park,Previous 1 = no Priority 1 violation,3,2,66.7,yes
+Morris Park,None: no earlier routine inspection in the data,2,1,50,yes
+Near - North,Previous 0 = at least one Priority 1 violation,23,17,73.9,yes
+Near - North,Previous 1 = no Priority 1 violation,8,0,0,yes
+Near - North,None: no earlier routine inspection in the data,16,14,87.5,yes
+Nicollet Island - East Bank,Previous 0 = at least one Priority 1 violation,51,32,62.7,
+Nicollet Island - East Bank,Previous 1 = no Priority 1 violation,39,16,41,
+Nicollet Island - East Bank,None: no earlier routine inspection in the data,42,25,59.5,
+North Loop,Previous 0 = at least one Priority 1 violation,99,72,72.7,
+North Loop,Previous 1 = no Priority 1 violation,49,27,55.1,
+North Loop,None: no earlier routine inspection in the data,74,50,67.6,
+Northeast Park,Previous 0 = at least one Priority 1 violation,5,0,0,yes
+Northeast Park,Previous 1 = no Priority 1 violation,18,5,27.8,yes
+Northeast Park,None: no earlier routine inspection in the data,13,2,15.4,yes
+Northrop,Previous 0 = at least one Priority 1 violation,9,5,55.6,yes
+Northrop,Previous 1 = no Priority 1 violation,3,1,33.3,yes
+Northrop,None: no earlier routine inspection in the data,9,5,55.6,yes
+Page,Previous 0 = at least one Priority 1 violation,1,0,0,yes
+Page,Previous 1 = no Priority 1 violation,2,1,50,yes
+Page,None: no earlier routine inspection in the data,1,0,0,yes
+Phillips West,Previous 0 = at least one Priority 1 violation,14,9,64.3,yes
+Phillips West,Previous 1 = no Priority 1 violation,14,6,42.9,yes
+Phillips West,None: no earlier routine inspection in the data,14,7,50,yes
+Powderhorn Park,Previous 0 = at least one Priority 1 violation,50,38,76,
+Powderhorn Park,Previous 1 = no Priority 1 violation,25,12,48,yes
+Powderhorn Park,None: no earlier routine inspection in the data,31,21,67.7,
+Prospect Park - East River Road,Previous 0 = at least one Priority 1 violation,68,53,77.9,
+Prospect Park - East River Road,Previous 1 = no Priority 1 violation,19,14,73.7,yes
+Prospect Park - East River Road,None: no earlier routine inspection in the data,49,36,73.5,
+Seward,Previous 0 = at least one Priority 1 violation,25,10,40,yes
+Seward,Previous 1 = no Priority 1 violation,17,10,58.8,yes
+Seward,None: no earlier routine inspection in the data,24,15,62.5,yes
+Sheridan,Previous 0 = at least one Priority 1 violation,16,12,75,yes
+Sheridan,Previous 1 = no Priority 1 violation,23,4,17.4,yes
+Sheridan,None: no earlier routine inspection in the data,19,7,36.8,yes
+Shingle Creek,None: no earlier routine inspection in the data,1,0,0,yes
+South Uptown,Previous 0 = at least one Priority 1 violation,22,20,90.9,yes
+South Uptown,Previous 1 = no Priority 1 violation,5,5,100,yes
+South Uptown,None: no earlier routine inspection in the data,17,13,76.5,yes
+St. Anthony East,Previous 0 = at least one Priority 1 violation,6,4,66.7,yes
+St. Anthony East,Previous 1 = no Priority 1 violation,6,3,50,yes
+St. Anthony East,None: no earlier routine inspection in the data,4,1,25,yes
+St. Anthony West,Previous 0 = at least one Priority 1 violation,8,4,50,yes
+St. Anthony West,Previous 1 = no Priority 1 violation,8,4,50,yes
+St. Anthony West,None: no earlier routine inspection in the data,7,4,57.1,yes
+Standish,Previous 0 = at least one Priority 1 violation,14,7,50,yes
+Standish,Previous 1 = no Priority 1 violation,26,7,26.9,yes
+Standish,None: no earlier routine inspection in the data,16,8,50,yes
+Steven's Square - Loring Heights,Previous 0 = at least one Priority 1 violation,20,15,75,yes
+Steven's Square - Loring Heights,Previous 1 = no Priority 1 violation,5,2,40,yes
+Steven's Square - Loring Heights,None: no earlier routine inspection in the data,13,11,84.6,yes
+Sumner - Glenwood,Previous 0 = at least one Priority 1 violation,3,2,66.7,yes
+Sumner - Glenwood,Previous 1 = no Priority 1 violation,1,1,100,yes
+Sumner - Glenwood,None: no earlier routine inspection in the data,2,1,50,yes
+Tangletown,Previous 0 = at least one Priority 1 violation,24,17,70.8,yes
+Tangletown,Previous 1 = no Priority 1 violation,12,4,33.3,yes
+Tangletown,None: no earlier routine inspection in the data,19,14,73.7,yes
+University of Minnesota,Previous 0 = at least one Priority 1 violation,22,14,63.6,yes
+University of Minnesota,Previous 1 = no Priority 1 violation,13,7,53.8,yes
+University of Minnesota,None: no earlier routine inspection in the data,20,14,70,yes
+Ventura Village,Previous 0 = at least one Priority 1 violation,33,20,60.6,
+Ventura Village,Previous 1 = no Priority 1 violation,13,7,53.8,yes
+Ventura Village,None: no earlier routine inspection in the data,23,18,78.3,yes
+Victory,Previous 0 = at least one Priority 1 violation,3,1,33.3,yes
+Victory,Previous 1 = no Priority 1 violation,4,2,50,yes
+Victory,None: no earlier routine inspection in the data,3,2,66.7,yes
+Waite Park,Previous 0 = at least one Priority 1 violation,3,1,33.3,yes
+Waite Park,Previous 1 = no Priority 1 violation,3,2,66.7,yes
+Waite Park,None: no earlier routine inspection in the data,2,0,0,yes
+Webber - Camden,Previous 0 = at least one Priority 1 violation,16,14,87.5,yes
+Webber - Camden,Previous 1 = no Priority 1 violation,4,2,50,yes
+Webber - Camden,None: no earlier routine inspection in the data,10,8,80,yes
+Wenonah,Previous 0 = at least one Priority 1 violation,2,1,50,yes
+Wenonah,Previous 1 = no Priority 1 violation,4,2,50,yes
+Wenonah,None: no earlier routine inspection in the data,4,1,25,yes
+West Maka Ska,Previous 0 = at least one Priority 1 violation,12,6,50,yes
+West Maka Ska,Previous 1 = no Priority 1 violation,10,1,10,yes
+West Maka Ska,None: no earlier routine inspection in the data,10,7,70,yes
+Whittier,Previous 0 = at least one Priority 1 violation,135,94,69.6,
+Whittier,Previous 1 = no Priority 1 violation,59,25,42.4,
+Whittier,None: no earlier routine inspection in the data,124,90,72.6,
+Willard - Hay,Previous 0 = at least one Priority 1 violation,5,4,80,yes
+Willard - Hay,Previous 1 = no Priority 1 violation,1,1,100,yes
+Willard - Hay,None: no earlier routine inspection in the data,6,4,66.7,yes
+Windom,Previous 0 = at least one Priority 1 violation,14,6,42.9,yes
+Windom,Previous 1 = no Priority 1 violation,11,8,72.7,yes
+Windom,None: no earlier routine inspection in the data,11,8,72.7,yes
+Windom Park,Previous 0 = at least one Priority 1 violation,19,11,57.9,yes
+Windom Park,Previous 1 = no Priority 1 violation,9,3,33.3,yes
+Windom Park,None: no earlier routine inspection in the data,12,9,75,yes

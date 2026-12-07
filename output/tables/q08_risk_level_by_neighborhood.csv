@@ -1,0 +1,86 @@
+Neighborhood where the restaurant is located,Inspections (n),Facility risk level 1 (n),Facility risk level 1 (%),Facility risk level 2 (n),Facility risk level 2 (%),Facility risk level 3 (n),Facility risk level 3 (%),Fewer than 30 rows
+Downtown West,748,617,82.5,109,14.6,22,2.9,
+Whittier,318,258,81.1,48,15.1,12,3.8,
+North Loop,222,198,89.2,22,9.9,2,0.9,
+Marcy Holmes,179,147,82.1,32,17.9,0,0,
+Prospect Park - East River Road,136,110,80.9,26,19.1,0,0,
+Nicollet Island - East Bank,132,106,80.3,21,15.9,5,3.8,
+Lowry Hill East,129,82,63.6,37,28.7,10,7.8,
+Cedar Riverside,122,107,87.7,7,5.7,8,6.6,
+Powderhorn Park,106,97,91.5,9,8.5,0,0,
+Loring Park,94,71,75.5,17,18.1,6,6.4,
+Midtown Phillips,94,77,81.9,16,17,1,1.1,
+(no neighborhood),93,84,90.3,6,6.5,3,3.2,
+East Isles,84,63,75,18,21.4,3,3.6,
+Lyndale,83,72,86.7,10,12,1,1.2,
+Downtown East,82,74,90.2,6,7.3,2,2.4,
+Central,80,74,92.5,6,7.5,0,0,
+King Field,74,63,85.1,9,12.2,2,2.7,
+Linden Hills,70,65,92.9,5,7.1,0,0,
+Ventura Village,69,55,79.7,12,17.4,2,2.9,
+Longfellow,68,62,91.2,4,5.9,2,2.9,
+Seward,66,58,87.9,8,12.1,0,0,
+Hawthorne,60,40,66.7,18,30,2,3.3,
+Sheridan,58,52,89.7,6,10.3,0,0,
+Standish,56,52,92.9,4,7.1,0,0,
+Hiawatha,55,43,78.2,12,21.8,0,0,
+Tangletown,55,41,74.5,12,21.8,2,3.6,
+University of Minnesota,55,45,81.8,10,18.2,0,0,
+Holland,54,47,87,3,5.6,4,7.4,
+Near - North,47,35,74.5,12,25.5,0,0,
+Fulton,46,34,73.9,10,21.7,2,4.3,
+South Uptown,44,25,56.8,19,43.2,0,0,
+East Phillips,43,40,93,3,7,0,0,
+Phillips West,42,39,92.9,3,7.1,0,0,
+Audubon Park,41,38,92.7,3,7.3,0,0,
+Windom Park,40,34,85,6,15,0,0,
+Logan Park,39,33,84.6,6,15.4,0,0,
+Elliot Park,38,38,100,0,0,0,0,
+Steven's Square - Loring Heights,38,36,94.7,0,0,2,5.3,
+Cedar - Isles - Dean,37,30,81.1,7,18.9,0,0,
+Howe,37,27,73,6,16.2,4,10.8,
+Northeast Park,36,24,66.7,12,33.3,0,0,
+Windom,36,29,80.6,7,19.4,0,0,
+Cooper,35,32,91.4,3,8.6,0,0,
+Como,34,29,85.3,3,8.8,2,5.9,
+Minnehaha,33,26,78.8,7,21.2,0,0,
+Mid - City Industrial,32,28,87.5,4,12.5,0,0,
+West Maka Ska,32,27,84.4,3,9.4,2,6.2,
+Webber - Camden,30,25,83.3,5,16.7,0,0,
+Ericsson,28,24,85.7,4,14.3,0,0,yes
+Armatage,24,20,83.3,4,16.7,0,0,yes
+St. Anthony West,23,18,78.3,5,21.7,0,0,yes
+Diamond Lake,22,16,72.7,6,27.3,0,0,yes
+Northrop,21,5,23.8,16,76.2,0,0,yes
+Field,20,14,70,3,15,3,15,yes
+Jordan,20,15,75,5,25,0,0,yes
+Corcoran,19,16,84.2,3,15.8,0,0,yes
+Lynnhurst,19,14,73.7,2,10.5,3,15.8,yes
+East Bde Maka Ska,18,10,55.6,8,44.4,0,0,yes
+Hale,16,16,100,0,0,0,0,yes
+Harrison,16,13,81.2,3,18.8,0,0,yes
+St. Anthony East,16,16,100,0,0,0,0,yes
+East Harriet,15,15,100,0,0,0,0,yes
+Keewaydin,15,12,80,3,20,0,0,yes
+Bottineau,13,13,100,0,0,0,0,yes
+Lowry Hill,13,13,100,0,0,0,0,yes
+Lind - Bohanon,12,7,58.3,5,41.7,0,0,yes
+McKinley,12,6,50,6,50,0,0,yes
+Willard - Hay,12,6,50,6,50,0,0,yes
+Bryn - Mawr,11,11,100,0,0,0,0,yes
+Victory,10,7,70,3,30,0,0,yes
+Wenonah,10,6,60,4,40,0,0,yes
+Cleveland,9,9,100,0,0,0,0,yes
+Marshall Terrace,9,5,55.6,4,44.4,0,0,yes
+Folwell,8,5,62.5,3,37.5,0,0,yes
+Morris Park,8,8,100,0,0,0,0,yes
+Waite Park,8,8,100,0,0,0,0,yes
+Beltrami,6,4,66.7,2,33.3,0,0,yes
+Sumner - Glenwood,6,6,100,0,0,0,0,yes
+Camden Industrial,5,5,100,0,0,0,0,yes
+Columbia Park,4,4,100,0,0,0,0,yes
+Kenwood,4,4,100,0,0,0,0,yes
+Page,4,4,100,0,0,0,0,yes
+Kenny,3,3,100,0,0,0,0,yes
+Bancroft,1,1,100,0,0,0,0,yes
+Shingle Creek,1,0,0,0,0,1,100,yes

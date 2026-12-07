@@ -1,0 +1,177 @@
+Facility risk level,"Rank within risk level (by median, then mean)",Neighborhood where the restaurant is located,Inspections (n),Inspection score - median,Inspection score - mean,Fewer than 30 rows
+1,1,Lowry Hill,13,100,98.77,yes
+1,2,Waite Park,8,100,98,yes
+1,3,Corcoran,16,99,97,yes
+1,4,Bancroft,1,98,98,yes
+1,5,Northeast Park,24,98,97.75,yes
+1,6,Holland,47,98,96.94,
+1,7,Hiawatha,43,98,96.93,
+1,8,Howe,27,98,96.89,yes
+1,9,Morris Park,8,98,96,yes
+1,10,Logan Park,33,98,95.82,
+1,11,Audubon Park,38,98,95.63,
+1,12,Linden Hills,65,98,95.51,
+1,13,Kenny,3,98,95.33,yes
+1,14,Hale,16,98,94.25,yes
+1,15,Columbia Park,4,97,97,yes
+1,16,Longfellow,62,97,96.06,
+1,17,Sheridan,52,97,95.81,
+1,18,Standish,52,96,96.42,
+1,19,St. Anthony West,18,96,96.11,yes
+1,20,Cooper,32,96,96,
+1,21,Minnehaha,26,96,95.69,yes
+1,22,Seward,58,96,95.59,
+1,23,West Maka Ska,27,96,95.41,yes
+1,24,Keewaydin,12,96,95.33,yes
+1,25,Cedar - Isles - Dean,30,96,94.8,
+1,26,Phillips West,39,96,94.72,
+1,27,Victory,7,96,93.71,yes
+1,28,Beltrami,4,96,93.5,yes
+1,29,(no neighborhood),84,96,93.38,
+1,30,Harrison,13,96,92,yes
+1,31,St. Anthony East,16,95,94.12,yes
+1,32,Windom Park,34,95,93.71,
+1,33,Ericsson,24,95,93.42,yes
+1,34,McKinley,6,95,91.67,yes
+1,35,Hawthorne,40,95,91.55,
+1,36,Page,4,95,91.5,yes
+1,37,Bottineau,13,94,95.38,yes
+1,38,Wenonah,6,94,95,yes
+1,39,Marshall Terrace,5,94,94,yes
+1,40,Central,74,94,93.84,
+1,41,Bryn - Mawr,11,94,93.27,yes
+1,42,Near - North,35,94,93.2,
+1,43,Midtown Phillips,77,94,92.94,
+1,44,North Loop,198,94,92.93,
+1,45,Downtown West,617,94,92.79,
+1,46,Powderhorn Park,97,94,92.6,
+1,47,Nicollet Island - East Bank,106,94,92.49,
+1,48,East Isles,63,94,92.35,
+1,49,East Phillips,40,94,92.35,
+1,50,East Harriet,15,94,92.27,yes
+1,51,Whittier,258,94,92.26,
+1,52,Tangletown,41,94,91.37,
+1,53,Cedar Riverside,107,94,91.27,
+1,54,King Field,63,94,90.92,
+1,55,University of Minnesota,45,94,90.62,
+1,56,Armatage,20,94,90,yes
+1,57,Diamond Lake,16,93,92.25,yes
+1,58,Marcy Holmes,147,92,92.45,
+1,59,Lowry Hill East,82,92,91.46,
+1,60,Mid - City Industrial,28,92,91.36,yes
+1,61,Sumner - Glenwood,6,92,91.33,yes
+1,62,Como,29,92,91.24,yes
+1,63,South Uptown,25,92,91.04,yes
+1,64,Steven's Square - Loring Heights,36,92,90.83,
+1,65,Webber - Camden,25,92,90.4,yes
+1,66,Elliot Park,38,92,90.11,
+1,67,Lyndale,72,92,89.89,
+1,68,Loring Park,71,92,89.49,
+1,69,Prospect Park - East River Road,110,92,89.25,
+1,70,Windom,29,92,88.83,yes
+1,71,Cleveland,9,92,86,yes
+1,72,Fulton,34,91,90.06,
+1,73,Willard - Hay,6,91,89.67,yes
+1,74,Ventura Village,55,90,89.67,
+1,75,Downtown East,74,90,89.46,
+1,76,East Bde Maka Ska,10,90,87.8,yes
+1,77,Kenwood,4,90,87,yes
+1,78,Field,14,89,84.86,yes
+1,79,Lynnhurst,14,87,82.71,yes
+1,80,Northrop,5,86,89.2,yes
+1,81,Jordan,15,86,82.53,yes
+1,82,Camden Industrial,5,82,79.6,yes
+1,83,Lind - Bohanon,7,78,80.29,yes
+1,84,Folwell,5,76,74.4,yes
+2,1,East Phillips,3,100,100,yes
+2,2,Jordan,5,100,100,yes
+2,3,Mid - City Industrial,4,100,100,yes
+2,4,Cedar - Isles - Dean,7,100,99.43,yes
+2,5,Sheridan,6,100,99.33,yes
+2,6,Marshall Terrace,4,100,99,yes
+2,7,Windom Park,6,100,98.33,yes
+2,8,Cedar Riverside,7,100,98,yes
+2,9,Northeast Park,12,100,98,yes
+2,10,West Maka Ska,3,100,98,yes
+2,11,North Loop,22,100,97.55,yes
+2,12,Wenonah,4,99,99,yes
+2,13,(no neighborhood),6,99,98.67,yes
+2,14,Ventura Village,12,99,96.83,yes
+2,15,Harrison,3,98,98,yes
+2,16,Near - North,12,98,97.67,yes
+2,17,Diamond Lake,6,98,97.33,yes
+2,18,Howe,6,98,96.67,yes
+2,19,Downtown West,109,98,96.5,
+2,20,Longfellow,4,98,96.5,yes
+2,21,Linden Hills,5,98,96.4,yes
+2,22,King Field,9,98,96.22,yes
+2,23,Cooper,3,98,96,yes
+2,24,Nicollet Island - East Bank,21,98,96,yes
+2,25,Seward,8,98,96,yes
+2,26,Standish,4,97,97,yes
+2,27,Central,6,97,96.67,yes
+2,28,Midtown Phillips,16,97,96.38,yes
+2,29,Downtown East,6,97,96.33,yes
+2,30,St. Anthony West,5,96,97.6,yes
+2,31,Logan Park,6,96,96.33,yes
+2,32,Armatage,4,96,96,yes
+2,33,Corcoran,3,96,96,yes
+2,34,Holland,3,96,96,yes
+2,35,Phillips West,3,96,96,yes
+2,36,Lyndale,10,96,95.6,yes
+2,37,Powderhorn Park,9,96,95.56,yes
+2,38,Northrop,16,96,95.5,yes
+2,39,Tangletown,12,96,95.5,yes
+2,40,Field,3,96,95.33,yes
+2,41,Hiawatha,12,96,95.33,yes
+2,42,Victory,3,96,95.33,yes
+2,43,East Isles,18,96,95,yes
+2,44,Marcy Holmes,32,96,94.88,
+2,45,Lowry Hill East,37,96,94.7,
+2,46,Loring Park,17,96,94.24,yes
+2,47,Hawthorne,18,96,94.22,yes
+2,48,Whittier,48,96,93.67,
+2,49,South Uptown,19,96,93.47,yes
+2,50,Keewaydin,3,96,93.33,yes
+2,51,Minnehaha,7,96,93.14,yes
+2,52,Windom,7,96,91.14,yes
+2,53,Lynnhurst,2,95,95,yes
+2,54,Audubon Park,3,94,94,yes
+2,55,Willard - Hay,6,94,91.67,yes
+2,56,Prospect Park - East River Road,26,94,91.38,yes
+2,57,Beltrami,2,93,93,yes
+2,58,East Bde Maka Ska,8,93,93,yes
+2,59,Fulton,10,93,91.6,yes
+2,60,Como,3,92,92.67,yes
+2,61,University of Minnesota,10,92,92.2,yes
+2,62,Webber - Camden,5,92,91.6,yes
+2,63,Ericsson,4,92,91,yes
+2,64,Lind - Bohanon,5,92,90.4,yes
+2,65,McKinley,6,91,90,yes
+2,66,Folwell,3,74,75.33,yes
+3,1,Como,2,100,100,yes
+3,2,Downtown East,2,100,100,yes
+3,3,Hawthorne,2,100,100,yes
+3,4,Longfellow,2,100,100,yes
+3,5,Lyndale,1,100,100,yes
+3,6,Midtown Phillips,1,100,100,yes
+3,7,Shingle Creek,1,100,100,yes
+3,8,Tangletown,2,100,100,yes
+3,9,Cedar Riverside,8,100,99.5,yes
+3,10,East Isles,3,100,98.67,yes
+3,11,Field,3,100,96.67,yes
+3,12,Loring Park,6,100,96.67,yes
+3,13,North Loop,2,99,99,yes
+3,14,Ventura Village,2,99,99,yes
+3,15,Downtown West,22,98,97.27,yes
+3,16,Nicollet Island - East Bank,5,98,97.2,yes
+3,17,Howe,4,98,97,yes
+3,18,Fulton,2,97,97,yes
+3,19,Lowry Hill East,10,97,95.2,yes
+3,20,(no neighborhood),3,96,97.33,yes
+3,21,West Maka Ska,2,96,96,yes
+3,22,Holland,4,95,95,yes
+3,23,Whittier,12,95,93.5,yes
+3,24,Lynnhurst,3,94,94.67,yes
+3,25,King Field,2,93,93,yes
+3,26,Steven's Square - Loring Heights,2,92,92,yes
