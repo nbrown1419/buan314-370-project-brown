@@ -1,6 +1,6 @@
 # 06_explore.R
-# Exploration tables: one summary table for each sub-question in
-# documentation/eda_plan.md, saved to output/tables/ as qNN_*.csv
+# Exploration tables: one summary table for each of the 10 approved
+# sub-questions in documentation/eda_plan.md, saved to output/tables/ as qNN_*.csv
 # (sub-question 3 has two parts: q03a and q03b).
 #
 # Numbers only: no charts and no interpretation. Every mean, median and
@@ -15,14 +15,15 @@
 #
 # Choices that change nothing in the data:
 #   - The 93 inspections with no neighborhood are shown as their own row,
-#     "(no neighborhood)", in every neighborhood table, not dropped.
+#     "(no neighborhood)", in every neighborhood table, not dropped
+#     (analyst's decision, 2026-12-06).
 #   - Flagged rows (same_day_pair, score_mismatch, low_inspection_id) are
 #     included as they are.
 #   - Quartiles use R's default method (type 7), the same as a spreadsheet's
 #     QUARTILE.INC, so the numbers can be rechecked in a spreadsheet.
 #
 # Reads:  data/processed/restaurant_inspections.rds, documentation/codebook.md
-# Writes: output/tables/q01_*.csv ... q12_*.csv, and all of them in one file,
+# Writes: output/tables/q01_*.csv ... q10_*.csv, and all of them in one file,
 #         output/tables/exploration_tables.md, for reading
 # Run from the project root. Nothing random, so no seed is needed.
 
@@ -177,22 +178,8 @@ t6 <- dat %>%
             !!H$small := small(n))
 save(t6, "q06_priority1_share_by_neighborhood", "Q6  Share of inspections with a Priority 1 violation, by neighborhood")
 
-# ---- Q7: Priority 1 violations per inspection, by neighborhood ----
+# ---- Q7: risk-level mix by neighborhood ----
 t7 <- dat %>%
-  group_by(hood) %>%
-  summarise(n = n(), mn = r2(mean(n_priority1)), med = median(n_priority1),
-            tot = sum(n_priority1), .groups = "drop") %>%
-  arrange(desc(mn), desc(n), hood) %>%
-  mutate(rank = row_number()) %>%
-  transmute(!!"Rank (by mean)" := rank, !!H$hood := hood, !!H$n := n,
-            !!paste(H$np1, "- total") := tot,
-            !!paste(H$np1, "- mean per inspection") := mn,
-            !!paste(H$np1, "- median per inspection") := med,
-            !!H$small := small(n))
-save(t7, "q07_priority1_count_by_neighborhood", "Q7  Priority 1 violations per inspection, by neighborhood")
-
-# ---- Q8: risk-level mix by neighborhood ----
-t8 <- dat %>%
   count(hood, risk_level, .drop = FALSE) %>%
   complete(hood, risk_level, fill = list(n = 0)) %>%
   group_by(hood) %>% mutate(total = sum(n)) %>% ungroup() %>%
@@ -200,18 +187,18 @@ t8 <- dat %>%
   pivot_wider(id_cols = c(hood, total), names_from = risk_level,
               values_from = c(n, share)) %>%
   arrange(desc(total), hood)
-t8 <- t8 %>%
+t7 <- t7 %>%
   transmute(!!H$hood := hood, !!H$n := total,
             !!paste(H$risk, "1 (n)") := n_1, !!paste(H$risk, "1 (%)") := share_1,
             !!paste(H$risk, "2 (n)") := n_2, !!paste(H$risk, "2 (%)") := share_2,
             !!paste(H$risk, "3 (n)") := n_3, !!paste(H$risk, "3 (%)") := share_3,
             !!H$small := small(total))
-save(t8, "q08_risk_level_by_neighborhood", "Q8  Facility risk-level mix by neighborhood")
+save(t7, "q07_risk_level_by_neighborhood", "Q7  Facility risk-level mix by neighborhood")
 
-# ---- Q9: scores with and without a Priority 1 violation ----
+# ---- Q8: scores with and without a Priority 1 violation ----
 rng <- dat %>% group_by(pass_no_p1) %>% summarise(lo = min(score), hi = max(score))
 other <- function(g) rng[rng$pass_no_p1 != g, ]
-t9 <- dat %>%
+t8 <- dat %>%
   group_by(pass_no_p1) %>%
   summarise(n = n(), mn = r2(mean(score)), med = median(score),
             q1 = q(score, .25), q3 = q(score, .75),
@@ -229,26 +216,11 @@ t9 <- dat %>%
             !!"Inspections with a score inside the other group's minimum-maximum range (n)" := inside,
             !!"Inspections with a score inside the other group's minimum-maximum range (%)" := pct(inside, n),
             !!H$small := small(n))
-save(t9, "q09_score_by_priority1_result", "Q9  Inspection scores with and without a Priority 1 violation")
+save(t8, "q08_score_by_priority1_result", "Q8  Inspection scores with and without a Priority 1 violation")
 
-# ---- Q10: scores by neighborhood within each risk level ----
-t10 <- dat %>%
-  group_by(risk_level, hood) %>%
-  summarise(n = n(), med = median(score), mn = r2(mean(score)), .groups = "drop") %>%
-  arrange(risk_level, desc(med), desc(mn), hood) %>%
-  group_by(risk_level) %>% mutate(rank = row_number()) %>% ungroup() %>%
-  transmute(!!H$risk := as.character(risk_level),
-            !!"Rank within risk level (by median, then mean)" := rank,
-            !!H$hood := hood, !!H$n := n,
-            !!paste(H$score, "- median") := med,
-            !!paste(H$score, "- mean") := mn,
-            !!H$small := small(n))
-save(t10, "q10_score_by_neighborhood_and_risk_level",
-     "Q10  Inspection scores by neighborhood within each risk level (combinations with no inspections are not listed)")
-
-# ---- Q11: scores and Priority 1 share by neighborhood and year ----
+# ---- Q9: scores and Priority 1 share by neighborhood and year ----
 last_date <- max(dat$inspection_date)
-t11 <- dat %>%
+t9 <- dat %>%
   group_by(hood, year) %>%
   summarise(n = n(), med = median(score), k = sum(pass_no_p1 == 0), .groups = "drop") %>%
   arrange(hood, year) %>%
@@ -260,13 +232,13 @@ t11 <- dat %>%
             !!paste0(withP1, " (n)") := k,
             !!paste0(withP1, " (%)") := pct(k, n),
             !!H$small := small(n))
-save(t11, "q11_neighborhood_by_year",
-     "Q11  Inspection scores and Priority 1 share by neighborhood and year (combinations with no inspections are not listed)")
+save(t9, "q09_neighborhood_by_year",
+     "Q9  Inspection scores and Priority 1 share by neighborhood and year (combinations with no inspections are not listed)")
 
-# ---- Q12: Priority 1 share by previous result, by neighborhood ----
+# ---- Q10: Priority 1 share by previous result, by neighborhood ----
 prev_text <- function(x) ifelse(is.na(x), "None: no earlier routine inspection in the data",
                                 paste0("Previous ", p1_text[as.character(x)]))
-t12 <- dat %>%
+t10 <- dat %>%
   mutate(prev = prev_text(prev_pass_no_p1),
          prev_order = ifelse(is.na(prev_pass_no_p1), 3, prev_pass_no_p1 + 1)) %>%
   group_by(hood, prev_order, prev) %>%
@@ -276,15 +248,15 @@ t12 <- dat %>%
             !!paste0(withP1, " (n)") := k,
             !!paste0(withP1, " (%)") := pct(k, n),
             !!H$small := small(n))
-save(t12, "q12_priority1_by_previous_result",
-     "Q12  Share with a Priority 1 violation, by neighborhood and previous result (combinations with no inspections are not listed)")
+save(t10, "q10_priority1_by_previous_result",
+     "Q10  Share with a Priority 1 violation, by neighborhood and previous result (combinations with no inspections are not listed)")
 
 # ---- Check: every neighborhood table accounts for all 4,663 inspections ----
 n_all <- nrow(dat)
-sums <- c(q02 = sum(t2[[H$n]]), q05 = sum(t5[[H$n]]), q06 = sum(t6[[H$n]]),
-          q07 = sum(t7[[H$n]]), q08 = sum(t8[[H$n]]), q10 = sum(t10[[H$n]]),
-          q11 = sum(t11[[H$n]]), q12 = sum(t12[[H$n]]), q03a = sum(t3a[[H$n]]),
-          q03b = sum(t3b[[H$n]]), q04 = sum(t4[[H$n]]), q09 = sum(t9[[H$n]]))
+sums <- c(q02 = sum(t2[[H$n]]), q03a = sum(t3a[[H$n]]), q03b = sum(t3b[[H$n]]),
+          q04 = sum(t4[[H$n]]), q05 = sum(t5[[H$n]]), q06 = sum(t6[[H$n]]),
+          q07 = sum(t7[[H$n]]), q08 = sum(t8[[H$n]]), q09 = sum(t9[[H$n]]),
+          q10 = sum(t10[[H$n]]))
 if (any(sums != n_all)) stop("A table does not add up to ", n_all, " inspections: ",
                              paste(names(sums)[sums != n_all], collapse = ", "))
 writeLines(md, file.path(out_dir, "exploration_tables.md"))

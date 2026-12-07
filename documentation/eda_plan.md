@@ -4,7 +4,7 @@
 
 **Data:** `data/processed/restaurant_inspections.rds`, with 4,663 routine restaurant inspections from 2023-01-03 to 2026-11-18. Variable definitions are in `documentation/codebook.md`.
 
-**Status:** Plan only. No analysis has been run. The analyst fills in the last two columns.
+**Status:** 10 sub-questions approved by the analyst (2026-12-06). Summary tables are produced by `scripts/06_explore.R` in `output/tables/` (`q01` to `q10`, with sub-question 3 in two parts, `q03a` and `q03b`). The analyst fills in the last two columns.
 
 ## Sub-questions
 
@@ -33,30 +33,28 @@ The statement is split into three parts:
 |---|---|---|
 | 1 | A | Describes the scores themselves before comparing them. |
 | 2 | B | Shows how many inspections stand behind each neighborhood's figures. |
-| 3 | C | Describes the Priority 1 measure that sub-questions 6, 7, 9, 11 and 12 use for "health risk". |
+| 3 | C | Describes the Priority 1 measure that sub-questions 6, 8, 9 and 10 use for "health risk". |
 | 4 | C | Describes the city's own risk categories. |
 | 5 | A + B | Compares scores across neighborhoods (the core of the statement). |
 | 6 | C | Asks which neighborhoods have a higher share of Priority 1 findings. |
-| 7 | C | Asks the same question by the number of Priority 1 violations. |
-| 8 | B + C | Asks whether neighborhoods differ in the kind of restaurants inspected. |
-| 9 | A + C | Asks whether scores and the Priority 1 measure tell the same story about risk. |
-| 10 | A + B + C | Compares neighborhoods' scores within each risk level. |
-| 11 | B + C ("certain neighborhoods") | Asks whether the neighborhoods that stand out are the same ones every year. |
-| 12 | C ("pose a higher health risk") | Asks whether Priority 1 findings repeat at the same restaurants, neighborhood by neighborhood. |
+| 7 | B + C | Asks whether neighborhoods differ in the kind of restaurants inspected. |
+| 8 | A + C | Asks whether scores and the Priority 1 measure tell the same story about risk. |
+| 9 | B + C ("certain neighborhoods") | Asks whether the neighborhoods that stand out are the same ones every year. |
+| 10 | C ("pose a higher health risk") | Asks whether Priority 1 findings repeat at the same restaurants, neighborhood by neighborhood. |
 
 **Coverage**
 
 - **One variable:** sub-questions 1, 2, 3 and 4.
-- **Two variables:** sub-questions 5, 6, 7, 8 and 9.
-- **Three variables:** sub-questions 10, 11 and 12.
-- **Time:** sub-question 11 (`year`).
-- **Place:** `neighborhood` in sub-questions 2, 5–8 and 10–12.
+- **Two variables:** sub-questions 5, 6, 7 and 8.
+- **Three variables:** sub-questions 9 and 10.
+- **Time:** sub-question 9 (`year`).
+- **Place:** `neighborhood` in sub-questions 2, 5, 6, 7, 9 and 10.
 
 The data has no map coordinates, so the charts are rankings rather than maps. `ward` is available as a second place variable but is not part of the statement.
 
-## Decisions left to the analyst (no choice has been made)
+## Decisions left to the analyst
 
 - **What counts as "health risk".** The data dictionary defines `ViolationPriority` only as "Severity of the violation". It defines `RiskLevel` as a categorization by food preparation methods that "is not determined through previous performance on inspections". The plan uses three possible measures: score, Priority 1 violations and risk level. Which measure or measures answer the statement is your decision.
-- **Missing neighborhood.** 93 inspections have no neighborhood. They could be shown as a separate "missing" group or left out of the neighborhood comparisons.
+- **Missing neighborhood (decided 2026-12-06).** The 93 inspections with no neighborhood are shown as their own row, "(no neighborhood)", in every neighborhood table.
 - **Small neighborhoods.** You could set a minimum number of inspections a neighborhood needs before it is ranked.
 - **Flagged rows.** `same_day_pair` (16), `score_mismatch` (39) and `low_inspection_id` (11) are kept in the data. They could be included as they are or shown separately.
