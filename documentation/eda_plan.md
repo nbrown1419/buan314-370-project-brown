@@ -10,7 +10,7 @@
 
 | # | Sub-question | Variables involved | Summary or comparison that would answer it | Chart form | What I expect | What I found |
 |---|---|---|---|---|---|---|
-| 1 | How are routine inspection scores distributed? | `score` | Count, mean, median, quartiles, minimum and maximum of `score`, plus the count and share of inspections scoring 100 (n = 4,663) | Histogram of `score` (1-point bins) | | |
+| 1 | How are routine inspection scores distributed? | `score` | Count, mean, median, quartiles, minimum and maximum of `score`, plus the count and share of inspections scoring 100 (n = 4,663) | Histogram of `score` (1-point bins) | Strongly left-skewed with a mean around the low to mid 90s, a slightly higher median, and a spike at 100 | |
 | 2 | How many routine inspections and restaurants does each neighborhood have, and how many inspections have no neighborhood? | `neighborhood`, `facility_id` | Per neighborhood: number of inspections and number of distinct restaurants; count of inspections with missing `neighborhood` | Horizontal bar chart of inspections per neighborhood, sorted | | |
 | 3 | What share of routine inspections found at least one Priority 1 violation, and how many Priority 1 violations do inspections have? | `pass_no_p1`, `n_priority1` | Count and share of inspections with `pass_no_p1` = 0 and = 1; counts of inspections with 0, 1, 2, ... Priority 1 violations | Bar chart of counts by `n_priority1` | | |
 | 4 | How are the inspections spread across the city's facility risk levels? | `risk_level` | Count and share of inspections at risk level 1, 2 and 3 | Bar chart of counts by risk level | | |
