@@ -44,7 +44,9 @@ fig_ink <- c(
   text_muted = "#555555",   # axis text, captions
   grid       = "#E6E6E6",   # light gridlines
   axis       = "#BDBDBD",   # baseline
-  single     = "#2B6CB0"    # the one color for a figure with no categories
+  single     = "#2B6CB0",   # the one color for a figure with no categories,
+                            # and the highlighted group when one is picked out
+  context    = "#A6A6A6"    # everything else, when one group is picked out
 )
 
 # ---- 2. Helpers -------------------------------------------------------------

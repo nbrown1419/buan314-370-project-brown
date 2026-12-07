@@ -8,6 +8,7 @@
   --ink-grid: #E6E6E6;
   --ink-axis: #BDBDBD;
   --ink-single: #2B6CB0;
+  --ink-context: #A6A6A6;
   --pass-no-p1-1: #2B6CB0;  /* No Priority 1 violation */
   --pass-no-p1-0: #D3600F;  /* At least one Priority 1 violation */
   --prev-pass-no-p1-1: #2B6CB0;  /* Previous: no Priority 1 violation */
