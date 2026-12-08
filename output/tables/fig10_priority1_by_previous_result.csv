@@ -1,84 +1,84 @@
-"panel","neighborhood","after_p1_inspections","after_p1_with_p1","after_p1_share_pct","after_none_inspections","after_none_with_p1","after_none_share_pct","gap_pp"
-"30 or more inspections (29)","Near - North",23,17,73.9,8,0,0,73.9
-"Fewer than 30 (53)","Armatage",10,7,70,6,0,0,70
-"Fewer than 30 (53)","Jordan",6,5,83.3,5,1,20,63.3
-"Fewer than 30 (53)","Hale",4,3,75,8,1,12.5,62.5
-"30 or more inspections (29)","Sheridan",16,12,75,23,4,17.4,57.6
-"Fewer than 30 (53)","Cedar - Isles - Dean",12,7,58.3,12,1,8.3,50
-"Fewer than 30 (53)","Logan Park",14,9,64.3,13,2,15.4,48.9
-"Fewer than 30 (53)","East Phillips",20,17,85,9,4,44.4,40.6
-"Fewer than 30 (53)","West Maka Ska",12,6,50,10,1,10,40
-"Fewer than 30 (53)","Corcoran",6,4,66.7,7,2,28.6,38.1
-"Not ranked","(no neighborhood)",39,31,79.5,24,10,41.7,37.8
-"30 or more inspections (29)","Tangletown",24,17,70.8,12,4,33.3,37.5
-"Fewer than 30 (53)","Webber - Camden",16,14,87.5,4,2,50,37.5
-"30 or more inspections (29)","Hawthorne",23,17,73.9,16,6,37.5,36.4
-"Fewer than 30 (53)","Steven's Square - Loring Heights",20,15,75,5,2,40,35
-"Fewer than 30 (53)","Ericsson",12,9,75,7,3,42.9,32.1
-"30 or more inspections (29)","Marcy Holmes",78,59,75.6,41,18,43.9,31.7
-"Fewer than 30 (53)","Como",17,15,88.2,7,4,57.1,31.1
-"30 or more inspections (29)","Lyndale",47,38,80.9,10,5,50,30.9
-"30 or more inspections (29)","Loring Park",38,25,65.8,28,10,35.7,30.1
-"30 or more inspections (29)","Powderhorn Park",50,38,76,25,12,48,28
-"30 or more inspections (29)","Whittier",135,94,69.6,59,25,42.4,27.2
-"30 or more inspections (29)","Downtown West",292,192,65.8,217,88,40.6,25.2
-"30 or more inspections (29)","Cedar Riverside",47,32,68.1,35,15,42.9,25.2
-"30 or more inspections (29)","Lowry Hill East",52,41,78.8,28,15,53.6,25.2
-"30 or more inspections (29)","Midtown Phillips",32,19,59.4,29,10,34.5,24.9
-"Fewer than 30 (53)","Windom Park",19,11,57.9,9,3,33.3,24.6
-"30 or more inspections (29)","Fulton",20,14,70,11,5,45.5,24.5
-"30 or more inspections (29)","Standish",14,7,50,26,7,26.9,23.1
-"30 or more inspections (29)","Downtown East",39,34,87.2,17,11,64.7,22.5
-"Fewer than 30 (53)","Northrop",9,5,55.6,3,1,33.3,22.3
-"Fewer than 30 (53)","Audubon Park",11,5,45.5,17,4,23.5,22
-"30 or more inspections (29)","Nicollet Island - East Bank",51,32,62.7,39,16,41,21.7
-"Fewer than 30 (53)","Phillips West",14,9,64.3,14,6,42.9,21.4
-"Fewer than 30 (53)","Minnehaha",13,6,46.2,11,3,27.3,18.9
-"30 or more inspections (29)","Longfellow",20,8,40,27,6,22.2,17.8
-"30 or more inspections (29)","North Loop",99,72,72.7,49,27,55.1,17.6
-"Fewer than 30 (53)","St. Anthony East",6,4,66.7,6,3,50,16.7
-"Fewer than 30 (53)","Harrison",3,1,33.3,6,1,16.7,16.6
-"30 or more inspections (29)","Central",30,18,60,23,10,43.5,16.5
-"30 or more inspections (29)","Linden Hills",22,9,40.9,27,7,25.9,15
-"Fewer than 30 (53)","Cooper",10,6,60,13,6,46.2,13.8
-"30 or more inspections (29)","University of Minnesota",22,14,63.6,13,7,53.8,9.8
-"30 or more inspections (29)","King Field",33,23,69.7,15,9,60,9.7
-"30 or more inspections (29)","Ventura Village",33,20,60.6,13,7,53.8,6.8
-"Fewer than 30 (53)","Elliot Park",20,16,80,4,3,75,5
-"30 or more inspections (29)","Prospect Park - East River Road",68,53,77.9,19,14,73.7,4.2
-"30 or more inspections (29)","East Isles",43,33,76.7,15,11,73.3,3.4
-"Fewer than 30 (53)","Howe",9,2,22.2,16,3,18.8,3.4
-"30 or more inspections (29)","Holland",16,8,50,21,10,47.6,2.4
-"Fewer than 30 (53)","Mid - City Industrial",14,9,64.3,8,5,62.5,1.8
-"Fewer than 30 (53)","St. Anthony West",8,4,50,8,4,50,0
-"Fewer than 30 (53)","McKinley",5,5,100,2,2,100,0
-"Fewer than 30 (53)","Wenonah",2,1,50,4,2,50,0
-"Fewer than 30 (53)","Kenwood",2,2,100,1,1,100,0
-"Fewer than 30 (53)","Kenny",1,0,0,1,0,0,0
-"Fewer than 30 (53)","South Uptown",22,20,90.9,5,5,100,-9.1
-"30 or more inspections (29)","Hiawatha",16,5,31.2,23,10,43.5,-12.3
-"Fewer than 30 (53)","East Bde Maka Ska",8,7,87.5,1,1,100,-12.5
-"Fewer than 30 (53)","Lowry Hill",1,0,0,8,1,12.5,-12.5
-"Fewer than 30 (53)","Victory",3,1,33.3,4,2,50,-16.7
-"Fewer than 30 (53)","Field",11,9,81.8,3,3,100,-18.2
-"30 or more inspections (29)","Seward",25,10,40,17,10,58.8,-18.8
-"Fewer than 30 (53)","Diamond Lake",10,3,30,6,3,50,-20
-"Fewer than 30 (53)","East Harriet",5,3,60,5,4,80,-20
-"Fewer than 30 (53)","Willard - Hay",5,4,80,1,1,100,-20
-"Fewer than 30 (53)","Lynnhurst",9,7,77.8,3,3,100,-22.2
-"Fewer than 30 (53)","Marshall Terrace",2,0,0,4,1,25,-25
-"Fewer than 30 (53)","Northeast Park",5,0,0,18,5,27.8,-27.8
-"Fewer than 30 (53)","Windom",14,6,42.9,11,8,72.7,-29.8
-"Fewer than 30 (53)","Bryn - Mawr",6,4,66.7,2,2,100,-33.3
-"Fewer than 30 (53)","Sumner - Glenwood",3,2,66.7,1,1,100,-33.3
-"Fewer than 30 (53)","Morris Park",3,1,33.3,3,2,66.7,-33.4
-"Fewer than 30 (53)","Waite Park",3,1,33.3,3,2,66.7,-33.4
-"Fewer than 30 (53)","Bottineau",7,4,57.1,2,2,100,-42.9
-"Fewer than 30 (53)","Columbia Park",2,1,50,1,1,100,-50
-"Fewer than 30 (53)","Page",1,0,0,2,1,50,-50
-"Fewer than 30 (53)","Keewaydin",4,0,0,7,4,57.1,-57.1
-"Fewer than 30 (53)","Beltrami",3,0,0,1,1,100,-100
-"Fewer than 30 (53)","Lind - Bohanon",8,8,100,0,,,
-"Fewer than 30 (53)","Cleveland",6,5,83.3,0,,,
-"Fewer than 30 (53)","Folwell",5,5,100,0,,,
-"Fewer than 30 (53)","Camden Industrial",3,3,100,0,,,
+"panel","neighborhood","after_p1_inspections","after_p1_with_p1","after_p1_share_pct","after_none_inspections","after_none_with_p1","after_none_share_pct","gap_pp","no_earlier_inspections","no_earlier_with_p1"
+"30 or more inspections (29)","Near - North",23,17,73.9,8,0,0,73.9,16,14
+"Fewer than 30 (53)","Armatage",10,7,70,6,0,0,70,8,6
+"Fewer than 30 (53)","Jordan",6,5,83.3,5,1,20,63.3,9,6
+"Fewer than 30 (53)","Hale",4,3,75,8,1,12.5,62.5,4,3
+"30 or more inspections (29)","Sheridan",16,12,75,23,4,17.4,57.6,19,7
+"Fewer than 30 (53)","Cedar - Isles - Dean",12,7,58.3,12,1,8.3,50,13,7
+"Fewer than 30 (53)","Logan Park",14,9,64.3,13,2,15.4,48.9,12,7
+"Fewer than 30 (53)","East Phillips",20,17,85,9,4,44.4,40.6,14,9
+"Fewer than 30 (53)","West Maka Ska",12,6,50,10,1,10,40,10,7
+"Fewer than 30 (53)","Corcoran",6,4,66.7,7,2,28.6,38.1,6,2
+"Not ranked","(no neighborhood)",39,31,79.5,24,10,41.7,37.8,30,17
+"30 or more inspections (29)","Tangletown",24,17,70.8,12,4,33.3,37.5,19,14
+"Fewer than 30 (53)","Webber - Camden",16,14,87.5,4,2,50,37.5,10,8
+"30 or more inspections (29)","Hawthorne",23,17,73.9,16,6,37.5,36.4,21,13
+"Fewer than 30 (53)","Steven's Square - Loring Heights",20,15,75,5,2,40,35,13,11
+"Fewer than 30 (53)","Ericsson",12,9,75,7,3,42.9,32.1,9,5
+"30 or more inspections (29)","Marcy Holmes",78,59,75.6,41,18,43.9,31.7,60,36
+"Fewer than 30 (53)","Como",17,15,88.2,7,4,57.1,31.1,10,6
+"30 or more inspections (29)","Lyndale",47,38,80.9,10,5,50,30.9,26,20
+"30 or more inspections (29)","Loring Park",38,25,65.8,28,10,35.7,30.1,28,17
+"30 or more inspections (29)","Powderhorn Park",50,38,76,25,12,48,28,31,21
+"30 or more inspections (29)","Whittier",135,94,69.6,59,25,42.4,27.2,124,90
+"30 or more inspections (29)","Downtown West",292,192,65.8,217,88,40.6,25.2,239,131
+"30 or more inspections (29)","Cedar Riverside",47,32,68.1,35,15,42.9,25.2,40,21
+"30 or more inspections (29)","Lowry Hill East",52,41,78.8,28,15,53.6,25.2,49,29
+"30 or more inspections (29)","Midtown Phillips",32,19,59.4,29,10,34.5,24.9,33,18
+"Fewer than 30 (53)","Windom Park",19,11,57.9,9,3,33.3,24.6,12,9
+"30 or more inspections (29)","Fulton",20,14,70,11,5,45.5,24.5,15,11
+"30 or more inspections (29)","Standish",14,7,50,26,7,26.9,23.1,16,8
+"30 or more inspections (29)","Downtown East",39,34,87.2,17,11,64.7,22.5,26,16
+"Fewer than 30 (53)","Northrop",9,5,55.6,3,1,33.3,22.3,9,5
+"Fewer than 30 (53)","Audubon Park",11,5,45.5,17,4,23.5,22,13,7
+"30 or more inspections (29)","Nicollet Island - East Bank",51,32,62.7,39,16,41,21.7,42,25
+"Fewer than 30 (53)","Phillips West",14,9,64.3,14,6,42.9,21.4,14,7
+"Fewer than 30 (53)","Minnehaha",13,6,46.2,11,3,27.3,18.9,9,6
+"30 or more inspections (29)","Longfellow",20,8,40,27,6,22.2,17.8,21,12
+"30 or more inspections (29)","North Loop",99,72,72.7,49,27,55.1,17.6,74,50
+"Fewer than 30 (53)","St. Anthony East",6,4,66.7,6,3,50,16.7,4,1
+"Fewer than 30 (53)","Harrison",3,1,33.3,6,1,16.7,16.6,7,3
+"30 or more inspections (29)","Central",30,18,60,23,10,43.5,16.5,27,17
+"30 or more inspections (29)","Linden Hills",22,9,40.9,27,7,25.9,15,21,12
+"Fewer than 30 (53)","Cooper",10,6,60,13,6,46.2,13.8,12,4
+"30 or more inspections (29)","University of Minnesota",22,14,63.6,13,7,53.8,9.8,20,14
+"30 or more inspections (29)","King Field",33,23,69.7,15,9,60,9.7,26,17
+"30 or more inspections (29)","Ventura Village",33,20,60.6,13,7,53.8,6.8,23,18
+"Fewer than 30 (53)","Elliot Park",20,16,80,4,3,75,5,14,10
+"30 or more inspections (29)","Prospect Park - East River Road",68,53,77.9,19,14,73.7,4.2,49,36
+"30 or more inspections (29)","East Isles",43,33,76.7,15,11,73.3,3.4,26,16
+"Fewer than 30 (53)","Howe",9,2,22.2,16,3,18.8,3.4,12,5
+"30 or more inspections (29)","Holland",16,8,50,21,10,47.6,2.4,17,7
+"Fewer than 30 (53)","Mid - City Industrial",14,9,64.3,8,5,62.5,1.8,10,5
+"Fewer than 30 (53)","St. Anthony West",8,4,50,8,4,50,0,7,4
+"Fewer than 30 (53)","McKinley",5,5,100,2,2,100,0,5,3
+"Fewer than 30 (53)","Wenonah",2,1,50,4,2,50,0,4,1
+"Fewer than 30 (53)","Kenwood",2,2,100,1,1,100,0,1,0
+"Fewer than 30 (53)","Kenny",1,0,0,1,0,0,0,1,1
+"Fewer than 30 (53)","South Uptown",22,20,90.9,5,5,100,-9.1,17,13
+"30 or more inspections (29)","Hiawatha",16,5,31.2,23,10,43.5,-12.3,16,9
+"Fewer than 30 (53)","East Bde Maka Ska",8,7,87.5,1,1,100,-12.5,9,7
+"Fewer than 30 (53)","Lowry Hill",1,0,0,8,1,12.5,-12.5,4,1
+"Fewer than 30 (53)","Victory",3,1,33.3,4,2,50,-16.7,3,2
+"Fewer than 30 (53)","Field",11,9,81.8,3,3,100,-18.2,6,4
+"30 or more inspections (29)","Seward",25,10,40,17,10,58.8,-18.8,24,15
+"Fewer than 30 (53)","Diamond Lake",10,3,30,6,3,50,-20,6,5
+"Fewer than 30 (53)","East Harriet",5,3,60,5,4,80,-20,5,2
+"Fewer than 30 (53)","Willard - Hay",5,4,80,1,1,100,-20,6,4
+"Fewer than 30 (53)","Lynnhurst",9,7,77.8,3,3,100,-22.2,7,4
+"Fewer than 30 (53)","Marshall Terrace",2,0,0,4,1,25,-25,3,2
+"Fewer than 30 (53)","Northeast Park",5,0,0,18,5,27.8,-27.8,13,2
+"Fewer than 30 (53)","Windom",14,6,42.9,11,8,72.7,-29.8,11,8
+"Fewer than 30 (53)","Bryn - Mawr",6,4,66.7,2,2,100,-33.3,3,1
+"Fewer than 30 (53)","Sumner - Glenwood",3,2,66.7,1,1,100,-33.3,2,1
+"Fewer than 30 (53)","Morris Park",3,1,33.3,3,2,66.7,-33.4,2,1
+"Fewer than 30 (53)","Waite Park",3,1,33.3,3,2,66.7,-33.4,2,0
+"Fewer than 30 (53)","Bottineau",7,4,57.1,2,2,100,-42.9,4,3
+"Fewer than 30 (53)","Columbia Park",2,1,50,1,1,100,-50,1,0
+"Fewer than 30 (53)","Page",1,0,0,2,1,50,-50,1,0
+"Fewer than 30 (53)","Keewaydin",4,0,0,7,4,57.1,-57.1,4,3
+"Fewer than 30 (53)","Beltrami",3,0,0,1,1,100,-100,2,2
+"Fewer than 30 (53)","Lind - Bohanon",8,8,100,0,,,,4,4
+"Fewer than 30 (53)","Cleveland",6,5,83.3,0,,,,3,3
+"Fewer than 30 (53)","Folwell",5,5,100,0,,,,3,3
+"Fewer than 30 (53)","Camden Industrial",3,3,100,0,,,,2,2

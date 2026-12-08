@@ -2,6 +2,7 @@
 "Inspections (rows)","4,663"
 "With a previous routine inspection / without one","3,108 / 1,555"
 "Restaurants behind the inspections with a previous result","1,356"
+"Pooled row (neighborhoods with fewer than 30): after a violation / after none","291 of 444 (65.5%) / 123 of 307 (40.1%)"
 "After a Priority 1 violation: with one again (%)","1,283 of 1,891 (67.8%)"
 "After no Priority 1 violation: with one (%)","512 of 1,217 (42.1%)"
 "No earlier inspection: with a Priority 1 violation (%)","956 of 1,555 (61.5%)"
