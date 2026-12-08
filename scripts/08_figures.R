@@ -1175,17 +1175,15 @@ cat("\nTable behind fig08 (output/tables/fig08_score_by_priority1_result_summary
 print(fig08_summary, row.names = FALSE, right = FALSE)
 
 # ---- fig09: sub-question 9, neighborhoods by year --------------------------
-# Two heatmaps side by side, one row per neighborhood and one column per year:
-# left, the median score of that neighborhood's inspections in that year
-# (blue ramp, darker = higher); right, the share with at least one Priority 1
-# violation (pass_no_p1 = 0; orange ramp, darker = higher share). Every cell
-# shows its number of inspections. Rows are ranked by the share with a
-# Priority 1 violation over all years (highest first; ties: more inspections,
-# then name), in three blocks: 30 or more inspections in all years, fewer than
-# 30, and the inspections with no neighborhood (not ranked). A dash marks a
-# neighborhood-year with no inspections. The two panels are drawn as separate
-# plots (each needs its own color scale) and joined with gridExtra.
-YEAR_LAB9 <- c("2023" = "2023", "2024" = "2024", "2025" = "2025", "2026" = "2026\n(part)")
+# Dot plot (revised after the review): one row per neighborhood with 30 or
+# more inspections over all years, ranked by its all-years share with at least
+# one Priority 1 violation (pass_no_p1 = 0). Each row has four dots, one per
+# year, in the project's year colors, placed at that year's share minus the
+# city's share that year (percentage points), so the centre line is "the same
+# as the city that year". Rows whose dots sit on the same side of the city in
+# every year are tinted (orange: above in all years; blue: below). The
+# neighborhoods with fewer than 30 inspections, and the inspections with no
+# neighborhood, are in the cell table but not drawn.
 fig09_cells <- dat %>%
   mutate(neighborhood = ifelse(is.na(neighborhood), NO_NBHD, as.character(neighborhood))) %>%
   group_by(neighborhood, year) %>%
@@ -1203,118 +1201,113 @@ stopifnot(nrow(q09_check) == nrow(fig09_cells), nrow(q09) == nrow(fig09_cells),
           all(q09_check$inspections == q09_check$n9), all(q09_check$median == q09_check$m9),
           all(q09_check$with_p1 == q09_check$k9), all(q09_check$share_pct == q09_check$p9))
 
+city9 <- dat %>% group_by(year) %>%
+  summarise(city_n = n(), city_k = sum(pass_no_p1 == 0), city_median = median(score),
+            .groups = "drop") %>%
+  mutate(city_share = 100 * city_k / city_n)
+
 fig09_rows <- fig09_cells %>%
   group_by(neighborhood) %>%
   summarise(n_all = sum(inspections), k_all = sum(with_p1), .groups = "drop") %>%
-  mutate(share_all = 100 * k_all / n_all,
-         block = case_when(neighborhood == NO_NBHD ~ "Not ranked",
-                           n_all >= 30 ~ paste0("30 or more (", sum(n_all >= 30 & neighborhood != NO_NBHD), ")"),
-                           TRUE ~ paste0("Fewer than 30 (", sum(n_all < 30), ")")),
-         label = paste0(ifelse(neighborhood == NO_NBHD, NO_NBHD_LABEL, neighborhood),
-                        " (", fmt(n_all), ")")) %>%
+  mutate(share_all = 100 * k_all / n_all) %>%
   arrange(desc(share_all), desc(n_all), neighborhood)
-blocks9 <- c(grep("^30 or more", unique(fig09_rows$block), value = TRUE),
-             grep("^Fewer", unique(fig09_rows$block), value = TRUE), "Not ranked")
-fig09_rows <- mutate(fig09_rows, block = factor(block, levels = blocks9))
+fig09_cells <- fig09_cells %>%
+  left_join(city9, by = "year") %>%
+  mutate(diff_pp = 100 * with_p1 / inspections - city_share,
+         side = ifelse(diff_pp > 0, "above", ifelse(diff_pp < 0, "below", "equal")))
+write.csv(fig09_cells %>%
+            left_join(select(fig09_rows, neighborhood, n_all, share_all), by = "neighborhood") %>%
+            arrange(desc(share_all), desc(n_all), neighborhood, year) %>%
+            transmute(neighborhood, all_years_inspections = n_all, year, inspections,
+                      median_score = median, with_p1, share_pct,
+                      city_share_pct = round(city_share, 1), diff_from_city_pp = round(diff_pp, 1),
+                      drawn = ifelse(neighborhood != NO_NBHD & n_all >= 30, "yes", "")),
+          file.path("output", "tables", "fig09_neighborhood_by_year.csv"), row.names = FALSE)
 
-# every neighborhood x year, empty ones included (drawn as a dash)
-fig09_grid <- tidyr::expand_grid(neighborhood = fig09_rows$neighborhood, year = 2023:2026) %>%
-  left_join(fig09_cells, by = c("neighborhood", "year")) %>%
-  left_join(select(fig09_rows, neighborhood, label, block, share_all), by = "neighborhood") %>%
-  mutate(label = factor(label, levels = rev(fig09_rows$label)),
-         year_lab = factor(YEAR_LAB9[as.character(year)], levels = YEAR_LAB9),
-         n_text = ifelse(is.na(inspections), "-", as.character(inspections)))
-write.csv(fig09_grid %>% arrange(block, desc(share_all), neighborhood, year) %>%
-            transmute(block, neighborhood, year, inspections, median_score = median, with_p1,
-                      share_pct),
-          file.path("output", "tables", "fig09_neighborhood_by_year.csv"), row.names = FALSE, na = "")
+big9 <- filter(fig09_rows, neighborhood != NO_NBHD, n_all >= 30)
+plot9 <- fig09_cells %>% filter(neighborhood %in% big9$neighborhood)
+stopifnot(all(table(plot9$neighborhood) == 4))  # every drawn neighborhood has all 4 years
+pattern9 <- plot9 %>% group_by(neighborhood) %>%
+  summarise(above = sum(side == "above"), below = sum(side == "below"),
+            med_all = NA_real_, .groups = "drop") %>%
+  mutate(pattern = case_when(above == 4 ~ "above", below == 4 ~ "below", TRUE ~ "mixed"))
+med9 <- dat %>% filter(neighborhood %in% big9$neighborhood) %>%
+  group_by(neighborhood = as.character(neighborhood)) %>%
+  summarise(med_all = median(score), .groups = "drop")
+rows9 <- big9 %>% left_join(select(pattern9, -med_all), by = "neighborhood") %>%
+  left_join(med9, by = "neighborhood") %>%
+  mutate(rank = row_number(),
+         label = paste0(neighborhood, " (", k_all, " of ", fmt(n_all), "; median ", med_all, ")"),
+         right = ifelse(pattern == "mixed", paste0(above, " of 4 above"),
+                        ifelse(pattern == "above", "4 of 4 above", "4 of 4 below")))
+plot9 <- plot9 %>% left_join(select(rows9, neighborhood, rank, label), by = "neighborhood") %>%
+  mutate(y = rank + (year - 2024.5) * 0.17,   # 2023 at the top of each row, 2026 at the bottom
+         year_f = fig_label("year", as.character(year)))
+X_LIM9 <- c(-65, 60)  # lowest difference is -61.5 (Northeast Park 2023, 0 of 7)
+bands9 <- filter(rows9, pattern != "mixed")
+tint9 <- c(above = fig_sequential$p1_orange[1], below = fig_sequential$score_blue[1])
+city_lab9 <- paste0(city9$year, ": ", sprintf("%.1f", city9$city_share), "%", collapse = ", ")
 
-SCORE_LIM9 <- c(80, 100)
-ramp_col9 <- function(v, ramp, lim) {
-  out <- scales::gradient_n_pal(ramp)(scales::rescale(pmin(pmax(v, lim[1]), lim[2]), from = lim))
-  ifelse(is.na(v), NA, out)
-}
-text_col9 <- function(fill) ifelse(is.na(fill), fig_ink[["text_muted"]],
-                                   ifelse(fig_lightness(ifelse(is.na(fill), "#FFFFFF", fill)) < 0.6,
-                                          "#FFFFFF", fig_ink[["text"]]))
-fig09_grid <- mutate(fig09_grid,
-                     txt_score = text_col9(ramp_col9(median, fig_sequential$score_blue, SCORE_LIM9)),
-                     txt_share = text_col9(ramp_col9(share_pct, fig_sequential$p1_orange, c(0, 100))))
-
-heat9 <- function(value, ramp, lim, breaks, labels, legend_title, text_col, show_rows) {
-  ggplot(fig09_grid, aes(x = year_lab, y = label)) +
-    geom_tile(aes(fill = .data[[value]]), colour = "white", linewidth = 0.3) +
-    geom_text(aes(label = n_text, colour = .data[[text_col]]), size = 1.55) +
-    scale_colour_identity() +
-    scale_fill_gradientn(colours = ramp, limits = lim, breaks = breaks, labels = labels,
-                         oob = scales::squish, na.value = "white", name = legend_title,
-                         guide = guide_colourbar(title.position = "top")) +
-    scale_x_discrete(position = "top", expand = c(0, 0)) +
-    scale_y_discrete(expand = c(0, 0)) +
-    facet_grid(block ~ ., scales = "free_y", space = "free_y") +
-    labs(x = NULL, y = NULL) +
-    theme_project(base_size = FIG_BASE) +
-    theme(axis.text.x = element_text(size = rel(0.55), lineheight = 0.85),
-          axis.text.y = if (show_rows) element_text(size = rel(0.42)) else element_blank(),
-          panel.grid = element_blank(),
-          legend.position = "top", legend.justification = "left",
-          legend.title = element_text(size = rel(0.55)),
-          legend.text = element_text(size = rel(0.5)),
-          legend.key.height = unit(0.5, "lines"),
-          legend.key.width = unit(if (show_rows) 2.6 else 1.9, "lines"),
-          legend.margin = margin(0, 0, 0, 0),
-          strip.text.y = element_blank(),  # blocks are named in the subtitle
-          panel.spacing.y = unit(0.35, "lines"),
-          plot.margin = margin(2, 4, 2, 2))
-}
-p9_score <- heat9("median", fig_sequential$score_blue, SCORE_LIM9, seq(80, 100, 5),
-                  c("80 or\nless", "85", "90", "95", "100"),
-                  paste0(axis_title("score"), ",\nmedian of the year's inspections"),
-                  "txt_score", show_rows = TRUE)
-p9_share <- heat9("share_pct", fig_sequential$p1_orange, c(0, 100), seq(0, 100, 25),
-                  function(x) paste0(x, "%"),
-                  "Inspections with at least one\nPriority 1 violation (%)",
-                  "txt_share", show_rows = FALSE)
-
-g9_text <- function(txt, size, face = "plain", col = fig_ink[["text"]], lineheight = 1.05)
-  grid::textGrob(txt, x = grid::unit(0.01, "npc"), hjust = 0, vjust = 0.5,
-                 gp = grid::gpar(fontsize = size, fontface = face, col = col,
-                                 lineheight = lineheight))
-n_small9 <- sum(fig09_cells$inspections < 5)
-title9 <- g9_text(paste0("A few chronically high- or lower-performing neighborhoods reoccur ",
-                         "each year."), FIG_BASE * 0.85, "bold")
-sub9 <- g9_text(paste0("Each row is a neighborhood (all-years inspections in brackets), each ",
-                       "column a year; the number in\nevery cell is that year's inspections. ",
-                       "Rows ranked by the share with a Priority 1 violation over\nall years, ",
-                       "highest first. Blocks: 30 or more inspections over all years (top),\n",
-                       "fewer than 30 (middle), no neighborhood recorded (bottom, not ranked). ",
-                       "A dash: none that year."),
-                FIG_BASE * 0.68, col = fig_ink[["text_muted"]])
-cap9 <- g9_text(paste0(SOURCE_NOTE, "\n", fmt(nrow(fig09_cells)), " neighborhood-years with ",
-                       "inspections; ", n_small9, " of them have fewer than 5. Median scores ",
-                       "below 80 share the lightest blue."),
-                FIG_BASE * 0.5, col = fig_ink[["text_muted"]])
-# Give both halves the same row heights so every neighborhood lines up
-g9_score <- ggplotGrob(p9_score); g9_share <- ggplotGrob(p9_share)
-stopifnot(length(g9_score$heights) == length(g9_share$heights))
-g9_score$heights <- g9_share$heights <- grid::unit.pmax(g9_score$heights, g9_share$heights)
-fig09 <- gridExtra::arrangeGrob(
-  g9_score, g9_share, ncol = 2, widths = c(1.75, 1),
-  top = gridExtra::arrangeGrob(title9, sub9, ncol = 1, heights = grid::unit(c(0.3, 0.7), "in")),
-  bottom = gridExtra::arrangeGrob(cap9, heights = grid::unit(0.4, "in")))
-save_figure(fig09, "fig09_neighborhood_by_year", width = FIG_WIDTH, height = 10,
+fig09 <- ggplot(plot9) +
+  geom_rect(data = bands9, aes(xmin = X_LIM9[1], xmax = X_LIM9[2] + 32, ymin = rank - 0.5,
+                               ymax = rank + 0.5, fill = pattern), inherit.aes = FALSE) +
+  scale_fill_manual(values = tint9, guide = "none") +
+  geom_vline(xintercept = 0, colour = fig_ink[["text"]], linewidth = 0.45) +
+  geom_segment(data = rows9, aes(x = X_LIM9[1], xend = X_LIM9[2], y = rank, yend = rank),
+               colour = fig_ink[["grid"]], linewidth = 0.3, inherit.aes = FALSE) +
+  geom_point(aes(x = pmin(pmax(diff_pp, X_LIM9[1]), X_LIM9[2]), y = y, colour = year_f),
+             size = 1.5) +
+  scale_colour_project("year", name = NULL) +
+  geom_text(data = rows9, aes(x = X_LIM9[2] + 3, y = rank, label = right,
+                              fontface = ifelse(pattern == "mixed", "plain", "bold")),
+            hjust = 0, size = 2.3, colour = fig_ink[["text"]], inherit.aes = FALSE) +
+  annotate("text", x = 2, y = 0.1, hjust = 0, vjust = 0, size = 2.3,
+           colour = fig_ink[["text_muted"]], label = "Above the city ->") +
+  annotate("text", x = -2, y = 0.1, hjust = 1, vjust = 0, size = 2.3,
+           colour = fig_ink[["text_muted"]], label = "<- Below the city") +
+  scale_x_continuous(limits = c(X_LIM9[1], X_LIM9[2] + 32), breaks = seq(-60, 60, 20),
+                     labels = function(x) ifelse(x > 0, paste0("+", x), as.character(x)),
+                     expand = c(0, 0)) +
+  scale_y_reverse(breaks = rows9$rank, labels = rows9$label, expand = c(0, 0),
+                  limits = c(nrow(rows9) + 0.6, -0.6)) +
+  coord_cartesian(clip = "off") +
+  labs(title = "A few chronically high- or lower-performing neighborhoods reoccur each year.",
+       subtitle = paste0("Share of each neighborhood's inspections with at least one Priority 1 ",
+                         "violation, minus the city's share that\nyear (",
+                         city_lab9, "). One dot per year. Shaded rows: on the same side of\n",
+                         "the city in all four years (orange above, blue below). Ranked by the ",
+                         "all-years share, highest first."),
+       x = "Difference from the city's share that year (percentage points)",
+       y = paste0(axis_title("neighborhood"),
+                  "\n(inspections with a Priority 1 violation of all; median score)"),
+       caption = paste0(SOURCE_NOTE, "\n", nrow(rows9), " neighborhoods with 30 or more ",
+                        "inspections over all years (", fmt(sum(rows9$n_all)), " inspections; ",
+                        "each year has ", min(plot9$inspections), " to ", max(plot9$inspections),
+                        "). Not drawn: ", sum(fig09_rows$neighborhood != NO_NBHD & fig09_rows$n_all < 30),
+                        " neighborhoods with fewer\nthan 30 (",
+                        fmt(sum(fig09_rows$n_all[fig09_rows$neighborhood != NO_NBHD & fig09_rows$n_all < 30])),
+                        " inspections) and ", fmt(sum(is.na(dat$neighborhood))),
+                        " with no neighborhood; all are in output/tables/fig09_neighborhood_by_year.csv.")) +
+  theme_project(base_size = FIG_BASE) +
+  theme(axis.text.y = element_text(size = rel(0.55)),
+        axis.text.x = element_text(size = rel(0.65)),
+        axis.title = element_text(size = rel(0.7)),
+        panel.grid.major.y = element_blank(),
+        panel.grid.minor = element_blank(),
+        legend.text = element_text(size = rel(0.65)),
+        legend.key.size = unit(0.7, "lines"),
+        legend.margin = margin(0, 0, 0, 0),
+        plot.title = element_text(size = rel(0.85)),
+        plot.subtitle = element_text(size = rel(0.68)),
+        plot.caption = element_text(size = rel(0.55)))
+save_figure(fig09, "fig09_neighborhood_by_year", width = FIG_WIDTH, height = 9.5,
             formats = c("png", "pdf"), dpi = 300)
 
-# Summary: the city each year, and which neighborhoods (30 or more inspections
-# in all years, at least 5 in the year) rank in the top or bottom 5 by share
-# each year.
-city9 <- dat %>% group_by(year) %>%
-  summarise(inspections = n(), median = median(score), with_p1 = sum(pass_no_p1 == 0),
-            .groups = "drop") %>%
-  mutate(share = sprintf("%.1f", 100 * with_p1 / inspections))
-big9 <- filter(fig09_rows, grepl("^30 or more", block))$neighborhood
-ranked9 <- fig09_cells %>% filter(neighborhood %in% big9, inspections >= 5) %>%
-  group_by(year) %>% arrange(desc(share_pct), desc(inspections), neighborhood, .by_group = TRUE)
+# Summary: the city each year, and which neighborhoods (30 or more inspections)
+# rank in the top or bottom 5 by share each year and sit on one side of the
+# city in all four years.
+ranked9 <- plot9 %>% group_by(year) %>% arrange(desc(share_pct), desc(inspections), neighborhood,
+                                                .by_group = TRUE)
 top9 <- ranked9 %>% slice_head(n = 5)
 bot9 <- ranked9 %>% arrange(share_pct, desc(inspections), neighborhood, .by_group = TRUE) %>%
   slice_head(n = 5)
@@ -1324,24 +1317,39 @@ repeat9 <- function(d) {
   if (nrow(r) == 0) "none" else paste0(r$neighborhood, " (", r$years, ")", collapse = ", ")
 }
 cell9 <- function(d) paste0(d$neighborhood, " ", d$with_p1, "/", d$inspections, collapse = "; ")
+side_list9 <- function(pt) {
+  r <- filter(rows9, pattern == pt)
+  paste0(nrow(r), ": ", if (nrow(r) == 0) "none" else
+    paste0(r$neighborhood, " (", r$k_all, " of ", r$n_all, ")", collapse = ", "))
+}
 fig09_summary <- data.frame(
-  measure = c("Inspections (rows)", "Neighborhood-years with inspections / empty",
-              "Neighborhood-years with fewer than 5 inspections",
+  measure = c("Inspections (rows)",
+              "Neighborhoods drawn (30 or more inspections) / their inspections",
+              "Not drawn: neighborhoods with fewer than 30 / no neighborhood (inspections)",
               paste0("City ", city9$year, ": inspections, median score, with a Priority 1 violation"),
-              paste0("Top 5 by share, ", city9$year, " (30+ overall, 5+ that year): with/inspections"),
+              "Above the city's share in all 4 years",
+              "Below the city's share in all 4 years",
+              paste0("Top 5 by share, ", 2023:2026, ": with/inspections"),
               "In the top 5 in 2 or more years (years)",
-              paste0("Bottom 5 by share, ", city9$year, ": with/inspections"),
+              paste0("Bottom 5 by share, ", 2023:2026, ": with/inspections"),
               "In the bottom 5 in 2 or more years (years)"),
   value = c(fmt(n_rows),
-            paste0(nrow(fig09_cells), " / ", nrow(fig09_grid) - nrow(fig09_cells)),
-            paste0(n_small9, " of ", nrow(fig09_cells)),
-            paste0(fmt(city9$inspections), ", ", city9$median, ", ", fmt(city9$with_p1), " (",
-                   city9$share, "%)"),
-            sapply(2023:2026, function(y) cell9(filter(top9, year == y))),
+            paste0(nrow(rows9), " / ", fmt(sum(rows9$n_all))),
+            paste0(sum(fig09_rows$neighborhood != NO_NBHD & fig09_rows$n_all < 30), " (",
+                   fmt(sum(fig09_rows$n_all[fig09_rows$neighborhood != NO_NBHD &
+                                              fig09_rows$n_all < 30])), ") / ",
+                   fmt(sum(is.na(dat$neighborhood)))),
+            paste0(fmt(city9$city_n), ", ", city9$city_median, ", ", fmt(city9$city_k), " (",
+                   sprintf("%.1f", city9$city_share), "%)"),
+            side_list9("above"), side_list9("below"),
+            sapply(2023:2026, function(yr) cell9(filter(top9, year == yr))),
             repeat9(top9),
-            sapply(2023:2026, function(y) cell9(filter(bot9, year == y))),
+            sapply(2023:2026, function(yr) cell9(filter(bot9, year == yr))),
             repeat9(bot9))
 )
+stopifnot(sum(rows9$n_all) + sum(fig09_rows$n_all[fig09_rows$n_all < 30 &
+                                                    fig09_rows$neighborhood != NO_NBHD]) +
+            sum(is.na(dat$neighborhood)) == n_rows)
 write.csv(fig09_summary, file.path("output", "tables", "fig09_neighborhood_by_year_summary.csv"),
           row.names = FALSE)
 cat("\nTable behind fig09 (output/tables/fig09_neighborhood_by_year_summary.csv):\n")

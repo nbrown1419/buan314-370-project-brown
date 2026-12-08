@@ -1,341 +1,334 @@
-"block","neighborhood","year","inspections","median_score","with_p1","share_pct"
-"30 or more (47)","South Uptown",2023,9,94,7,77.8
-"30 or more (47)","South Uptown",2024,8,92,7,87.5
-"30 or more (47)","South Uptown",2025,14,94,11,78.6
-"30 or more (47)","South Uptown",2026,13,92,13,100
-"30 or more (47)","Webber - Camden",2023,6,94,5,83.3
-"30 or more (47)","Webber - Camden",2024,8,92,6,75
-"30 or more (47)","Webber - Camden",2025,10,92,8,80
-"30 or more (47)","Webber - Camden",2026,6,88,5,83.3
-"30 or more (47)","Elliot Park",2023,6,93,4,66.7
-"30 or more (47)","Elliot Park",2024,8,91,7,87.5
-"30 or more (47)","Elliot Park",2025,13,92,10,76.9
-"30 or more (47)","Elliot Park",2026,11,92,8,72.7
-"30 or more (47)","Lyndale",2023,19,94,16,84.2
-"30 or more (47)","Lyndale",2024,21,92,17,81
-"30 or more (47)","Lyndale",2025,23,90,19,82.6
-"30 or more (47)","Lyndale",2026,20,96,11,55
-"30 or more (47)","Prospect Park - East River Road",2023,25,94,15,60
-"30 or more (47)","Prospect Park - East River Road",2024,33,90,27,81.8
-"30 or more (47)","Prospect Park - East River Road",2025,38,88,33,86.8
-"30 or more (47)","Prospect Park - East River Road",2026,40,94,28,70
-"30 or more (47)","Downtown East",2023,17,94,11,64.7
-"30 or more (47)","Downtown East",2024,21,88,14,66.7
-"30 or more (47)","Downtown East",2025,21,90,16,76.2
-"30 or more (47)","Downtown East",2026,23,92,20,87
-"30 or more (47)","Steven's Square - Loring Heights",2023,6,88,5,83.3
-"30 or more (47)","Steven's Square - Loring Heights",2024,11,92,10,90.9
-"30 or more (47)","Steven's Square - Loring Heights",2025,11,94,6,54.5
-"30 or more (47)","Steven's Square - Loring Heights",2026,10,92,7,70
-"30 or more (47)","Como",2023,8,96,4,50
-"30 or more (47)","Como",2024,8,89,6,75
-"30 or more (47)","Como",2025,9,94,7,77.8
-"30 or more (47)","Como",2026,9,92,8,88.9
-"30 or more (47)","East Isles",2023,21,96,12,57.1
-"30 or more (47)","East Isles",2024,19,94,16,84.2
-"30 or more (47)","East Isles",2025,21,94,18,85.7
-"30 or more (47)","East Isles",2026,23,96,14,60.9
-"30 or more (47)","East Phillips",2023,11,94,7,63.6
-"30 or more (47)","East Phillips",2024,11,96,7,63.6
-"30 or more (47)","East Phillips",2025,10,94,9,90
-"30 or more (47)","East Phillips",2026,11,94,7,63.6
-"30 or more (47)","North Loop",2023,45,94,29,64.4
-"30 or more (47)","North Loop",2024,55,94,36,65.5
-"30 or more (47)","North Loop",2025,60,94,44,73.3
-"30 or more (47)","North Loop",2026,62,94,40,64.5
-"30 or more (47)","Powderhorn Park",2023,24,94,14,58.3
-"30 or more (47)","Powderhorn Park",2024,26,96,18,69.2
-"30 or more (47)","Powderhorn Park",2025,31,94,24,77.4
-"30 or more (47)","Powderhorn Park",2026,25,92,15,60
-"30 or more (47)","King Field",2023,14,94,9,64.3
-"30 or more (47)","King Field",2024,19,92,15,78.9
-"30 or more (47)","King Field",2025,18,95,10,55.6
-"30 or more (47)","King Field",2026,23,96,15,65.2
-"30 or more (47)","Near - North",2023,14,94,12,85.7
-"30 or more (47)","Near - North",2024,12,96,10,83.3
-"30 or more (47)","Near - North",2025,12,93,7,58.3
-"30 or more (47)","Near - North",2026,9,100,2,22.2
-"30 or more (47)","Lowry Hill East",2023,26,95,16,61.5
-"30 or more (47)","Lowry Hill East",2024,34,92,22,64.7
-"30 or more (47)","Lowry Hill East",2025,39,94,27,69.2
-"30 or more (47)","Lowry Hill East",2026,30,96,20,66.7
-"30 or more (47)","Whittier",2023,59,92,45,76.3
-"30 or more (47)","Whittier",2024,65,96,43,66.2
-"30 or more (47)","Whittier",2025,98,96,64,65.3
-"30 or more (47)","Whittier",2026,96,96,57,59.4
-"30 or more (47)","Fulton",2023,10,94,8,80
-"30 or more (47)","Fulton",2024,14,91,7,50
-"30 or more (47)","Fulton",2025,12,91,8,66.7
-"30 or more (47)","Fulton",2026,10,94,7,70
-"30 or more (47)","Ventura Village",2023,15,92,11,73.3
-"30 or more (47)","Ventura Village",2024,14,91,8,57.1
-"30 or more (47)","Ventura Village",2025,22,94,16,72.7
-"30 or more (47)","Ventura Village",2026,18,96,10,55.6
-"30 or more (47)","Tangletown",2023,11,96,7,63.6
-"30 or more (47)","Tangletown",2024,14,94,11,78.6
-"30 or more (47)","Tangletown",2025,15,94,9,60
-"30 or more (47)","Tangletown",2026,15,96,8,53.3
-"30 or more (47)","University of Minnesota",2023,13,94,9,69.2
-"30 or more (47)","University of Minnesota",2024,13,94,9,69.2
-"30 or more (47)","University of Minnesota",2025,15,94,8,53.3
-"30 or more (47)","University of Minnesota",2026,14,92,9,64.3
-"30 or more (47)","Marcy Holmes",2023,39,92,27,69.2
-"30 or more (47)","Marcy Holmes",2024,41,92,31,75.6
-"30 or more (47)","Marcy Holmes",2025,47,96,24,51.1
-"30 or more (47)","Marcy Holmes",2026,52,95,31,59.6
-"30 or more (47)","Windom",2023,9,88,7,77.8
-"30 or more (47)","Windom",2024,8,97,3,37.5
-"30 or more (47)","Windom",2025,9,94,4,44.4
-"30 or more (47)","Windom",2026,10,92,8,80
-"30 or more (47)","Hawthorne",2023,12,96,7,58.3
-"30 or more (47)","Hawthorne",2024,16,96,10,62.5
-"30 or more (47)","Hawthorne",2025,18,96,11,61.1
-"30 or more (47)","Hawthorne",2026,14,94,8,57.1
-"30 or more (47)","Mid - City Industrial",2023,6,93,4,66.7
-"30 or more (47)","Mid - City Industrial",2024,9,94,4,44.4
-"30 or more (47)","Mid - City Industrial",2025,10,91,6,60
-"30 or more (47)","Mid - City Industrial",2026,7,92,5,71.4
-"30 or more (47)","Windom Park",2023,9,94,7,77.8
-"30 or more (47)","Windom Park",2024,8,96,5,62.5
-"30 or more (47)","Windom Park",2025,11,94,7,63.6
-"30 or more (47)","Windom Park",2026,12,98,4,33.3
-"30 or more (47)","Central",2023,15,94,11,73.3
-"30 or more (47)","Central",2024,18,94,10,55.6
-"30 or more (47)","Central",2025,22,97,9,40.9
-"30 or more (47)","Central",2026,25,94,15,60
-"30 or more (47)","Cedar Riverside",2023,29,96,14,48.3
-"30 or more (47)","Cedar Riverside",2024,36,96,19,52.8
-"30 or more (47)","Cedar Riverside",2025,29,92,20,69
-"30 or more (47)","Cedar Riverside",2026,28,94,15,53.6
-"30 or more (47)","Loring Park",2023,22,90,16,72.7
-"30 or more (47)","Loring Park",2024,22,94,13,59.1
-"30 or more (47)","Loring Park",2025,24,95,10,41.7
-"30 or more (47)","Loring Park",2026,26,95,13,50
-"30 or more (47)","Nicollet Island - East Bank",2023,28,93,19,67.9
-"30 or more (47)","Nicollet Island - East Bank",2024,35,94,17,48.6
-"30 or more (47)","Nicollet Island - East Bank",2025,36,96,21,58.3
-"30 or more (47)","Nicollet Island - East Bank",2026,33,96,16,48.5
-"30 or more (47)","Downtown West",2023,176,94,98,55.7
-"30 or more (47)","Downtown West",2024,181,94,114,63
-"30 or more (47)","Downtown West",2025,196,96,100,51
-"30 or more (47)","Downtown West",2026,195,96,99,50.8
-"30 or more (47)","Seward",2023,13,94,11,84.6
-"30 or more (47)","Seward",2024,19,98,7,36.8
-"30 or more (47)","Seward",2025,18,96,10,55.6
-"30 or more (47)","Seward",2026,16,99,7,43.8
-"30 or more (47)","Phillips West",2023,10,96,4,40
-"30 or more (47)","Phillips West",2024,10,96,5,50
-"30 or more (47)","Phillips West",2025,12,96,8,66.7
-"30 or more (47)","Phillips West",2026,10,95,5,50
-"30 or more (47)","Midtown Phillips",2023,18,94,9,50
-"30 or more (47)","Midtown Phillips",2024,20,94,10,50
-"30 or more (47)","Midtown Phillips",2025,26,95,15,57.7
-"30 or more (47)","Midtown Phillips",2026,30,96,13,43.3
-"30 or more (47)","Holland",2023,14,97,6,42.9
-"30 or more (47)","Holland",2024,12,98,5,41.7
-"30 or more (47)","Holland",2025,14,98,6,42.9
-"30 or more (47)","Holland",2026,14,96,8,57.1
-"30 or more (47)","Logan Park",2023,9,94,7,77.8
-"30 or more (47)","Logan Park",2024,11,98,4,36.4
-"30 or more (47)","Logan Park",2025,8,100,3,37.5
-"30 or more (47)","Logan Park",2026,11,100,4,36.4
-"30 or more (47)","Cooper",2023,9,96,4,44.4
-"30 or more (47)","Cooper",2024,6,95,4,66.7
-"30 or more (47)","Cooper",2025,9,98,3,33.3
-"30 or more (47)","Cooper",2026,11,98,5,45.5
-"30 or more (47)","Minnehaha",2023,9,94,6,66.7
-"30 or more (47)","Minnehaha",2024,8,98,3,37.5
-"30 or more (47)","Minnehaha",2025,9,94,4,44.4
-"30 or more (47)","Minnehaha",2026,7,96,2,28.6
-"30 or more (47)","West Maka Ska",2023,7,94,5,71.4
-"30 or more (47)","West Maka Ska",2024,7,96,4,57.1
-"30 or more (47)","West Maka Ska",2025,9,98,4,44.4
-"30 or more (47)","West Maka Ska",2026,9,98,1,11.1
-"30 or more (47)","Hiawatha",2023,13,94,8,61.5
-"30 or more (47)","Hiawatha",2024,14,99,3,21.4
-"30 or more (47)","Hiawatha",2025,13,98,6,46.2
-"30 or more (47)","Hiawatha",2026,15,96,7,46.7
-"30 or more (47)","Cedar - Isles - Dean",2023,6,97,3,50
-"30 or more (47)","Cedar - Isles - Dean",2024,9,96,5,55.6
-"30 or more (47)","Cedar - Isles - Dean",2025,10,98,4,40
-"30 or more (47)","Cedar - Isles - Dean",2026,12,100,3,25
-"30 or more (47)","Linden Hills",2023,15,96,6,40
-"30 or more (47)","Linden Hills",2024,19,96,10,52.6
-"30 or more (47)","Linden Hills",2025,21,98,10,47.6
-"30 or more (47)","Linden Hills",2026,15,100,2,13.3
-"30 or more (47)","Sheridan",2023,14,100,2,14.3
-"30 or more (47)","Sheridan",2024,12,96,6,50
-"30 or more (47)","Sheridan",2025,15,96,9,60
-"30 or more (47)","Sheridan",2026,17,100,6,35.3
-"30 or more (47)","Standish",2023,13,96,6,46.2
-"30 or more (47)","Standish",2024,14,97,6,42.9
-"30 or more (47)","Standish",2025,15,98,3,20
-"30 or more (47)","Standish",2026,14,97,7,50
-"30 or more (47)","Audubon Park",2023,10,96,5,50
-"30 or more (47)","Audubon Park",2024,9,96,3,33.3
-"30 or more (47)","Audubon Park",2025,9,98,3,33.3
-"30 or more (47)","Audubon Park",2026,13,96,5,38.5
-"30 or more (47)","Longfellow",2023,18,94,11,61.1
-"30 or more (47)","Longfellow",2024,16,98,4,25
-"30 or more (47)","Longfellow",2025,16,96,7,43.8
-"30 or more (47)","Longfellow",2026,18,100,4,22.2
-"30 or more (47)","Howe",2023,9,96,5,55.6
-"30 or more (47)","Howe",2024,9,98,2,22.2
-"30 or more (47)","Howe",2025,10,99,2,20
-"30 or more (47)","Howe",2026,9,98,1,11.1
-"30 or more (47)","Northeast Park",2023,7,100,0,0
-"30 or more (47)","Northeast Park",2024,10,98,4,40
-"30 or more (47)","Northeast Park",2025,9,98,1,11.1
-"30 or more (47)","Northeast Park",2026,10,99,2,20
-"Fewer than 30 (37)","Camden Industrial",2023,1,80,1,100
-"Fewer than 30 (37)","Camden Industrial",2024,1,94,1,100
-"Fewer than 30 (37)","Camden Industrial",2025,1,82,1,100
-"Fewer than 30 (37)","Camden Industrial",2026,2,71,2,100
-"Fewer than 30 (37)","Folwell",2023,2,70,2,100
-"Fewer than 30 (37)","Folwell",2024,2,91,2,100
-"Fewer than 30 (37)","Folwell",2025,1,56,1,100
-"Fewer than 30 (37)","Folwell",2026,3,76,3,100
-"Fewer than 30 (37)","Lind - Bohanon",2023,2,88,2,100
-"Fewer than 30 (37)","Lind - Bohanon",2024,4,82,4,100
-"Fewer than 30 (37)","Lind - Bohanon",2025,3,80,3,100
-"Fewer than 30 (37)","Lind - Bohanon",2026,3,86,3,100
-"Fewer than 30 (37)","Cleveland",2023,1,96,1,100
-"Fewer than 30 (37)","Cleveland",2024,2,83,2,100
-"Fewer than 30 (37)","Cleveland",2025,3,76,3,100
-"Fewer than 30 (37)","Cleveland",2026,3,92,2,66.7
-"Fewer than 30 (37)","East Bde Maka Ska",2023,3,94,2,66.7
-"Fewer than 30 (37)","East Bde Maka Ska",2024,3,92,3,100
-"Fewer than 30 (37)","East Bde Maka Ska",2025,6,93,5,83.3
-"Fewer than 30 (37)","East Bde Maka Ska",2026,6,90,5,83.3
-"Fewer than 30 (37)","McKinley",2023,1,92,1,100
-"Fewer than 30 (37)","McKinley",2024,4,98,2,50
-"Fewer than 30 (37)","McKinley",2025,3,96,3,100
-"Fewer than 30 (37)","McKinley",2026,4,83,4,100
-"Fewer than 30 (37)","Field",2023,5,90,3,60
-"Fewer than 30 (37)","Field",2024,5,90,4,80
-"Fewer than 30 (37)","Field",2025,4,89,4,100
-"Fewer than 30 (37)","Field",2026,6,92,5,83.3
-"Fewer than 30 (37)","Kenwood",2023,1,98,0,0
-"Fewer than 30 (37)","Kenwood",2024,1,70,1,100
-"Fewer than 30 (37)","Kenwood",2025,1,84,1,100
-"Fewer than 30 (37)","Kenwood",2026,1,96,1,100
-"Fewer than 30 (37)","Willard - Hay",2023,3,88,3,100
-"Fewer than 30 (37)","Willard - Hay",2024,2,84,2,100
-"Fewer than 30 (37)","Willard - Hay",2025,3,94,2,66.7
-"Fewer than 30 (37)","Willard - Hay",2026,4,94,2,50
-"Fewer than 30 (37)","Lynnhurst",2023,3,94,1,33.3
-"Fewer than 30 (37)","Lynnhurst",2024,5,92,5,100
-"Fewer than 30 (37)","Lynnhurst",2025,6,93,4,66.7
-"Fewer than 30 (37)","Lynnhurst",2026,5,86,4,80
-"Fewer than 30 (37)","Bottineau",2023,3,94,3,100
-"Fewer than 30 (37)","Bottineau",2024,3,100,1,33.3
-"Fewer than 30 (37)","Bottineau",2025,3,94,3,100
-"Fewer than 30 (37)","Bottineau",2026,4,98,2,50
-"Fewer than 30 (37)","Sumner - Glenwood",2023,2,95,1,50
-"Fewer than 30 (37)","Sumner - Glenwood",2024,1,88,1,100
-"Fewer than 30 (37)","Sumner - Glenwood",2025,2,87,2,100
-"Fewer than 30 (37)","Sumner - Glenwood",2026,1,96,0,0
-"Fewer than 30 (37)","Bryn - Mawr",2023,3,96,1,33.3
-"Fewer than 30 (37)","Bryn - Mawr",2024,3,92,3,100
-"Fewer than 30 (37)","Bryn - Mawr",2025,3,94,3,100
-"Fewer than 30 (37)","Bryn - Mawr",2026,2,99,0,0
-"Fewer than 30 (37)","Ericsson",2023,5,86,4,80
-"Fewer than 30 (37)","Ericsson",2024,8,94,6,75
-"Fewer than 30 (37)","Ericsson",2025,6,95,2,33.3
-"Fewer than 30 (37)","Ericsson",2026,9,96,5,55.6
-"Fewer than 30 (37)","East Harriet",2023,3,94,1,33.3
-"Fewer than 30 (37)","East Harriet",2024,6,96,3,50
-"Fewer than 30 (37)","East Harriet",2025,5,86,4,80
-"Fewer than 30 (37)","East Harriet",2026,1,90,1,100
-"Fewer than 30 (37)","Jordan",2023,3,96,2,66.7
-"Fewer than 30 (37)","Jordan",2024,5,98,1,20
-"Fewer than 30 (37)","Jordan",2025,5,86,4,80
-"Fewer than 30 (37)","Jordan",2026,7,86,5,71.4
-"Fewer than 30 (37)","Armatage",2023,5,80,4,80
-"Fewer than 30 (37)","Armatage",2024,6,93,4,66.7
-"Fewer than 30 (37)","Armatage",2025,6,94,3,50
-"Fewer than 30 (37)","Armatage",2026,7,96,2,28.6
-"Fewer than 30 (37)","Northrop",2023,3,92,2,66.7
-"Fewer than 30 (37)","Northrop",2024,6,94,5,83.3
-"Fewer than 30 (37)","Northrop",2025,8,97,3,37.5
-"Fewer than 30 (37)","Northrop",2026,4,98,1,25
-"Fewer than 30 (37)","St. Anthony West",2023,5,96,4,80
-"Fewer than 30 (37)","St. Anthony West",2024,5,98,1,20
-"Fewer than 30 (37)","St. Anthony West",2025,7,98,3,42.9
-"Fewer than 30 (37)","St. Anthony West",2026,6,96,4,66.7
-"Fewer than 30 (37)","Beltrami",2023,1,84,1,100
-"Fewer than 30 (37)","Beltrami",2024,2,92,1,50
-"Fewer than 30 (37)","Beltrami",2025,2,97,1,50
-"Fewer than 30 (37)","Beltrami",2026,1,98,0,0
-"Fewer than 30 (37)","Columbia Park",2023,1,100,0,0
-"Fewer than 30 (37)","Columbia Park",2024,1,94,1,100
-"Fewer than 30 (37)","Columbia Park",2025,1,94,1,100
-"Fewer than 30 (37)","Columbia Park",2026,1,100,0,0
-"Fewer than 30 (37)","Diamond Lake",2023,6,92,5,83.3
-"Fewer than 30 (37)","Diamond Lake",2024,5,98,2,40
-"Fewer than 30 (37)","Diamond Lake",2025,6,95,3,50
-"Fewer than 30 (37)","Diamond Lake",2026,5,98,1,20
-"Fewer than 30 (37)","Morris Park",2023,2,96,1,50
-"Fewer than 30 (37)","Morris Park",2024,2,98,1,50
-"Fewer than 30 (37)","Morris Park",2025,2,94,1,50
-"Fewer than 30 (37)","Morris Park",2026,2,96,1,50
-"Fewer than 30 (37)","St. Anthony East",2023,5,96,2,40
-"Fewer than 30 (37)","St. Anthony East",2024,4,95,2,50
-"Fewer than 30 (37)","St. Anthony East",2025,4,94,2,50
-"Fewer than 30 (37)","St. Anthony East",2026,3,90,2,66.7
-"Fewer than 30 (37)","Victory",2023,3,96,2,66.7
-"Fewer than 30 (37)","Victory",2024,3,96,1,33.3
-"Fewer than 30 (37)","Victory",2025,1,100,0,0
-"Fewer than 30 (37)","Victory",2026,3,96,2,66.7
-"Fewer than 30 (37)","Keewaydin",2023,4,91,3,75
-"Fewer than 30 (37)","Keewaydin",2024,4,98,1,25
-"Fewer than 30 (37)","Keewaydin",2025,3,98,0,0
-"Fewer than 30 (37)","Keewaydin",2026,4,94,3,75
-"Fewer than 30 (37)","Hale",2023,4,96,2,50
-"Fewer than 30 (37)","Hale",2024,4,99,1,25
-"Fewer than 30 (37)","Hale",2025,4,99,1,25
-"Fewer than 30 (37)","Hale",2026,4,94,3,75
-"Fewer than 30 (37)","Corcoran",2023,6,100,2,33.3
-"Fewer than 30 (37)","Corcoran",2024,5,96,3,60
-"Fewer than 30 (37)","Corcoran",2025,6,99,2,33.3
-"Fewer than 30 (37)","Corcoran",2026,2,97,1,50
-"Fewer than 30 (37)","Wenonah",2023,1,92,1,100
-"Fewer than 30 (37)","Wenonah",2024,3,98,1,33.3
-"Fewer than 30 (37)","Wenonah",2025,2,99,0,0
-"Fewer than 30 (37)","Wenonah",2026,4,96,2,50
-"Fewer than 30 (37)","Waite Park",2023,2,100,0,0
-"Fewer than 30 (37)","Waite Park",2024,2,94,2,100
-"Fewer than 30 (37)","Waite Park",2025,2,98,1,50
-"Fewer than 30 (37)","Waite Park",2026,2,100,0,0
-"Fewer than 30 (37)","Kenny",2023,1,88,1,100
-"Fewer than 30 (37)","Kenny",2024,1,98,0,0
-"Fewer than 30 (37)","Kenny",2025,1,100,0,0
-"Fewer than 30 (37)","Kenny",2026,,,,
-"Fewer than 30 (37)","Marshall Terrace",2023,3,96,2,66.7
-"Fewer than 30 (37)","Marshall Terrace",2024,2,96,0,0
-"Fewer than 30 (37)","Marshall Terrace",2025,3,100,1,33.3
-"Fewer than 30 (37)","Marshall Terrace",2026,1,100,0,0
-"Fewer than 30 (37)","Harrison",2023,2,83,1,50
-"Fewer than 30 (37)","Harrison",2024,4,96,1,25
-"Fewer than 30 (37)","Harrison",2025,5,96,2,40
-"Fewer than 30 (37)","Harrison",2026,5,100,1,20
-"Fewer than 30 (37)","Page",2023,1,94,0,0
-"Fewer than 30 (37)","Page",2024,1,76,1,100
-"Fewer than 30 (37)","Page",2025,1,96,0,0
-"Fewer than 30 (37)","Page",2026,1,100,0,0
-"Fewer than 30 (37)","Lowry Hill",2023,2,99,0,0
-"Fewer than 30 (37)","Lowry Hill",2024,4,99,1,25
-"Fewer than 30 (37)","Lowry Hill",2025,4,100,0,0
-"Fewer than 30 (37)","Lowry Hill",2026,3,96,1,33.3
-"Fewer than 30 (37)","Bancroft",2023,,,,
-"Fewer than 30 (37)","Bancroft",2024,,,,
-"Fewer than 30 (37)","Bancroft",2025,,,,
-"Fewer than 30 (37)","Bancroft",2026,1,98,0,0
-"Fewer than 30 (37)","Shingle Creek",2023,,,,
-"Fewer than 30 (37)","Shingle Creek",2024,,,,
-"Fewer than 30 (37)","Shingle Creek",2025,1,100,0,0
-"Fewer than 30 (37)","Shingle Creek",2026,,,,
-"Not ranked","(no neighborhood)",2023,19,96,9,47.4
-"Not ranked","(no neighborhood)",2024,24,96,16,66.7
-"Not ranked","(no neighborhood)",2025,29,96,19,65.5
-"Not ranked","(no neighborhood)",2026,21,96,14,66.7
+"neighborhood","all_years_inspections","year","inspections","median_score","with_p1","share_pct","city_share_pct","diff_from_city_pp","drawn"
+"Lind - Bohanon",12,2023,2,88,2,100,61.5,38.5,""
+"Lind - Bohanon",12,2024,4,82,4,100,61,39,""
+"Lind - Bohanon",12,2025,3,80,3,100,59.2,40.8,""
+"Lind - Bohanon",12,2026,3,86,3,100,54.9,45.1,""
+"Folwell",8,2023,2,70,2,100,61.5,38.5,""
+"Folwell",8,2024,2,91,2,100,61,39,""
+"Folwell",8,2025,1,56,1,100,59.2,40.8,""
+"Folwell",8,2026,3,76,3,100,54.9,45.1,""
+"Camden Industrial",5,2023,1,80,1,100,61.5,38.5,""
+"Camden Industrial",5,2024,1,94,1,100,61,39,""
+"Camden Industrial",5,2025,1,82,1,100,59.2,40.8,""
+"Camden Industrial",5,2026,2,71,2,100,54.9,45.1,""
+"Cleveland",9,2023,1,96,1,100,61.5,38.5,""
+"Cleveland",9,2024,2,83,2,100,61,39,""
+"Cleveland",9,2025,3,76,3,100,59.2,40.8,""
+"Cleveland",9,2026,3,92,2,66.7,54.9,11.8,""
+"South Uptown",44,2023,9,94,7,77.8,61.5,16.3,"yes"
+"South Uptown",44,2024,8,92,7,87.5,61,26.5,"yes"
+"South Uptown",44,2025,14,94,11,78.6,59.2,19.4,"yes"
+"South Uptown",44,2026,13,92,13,100,54.9,45.1,"yes"
+"East Bde Maka Ska",18,2023,3,94,2,66.7,61.5,5.2,""
+"East Bde Maka Ska",18,2024,3,92,3,100,61,39,""
+"East Bde Maka Ska",18,2025,6,93,5,83.3,59.2,24.1,""
+"East Bde Maka Ska",18,2026,6,90,5,83.3,54.9,28.4,""
+"McKinley",12,2023,1,92,1,100,61.5,38.5,""
+"McKinley",12,2024,4,98,2,50,61,-11,""
+"McKinley",12,2025,3,96,3,100,59.2,40.8,""
+"McKinley",12,2026,4,83,4,100,54.9,45.1,""
+"Webber - Camden",30,2023,6,94,5,83.3,61.5,21.9,"yes"
+"Webber - Camden",30,2024,8,92,6,75,61,14,"yes"
+"Webber - Camden",30,2025,10,92,8,80,59.2,20.8,"yes"
+"Webber - Camden",30,2026,6,88,5,83.3,54.9,28.4,"yes"
+"Field",20,2023,5,90,3,60,61.5,-1.5,""
+"Field",20,2024,5,90,4,80,61,19,""
+"Field",20,2025,4,89,4,100,59.2,40.8,""
+"Field",20,2026,6,92,5,83.3,54.9,28.4,""
+"Elliot Park",38,2023,6,93,4,66.7,61.5,5.2,"yes"
+"Elliot Park",38,2024,8,91,7,87.5,61,26.5,"yes"
+"Elliot Park",38,2025,13,92,10,76.9,59.2,17.7,"yes"
+"Elliot Park",38,2026,11,92,8,72.7,54.9,17.8,"yes"
+"Lyndale",83,2023,19,94,16,84.2,61.5,22.7,"yes"
+"Lyndale",83,2024,21,92,17,81,61,19.9,"yes"
+"Lyndale",83,2025,23,90,19,82.6,59.2,23.4,"yes"
+"Lyndale",83,2026,20,96,11,55,54.9,0.1,"yes"
+"Prospect Park - East River Road",136,2023,25,94,15,60,61.5,-1.5,"yes"
+"Prospect Park - East River Road",136,2024,33,90,27,81.8,61,20.8,"yes"
+"Prospect Park - East River Road",136,2025,38,88,33,86.8,59.2,27.6,"yes"
+"Prospect Park - East River Road",136,2026,40,94,28,70,54.9,15.1,"yes"
+"Willard - Hay",12,2023,3,88,3,100,61.5,38.5,""
+"Willard - Hay",12,2024,2,84,2,100,61,39,""
+"Willard - Hay",12,2025,3,94,2,66.7,59.2,7.5,""
+"Willard - Hay",12,2026,4,94,2,50,54.9,-4.9,""
+"Kenwood",4,2023,1,98,0,0,61.5,-61.5,""
+"Kenwood",4,2024,1,70,1,100,61,39,""
+"Kenwood",4,2025,1,84,1,100,59.2,40.8,""
+"Kenwood",4,2026,1,96,1,100,54.9,45.1,""
+"Downtown East",82,2023,17,94,11,64.7,61.5,3.2,"yes"
+"Downtown East",82,2024,21,88,14,66.7,61,5.7,"yes"
+"Downtown East",82,2025,21,90,16,76.2,59.2,17,"yes"
+"Downtown East",82,2026,23,92,20,87,54.9,32,"yes"
+"Steven's Square - Loring Heights",38,2023,6,88,5,83.3,61.5,21.9,"yes"
+"Steven's Square - Loring Heights",38,2024,11,92,10,90.9,61,29.9,"yes"
+"Steven's Square - Loring Heights",38,2025,11,94,6,54.5,59.2,-4.7,"yes"
+"Steven's Square - Loring Heights",38,2026,10,92,7,70,54.9,15.1,"yes"
+"Lynnhurst",19,2023,3,94,1,33.3,61.5,-28.1,""
+"Lynnhurst",19,2024,5,92,5,100,61,39,""
+"Lynnhurst",19,2025,6,93,4,66.7,59.2,7.5,""
+"Lynnhurst",19,2026,5,86,4,80,54.9,25.1,""
+"Como",34,2023,8,96,4,50,61.5,-11.5,"yes"
+"Como",34,2024,8,89,6,75,61,14,"yes"
+"Como",34,2025,9,94,7,77.8,59.2,18.6,"yes"
+"Como",34,2026,9,92,8,88.9,54.9,34,"yes"
+"East Isles",84,2023,21,96,12,57.1,61.5,-4.3,"yes"
+"East Isles",84,2024,19,94,16,84.2,61,23.2,"yes"
+"East Isles",84,2025,21,94,18,85.7,59.2,26.5,"yes"
+"East Isles",84,2026,23,96,14,60.9,54.9,6,"yes"
+"East Phillips",43,2023,11,94,7,63.6,61.5,2.2,"yes"
+"East Phillips",43,2024,11,96,7,63.6,61,2.6,"yes"
+"East Phillips",43,2025,10,94,9,90,59.2,30.8,"yes"
+"East Phillips",43,2026,11,94,7,63.6,54.9,8.7,"yes"
+"Bottineau",13,2023,3,94,3,100,61.5,38.5,""
+"Bottineau",13,2024,3,100,1,33.3,61,-27.7,""
+"Bottineau",13,2025,3,94,3,100,59.2,40.8,""
+"Bottineau",13,2026,4,98,2,50,54.9,-4.9,""
+"North Loop",222,2023,45,94,29,64.4,61.5,3,"yes"
+"North Loop",222,2024,55,94,36,65.5,61,4.5,"yes"
+"North Loop",222,2025,60,94,44,73.3,59.2,14.1,"yes"
+"North Loop",222,2026,62,94,40,64.5,54.9,9.6,"yes"
+"Powderhorn Park",106,2023,24,94,14,58.3,61.5,-3.1,"yes"
+"Powderhorn Park",106,2024,26,96,18,69.2,61,8.2,"yes"
+"Powderhorn Park",106,2025,31,94,24,77.4,59.2,18.2,"yes"
+"Powderhorn Park",106,2026,25,92,15,60,54.9,5.1,"yes"
+"Sumner - Glenwood",6,2023,2,95,1,50,61.5,-11.5,""
+"Sumner - Glenwood",6,2024,1,88,1,100,61,39,""
+"Sumner - Glenwood",6,2025,2,87,2,100,59.2,40.8,""
+"Sumner - Glenwood",6,2026,1,96,0,0,54.9,-54.9,""
+"King Field",74,2023,14,94,9,64.3,61.5,2.8,"yes"
+"King Field",74,2024,19,92,15,78.9,61,17.9,"yes"
+"King Field",74,2025,18,95,10,55.6,59.2,-3.7,"yes"
+"King Field",74,2026,23,96,15,65.2,54.9,10.3,"yes"
+"Near - North",47,2023,14,94,12,85.7,61.5,24.2,"yes"
+"Near - North",47,2024,12,96,10,83.3,61,22.3,"yes"
+"Near - North",47,2025,12,93,7,58.3,59.2,-0.9,"yes"
+"Near - North",47,2026,9,100,2,22.2,54.9,-32.7,"yes"
+"Lowry Hill East",129,2023,26,95,16,61.5,61.5,0.1,"yes"
+"Lowry Hill East",129,2024,34,92,22,64.7,61,3.7,"yes"
+"Lowry Hill East",129,2025,39,94,27,69.2,59.2,10,"yes"
+"Lowry Hill East",129,2026,30,96,20,66.7,54.9,11.8,"yes"
+"Whittier",318,2023,59,92,45,76.3,61.5,14.8,"yes"
+"Whittier",318,2024,65,96,43,66.2,61,5.2,"yes"
+"Whittier",318,2025,98,96,64,65.3,59.2,6.1,"yes"
+"Whittier",318,2026,96,96,57,59.4,54.9,4.5,"yes"
+"Ventura Village",69,2023,15,92,11,73.3,61.5,11.9,"yes"
+"Ventura Village",69,2024,14,91,8,57.1,61,-3.9,"yes"
+"Ventura Village",69,2025,22,94,16,72.7,59.2,13.5,"yes"
+"Ventura Village",69,2026,18,96,10,55.6,54.9,0.6,"yes"
+"Fulton",46,2023,10,94,8,80,61.5,18.5,"yes"
+"Fulton",46,2024,14,91,7,50,61,-11,"yes"
+"Fulton",46,2025,12,91,8,66.7,59.2,7.5,"yes"
+"Fulton",46,2026,10,94,7,70,54.9,15.1,"yes"
+"Tangletown",55,2023,11,96,7,63.6,61.5,2.2,"yes"
+"Tangletown",55,2024,14,94,11,78.6,61,17.6,"yes"
+"Tangletown",55,2025,15,94,9,60,59.2,0.8,"yes"
+"Tangletown",55,2026,15,96,8,53.3,54.9,-1.6,"yes"
+"University of Minnesota",55,2023,13,94,9,69.2,61.5,7.8,"yes"
+"University of Minnesota",55,2024,13,94,9,69.2,61,8.2,"yes"
+"University of Minnesota",55,2025,15,94,8,53.3,59.2,-5.9,"yes"
+"University of Minnesota",55,2026,14,92,9,64.3,54.9,9.4,"yes"
+"Bryn - Mawr",11,2023,3,96,1,33.3,61.5,-28.1,""
+"Bryn - Mawr",11,2024,3,92,3,100,61,39,""
+"Bryn - Mawr",11,2025,3,94,3,100,59.2,40.8,""
+"Bryn - Mawr",11,2026,2,99,0,0,54.9,-54.9,""
+"Marcy Holmes",179,2023,39,92,27,69.2,61.5,7.8,"yes"
+"Marcy Holmes",179,2024,41,92,31,75.6,61,14.6,"yes"
+"Marcy Holmes",179,2025,47,96,24,51.1,59.2,-8.1,"yes"
+"Marcy Holmes",179,2026,52,95,31,59.6,54.9,4.7,"yes"
+"(no neighborhood)",93,2023,19,96,9,47.4,61.5,-14.1,""
+"(no neighborhood)",93,2024,24,96,16,66.7,61,5.7,""
+"(no neighborhood)",93,2025,29,96,19,65.5,59.2,6.3,""
+"(no neighborhood)",93,2026,21,96,14,66.7,54.9,11.8,""
+"Windom",36,2023,9,88,7,77.8,61.5,16.3,"yes"
+"Windom",36,2024,8,97,3,37.5,61,-23.5,"yes"
+"Windom",36,2025,9,94,4,44.4,59.2,-14.8,"yes"
+"Windom",36,2026,10,92,8,80,54.9,25.1,"yes"
+"Ericsson",28,2023,5,86,4,80,61.5,18.5,""
+"Ericsson",28,2024,8,94,6,75,61,14,""
+"Ericsson",28,2025,6,95,2,33.3,59.2,-25.9,""
+"Ericsson",28,2026,9,96,5,55.6,54.9,0.6,""
+"Hawthorne",60,2023,12,96,7,58.3,61.5,-3.1,"yes"
+"Hawthorne",60,2024,16,96,10,62.5,61,1.5,"yes"
+"Hawthorne",60,2025,18,96,11,61.1,59.2,1.9,"yes"
+"Hawthorne",60,2026,14,94,8,57.1,54.9,2.2,"yes"
+"Jordan",20,2023,3,96,2,66.7,61.5,5.2,""
+"Jordan",20,2024,5,98,1,20,61,-41,""
+"Jordan",20,2025,5,86,4,80,59.2,20.8,""
+"Jordan",20,2026,7,86,5,71.4,54.9,16.5,""
+"East Harriet",15,2023,3,94,1,33.3,61.5,-28.1,""
+"East Harriet",15,2024,6,96,3,50,61,-11,""
+"East Harriet",15,2025,5,86,4,80,59.2,20.8,""
+"East Harriet",15,2026,1,90,1,100,54.9,45.1,""
+"Mid - City Industrial",32,2023,6,93,4,66.7,61.5,5.2,"yes"
+"Mid - City Industrial",32,2024,9,94,4,44.4,61,-16.6,"yes"
+"Mid - City Industrial",32,2025,10,91,6,60,59.2,0.8,"yes"
+"Mid - City Industrial",32,2026,7,92,5,71.4,54.9,16.5,"yes"
+"Windom Park",40,2023,9,94,7,77.8,61.5,16.3,"yes"
+"Windom Park",40,2024,8,96,5,62.5,61,1.5,"yes"
+"Windom Park",40,2025,11,94,7,63.6,59.2,4.4,"yes"
+"Windom Park",40,2026,12,98,4,33.3,54.9,-21.6,"yes"
+"Central",80,2023,15,94,11,73.3,61.5,11.9,"yes"
+"Central",80,2024,18,94,10,55.6,61,-5.4,"yes"
+"Central",80,2025,22,97,9,40.9,59.2,-18.3,"yes"
+"Central",80,2026,25,94,15,60,54.9,5.1,"yes"
+"Cedar Riverside",122,2023,29,96,14,48.3,61.5,-13.2,"yes"
+"Cedar Riverside",122,2024,36,96,19,52.8,61,-8.2,"yes"
+"Cedar Riverside",122,2025,29,92,20,69,59.2,9.8,"yes"
+"Cedar Riverside",122,2026,28,94,15,53.6,54.9,-1.3,"yes"
+"Loring Park",94,2023,22,90,16,72.7,61.5,11.2,"yes"
+"Loring Park",94,2024,22,94,13,59.1,61,-1.9,"yes"
+"Loring Park",94,2025,24,95,10,41.7,59.2,-17.5,"yes"
+"Loring Park",94,2026,26,95,13,50,54.9,-4.9,"yes"
+"Nicollet Island - East Bank",132,2023,28,93,19,67.9,61.5,6.4,"yes"
+"Nicollet Island - East Bank",132,2024,35,94,17,48.6,61,-12.4,"yes"
+"Nicollet Island - East Bank",132,2025,36,96,21,58.3,59.2,-0.9,"yes"
+"Nicollet Island - East Bank",132,2026,33,96,16,48.5,54.9,-6.4,"yes"
+"Downtown West",748,2023,176,94,98,55.7,61.5,-5.8,"yes"
+"Downtown West",748,2024,181,94,114,63,61,2,"yes"
+"Downtown West",748,2025,196,96,100,51,59.2,-8.2,"yes"
+"Downtown West",748,2026,195,96,99,50.8,54.9,-4.1,"yes"
+"Armatage",24,2023,5,80,4,80,61.5,18.5,""
+"Armatage",24,2024,6,93,4,66.7,61,5.7,""
+"Armatage",24,2025,6,94,3,50,59.2,-9.2,""
+"Armatage",24,2026,7,96,2,28.6,54.9,-26.3,""
+"Seward",66,2023,13,94,11,84.6,61.5,23.1,"yes"
+"Seward",66,2024,19,98,7,36.8,61,-24.2,"yes"
+"Seward",66,2025,18,96,10,55.6,59.2,-3.7,"yes"
+"Seward",66,2026,16,99,7,43.8,54.9,-11.2,"yes"
+"Phillips West",42,2023,10,96,4,40,61.5,-21.5,"yes"
+"Phillips West",42,2024,10,96,5,50,61,-11,"yes"
+"Phillips West",42,2025,12,96,8,66.7,59.2,7.5,"yes"
+"Phillips West",42,2026,10,95,5,50,54.9,-4.9,"yes"
+"Northrop",21,2023,3,92,2,66.7,61.5,5.2,""
+"Northrop",21,2024,6,94,5,83.3,61,22.3,""
+"Northrop",21,2025,8,97,3,37.5,59.2,-21.7,""
+"Northrop",21,2026,4,98,1,25,54.9,-29.9,""
+"St. Anthony West",23,2023,5,96,4,80,61.5,18.5,""
+"St. Anthony West",23,2024,5,98,1,20,61,-41,""
+"St. Anthony West",23,2025,7,98,3,42.9,59.2,-16.4,""
+"St. Anthony West",23,2026,6,96,4,66.7,54.9,11.8,""
+"Midtown Phillips",94,2023,18,94,9,50,61.5,-11.5,"yes"
+"Midtown Phillips",94,2024,20,94,10,50,61,-11,"yes"
+"Midtown Phillips",94,2025,26,95,15,57.7,59.2,-1.5,"yes"
+"Midtown Phillips",94,2026,30,96,13,43.3,54.9,-11.6,"yes"
+"Diamond Lake",22,2023,6,92,5,83.3,61.5,21.9,""
+"Diamond Lake",22,2024,5,98,2,40,61,-21,""
+"Diamond Lake",22,2025,6,95,3,50,59.2,-9.2,""
+"Diamond Lake",22,2026,5,98,1,20,54.9,-34.9,""
+"St. Anthony East",16,2023,5,96,2,40,61.5,-21.5,""
+"St. Anthony East",16,2024,4,95,2,50,61,-11,""
+"St. Anthony East",16,2025,4,94,2,50,59.2,-9.2,""
+"St. Anthony East",16,2026,3,90,2,66.7,54.9,11.8,""
+"Victory",10,2023,3,96,2,66.7,61.5,5.2,""
+"Victory",10,2024,3,96,1,33.3,61,-27.7,""
+"Victory",10,2025,1,100,0,0,59.2,-59.2,""
+"Victory",10,2026,3,96,2,66.7,54.9,11.8,""
+"Morris Park",8,2023,2,96,1,50,61.5,-11.5,""
+"Morris Park",8,2024,2,98,1,50,61,-11,""
+"Morris Park",8,2025,2,94,1,50,59.2,-9.2,""
+"Morris Park",8,2026,2,96,1,50,54.9,-4.9,""
+"Beltrami",6,2023,1,84,1,100,61.5,38.5,""
+"Beltrami",6,2024,2,92,1,50,61,-11,""
+"Beltrami",6,2025,2,97,1,50,59.2,-9.2,""
+"Beltrami",6,2026,1,98,0,0,54.9,-54.9,""
+"Columbia Park",4,2023,1,100,0,0,61.5,-61.5,""
+"Columbia Park",4,2024,1,94,1,100,61,39,""
+"Columbia Park",4,2025,1,94,1,100,59.2,40.8,""
+"Columbia Park",4,2026,1,100,0,0,54.9,-54.9,""
+"Keewaydin",15,2023,4,91,3,75,61.5,13.5,""
+"Keewaydin",15,2024,4,98,1,25,61,-36,""
+"Keewaydin",15,2025,3,98,0,0,59.2,-59.2,""
+"Keewaydin",15,2026,4,94,3,75,54.9,20.1,""
+"Holland",54,2023,14,97,6,42.9,61.5,-18.6,"yes"
+"Holland",54,2024,12,98,5,41.7,61,-19.3,"yes"
+"Holland",54,2025,14,98,6,42.9,59.2,-16.4,"yes"
+"Holland",54,2026,14,96,8,57.1,54.9,2.2,"yes"
+"Logan Park",39,2023,9,94,7,77.8,61.5,16.3,"yes"
+"Logan Park",39,2024,11,98,4,36.4,61,-24.6,"yes"
+"Logan Park",39,2025,8,100,3,37.5,59.2,-21.7,"yes"
+"Logan Park",39,2026,11,100,4,36.4,54.9,-18.5,"yes"
+"Cooper",35,2023,9,96,4,44.4,61.5,-17,"yes"
+"Cooper",35,2024,6,95,4,66.7,61,5.7,"yes"
+"Cooper",35,2025,9,98,3,33.3,59.2,-25.9,"yes"
+"Cooper",35,2026,11,98,5,45.5,54.9,-9.5,"yes"
+"Minnehaha",33,2023,9,94,6,66.7,61.5,5.2,"yes"
+"Minnehaha",33,2024,8,98,3,37.5,61,-23.5,"yes"
+"Minnehaha",33,2025,9,94,4,44.4,59.2,-14.8,"yes"
+"Minnehaha",33,2026,7,96,2,28.6,54.9,-26.3,"yes"
+"West Maka Ska",32,2023,7,94,5,71.4,61.5,10,"yes"
+"West Maka Ska",32,2024,7,96,4,57.1,61,-3.9,"yes"
+"West Maka Ska",32,2025,9,98,4,44.4,59.2,-14.8,"yes"
+"West Maka Ska",32,2026,9,98,1,11.1,54.9,-43.8,"yes"
+"Hale",16,2023,4,96,2,50,61.5,-11.5,""
+"Hale",16,2024,4,99,1,25,61,-36,""
+"Hale",16,2025,4,99,1,25,59.2,-34.2,""
+"Hale",16,2026,4,94,3,75,54.9,20.1,""
+"Hiawatha",55,2023,13,94,8,61.5,61.5,0.1,"yes"
+"Hiawatha",55,2024,14,99,3,21.4,61,-39.6,"yes"
+"Hiawatha",55,2025,13,98,6,46.2,59.2,-13.1,"yes"
+"Hiawatha",55,2026,15,96,7,46.7,54.9,-8.2,"yes"
+"Corcoran",19,2023,6,100,2,33.3,61.5,-28.1,""
+"Corcoran",19,2024,5,96,3,60,61,-1,""
+"Corcoran",19,2025,6,99,2,33.3,59.2,-25.9,""
+"Corcoran",19,2026,2,97,1,50,54.9,-4.9,""
+"Cedar - Isles - Dean",37,2023,6,97,3,50,61.5,-11.5,"yes"
+"Cedar - Isles - Dean",37,2024,9,96,5,55.6,61,-5.4,"yes"
+"Cedar - Isles - Dean",37,2025,10,98,4,40,59.2,-19.2,"yes"
+"Cedar - Isles - Dean",37,2026,12,100,3,25,54.9,-29.9,"yes"
+"Linden Hills",70,2023,15,96,6,40,61.5,-21.5,"yes"
+"Linden Hills",70,2024,19,96,10,52.6,61,-8.4,"yes"
+"Linden Hills",70,2025,21,98,10,47.6,59.2,-11.6,"yes"
+"Linden Hills",70,2026,15,100,2,13.3,54.9,-41.6,"yes"
+"Wenonah",10,2023,1,92,1,100,61.5,38.5,""
+"Wenonah",10,2024,3,98,1,33.3,61,-27.7,""
+"Wenonah",10,2025,2,99,0,0,59.2,-59.2,""
+"Wenonah",10,2026,4,96,2,50,54.9,-4.9,""
+"Sheridan",58,2023,14,100,2,14.3,61.5,-47.2,"yes"
+"Sheridan",58,2024,12,96,6,50,61,-11,"yes"
+"Sheridan",58,2025,15,96,9,60,59.2,0.8,"yes"
+"Sheridan",58,2026,17,100,6,35.3,54.9,-19.6,"yes"
+"Standish",56,2023,13,96,6,46.2,61.5,-15.3,"yes"
+"Standish",56,2024,14,97,6,42.9,61,-18.1,"yes"
+"Standish",56,2025,15,98,3,20,59.2,-39.2,"yes"
+"Standish",56,2026,14,97,7,50,54.9,-4.9,"yes"
+"Audubon Park",41,2023,10,96,5,50,61.5,-11.5,"yes"
+"Audubon Park",41,2024,9,96,3,33.3,61,-27.7,"yes"
+"Audubon Park",41,2025,9,98,3,33.3,59.2,-25.9,"yes"
+"Audubon Park",41,2026,13,96,5,38.5,54.9,-16.4,"yes"
+"Longfellow",68,2023,18,94,11,61.1,61.5,-0.4,"yes"
+"Longfellow",68,2024,16,98,4,25,61,-36,"yes"
+"Longfellow",68,2025,16,96,7,43.8,59.2,-15.5,"yes"
+"Longfellow",68,2026,18,100,4,22.2,54.9,-32.7,"yes"
+"Waite Park",8,2023,2,100,0,0,61.5,-61.5,""
+"Waite Park",8,2024,2,94,2,100,61,39,""
+"Waite Park",8,2025,2,98,1,50,59.2,-9.2,""
+"Waite Park",8,2026,2,100,0,0,54.9,-54.9,""
+"Marshall Terrace",9,2023,3,96,2,66.7,61.5,5.2,""
+"Marshall Terrace",9,2024,2,96,0,0,61,-61,""
+"Marshall Terrace",9,2025,3,100,1,33.3,59.2,-25.9,""
+"Marshall Terrace",9,2026,1,100,0,0,54.9,-54.9,""
+"Kenny",3,2023,1,88,1,100,61.5,38.5,""
+"Kenny",3,2024,1,98,0,0,61,-61,""
+"Kenny",3,2025,1,100,0,0,59.2,-59.2,""
+"Harrison",16,2023,2,83,1,50,61.5,-11.5,""
+"Harrison",16,2024,4,96,1,25,61,-36,""
+"Harrison",16,2025,5,96,2,40,59.2,-19.2,""
+"Harrison",16,2026,5,100,1,20,54.9,-34.9,""
+"Howe",37,2023,9,96,5,55.6,61.5,-5.9,"yes"
+"Howe",37,2024,9,98,2,22.2,61,-38.8,"yes"
+"Howe",37,2025,10,99,2,20,59.2,-39.2,"yes"
+"Howe",37,2026,9,98,1,11.1,54.9,-43.8,"yes"
+"Page",4,2023,1,94,0,0,61.5,-61.5,""
+"Page",4,2024,1,76,1,100,61,39,""
+"Page",4,2025,1,96,0,0,59.2,-59.2,""
+"Page",4,2026,1,100,0,0,54.9,-54.9,""
+"Northeast Park",36,2023,7,100,0,0,61.5,-61.5,"yes"
+"Northeast Park",36,2024,10,98,4,40,61,-21,"yes"
+"Northeast Park",36,2025,9,98,1,11.1,59.2,-48.1,"yes"
+"Northeast Park",36,2026,10,99,2,20,54.9,-34.9,"yes"
+"Lowry Hill",13,2023,2,99,0,0,61.5,-61.5,""
+"Lowry Hill",13,2024,4,99,1,25,61,-36,""
+"Lowry Hill",13,2025,4,100,0,0,59.2,-59.2,""
+"Lowry Hill",13,2026,3,96,1,33.3,54.9,-21.6,""
+"Bancroft",1,2026,1,98,0,0,54.9,-54.9,""
+"Shingle Creek",1,2025,1,100,0,0,59.2,-59.2,""
