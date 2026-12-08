@@ -684,7 +684,7 @@ fig06_order <- fig06_stats %>%
          rank_in_panel = ifelse(neighborhood == NO_NBHD, NA_integer_,
                                 ave(seq_along(big), big, FUN = seq_along)),
          label = paste0(ifelse(neighborhood == NO_NBHD, NO_NBHD_LABEL, neighborhood),
-                        " (", fmt(inspections), ")"),
+                        " (", fmt(with_p1), " of ", fmt(inspections), ")"),
          panel = factor(ifelse(big, panel6[1], panel6[2]), levels = panel6),
          sort_key = ifelse(neighborhood == NO_NBHD, Inf, seq_len(n()))) %>%
   arrange(panel, sort_key)
@@ -692,7 +692,14 @@ fig06_order <- fig06_stats %>%
 fig06_order <- fig06_order %>% group_by(panel) %>%
   mutate(rank_in_panel = ifelse(neighborhood == NO_NBHD, NA_integer_,
                                 cumsum(neighborhood != NO_NBHD))) %>% ungroup()
-fig06_order$label <- factor(fig06_order$label, levels = rev(fig06_order$label))
+# The right panel has fewer rows than the left; blank rows at its foot give
+# both panels the same row height, so rows line up across the panels.
+n_pad6 <- sum(fig06_order$panel == panel6[1]) - sum(fig06_order$panel == panel6[2])
+pad6 <- data.frame(label = strrep(" ", seq_len(max(n_pad6, 0))), share_pct = 50,
+                   panel = factor(panel6[2], levels = panel6))
+fig06_order$label <- factor(fig06_order$label,
+                            levels = rev(c(as.character(fig06_order$label), pad6$label)))
+pad6$label <- factor(pad6$label, levels = levels(fig06_order$label))
 write.csv(select(fig06_order, panel, rank_in_panel, neighborhood, inspections, with_p1,
                  share_pct, fewer_than_30),
           file.path("output", "tables", "fig06_priority1_share_by_neighborhood.csv"),
@@ -700,44 +707,84 @@ write.csv(select(fig06_order, panel, rank_in_panel, neighborhood, inspections, w
 nbhd_row6 <- filter(fig06_order, neighborhood == NO_NBHD)
 p1_col <- fig_colors("pass_no_p1")[["At least one Priority 1 violation"]]
 
+# Rows named in the title: the top 5 by share and the top 5 by number of
+# inspections, each on a tinted band.
+real_sorted6 <- filter(fig06_stats, neighborhood != NO_NBHD)
+hl_levels6 <- c("Top 5 by share (first two lines of the title)",
+                "Top 5 by number of inspections (last two lines)")
+hl6 <- bind_rows(
+  mutate(filter(fig06_order, neighborhood %in% head(real_sorted6$neighborhood, 5)),
+         group = hl_levels6[1]),
+  mutate(filter(fig06_order, neighborhood %in%
+                  head(arrange(real_sorted6, desc(inspections)), 5)$neighborhood),
+         group = hl_levels6[2])) %>%
+  mutate(group = factor(group, levels = hl_levels6), x = 50, w = 100)
+stopifnot(nrow(hl6) == 10)
+city_lab6 <- data.frame(panel = factor(panel6, levels = panel6), x = city_share6,
+                        label = paste0("All inspections: ", sprintf("%.1f", city_share6), "%"))
+
 fig06 <- ggplot(fig06_order, aes(x = share_pct, y = label)) +
+  # one blank layer with every row (and the padding) first, so the rows keep
+  # their rank order; later layers only use rows already on the axis
+  geom_blank(data = bind_rows(select(fig06_order, label, share_pct, panel), pad6)) +
   geom_tile(data = mutate(nbhd_row6, x = 50, w = 100), aes(x = x, y = label, width = w),
             height = 1, fill = "#F0F0F0") +
+  geom_tile(data = hl6, aes(x = x, y = label, width = w, fill = group), height = 1) +
+  geom_segment(aes(x = 0, xend = 100, yend = label), colour = fig_ink[["grid"]],
+               linewidth = 0.3) +
   geom_vline(xintercept = city_share6, colour = fig_ink[["text_muted"]], linewidth = 0.4) +
-  geom_segment(aes(x = 0, xend = share_pct, yend = label), colour = fig_ink[["grid"]],
-               linewidth = 0.4) +
-  geom_point(colour = p1_col, size = 1.8) +
+  geom_text(data = city_lab6, aes(x = x, y = I(1), label = label), inherit.aes = FALSE,
+            hjust = 1.04, vjust = 1.6, size = 2.6, colour = fig_ink[["text_muted"]]) +
+  geom_point(aes(size = inspections), colour = p1_col) +
   facet_wrap(~ panel, ncol = 2, scales = "free_y") +
+  scale_fill_manual(values = setNames(c(fig_ink[["tint_p1"]], fig_ink[["box_fill"]]),
+                                      hl_levels6), name = NULL) +
+  scale_size(range = c(0.6, 3.2), limits = c(1, max(fig06_order$inspections)),
+             breaks = c(5, 30, 100, 300, 700), name = "Inspections (dot area)") +
   scale_x_continuous(limits = c(0, 100), breaks = seq(0, 100, 25), expand = c(0, 0),
                      labels = function(x) paste0(x, "%")) +
-  scale_y_discrete(expand = expansion(add = 0.7)) +
+  scale_y_discrete(expand = expansion(add = c(0.7, 2.2))) +
   coord_cartesian(clip = "off") +
+  guides(fill = guide_legend(order = 1, ncol = 1),
+         size = guide_legend(order = 2, nrow = 1)) +
   labs(title = paste0("Top 5 by share: Lind - Bohanon (12), Folwell (8), Camden Industrial (5), ",
                       "Cleveland (9),\nSouth Uptown (44). All of them, except for South Uptown, ",
                       "have fewer than 30 rows.\nTop 5 overall: Downtown West (748), Whittier (318), ",
                       "North Loop (222), Marcy Holmes (179),\nProspect Park - East River Road (136)."),
        subtitle = paste0("Share of each neighborhood's inspections with at least one Priority 1 ",
-                         "violation, ranked highest first.\nInspections in brackets. Vertical line: ",
-                         "all ", fmt(n_rows), " inspections (", sprintf("%.1f", city_share6), "%)."),
-       x = paste0("Inspections with at least one Priority 1 violation (% of the neighborhood's ",
-                  "inspections)"),
-       y = paste0(axis_title("neighborhood"), " (inspections)"),
+                         "violation, ranked highest first.\nBrackets: inspections with a violation ",
+                         "of all inspections. Vertical line: all ", fmt(n_rows),
+                         " inspections (", fmt(sum(dat$pass_no_p1 == 0)), ", ",
+                         sprintf("%.1f", city_share6), "%)."),
+       x = paste0("Inspections with at least one Priority 1 violation\n",
+                  "(% of the neighborhood's inspections)"),
+       y = axis_title("neighborhood"),
        caption = paste0(SOURCE_NOTE, "\n",
                         "Dot: % of the neighborhood's inspections with ",
                         axis_title("pass_no_p1", blank = "pass_no_p1"), " = 0 ",
-                        "(at least one Priority 1 violation).\n",
+                        "(at least one Priority 1 violation); dot area grows with inspections.\n",
                         "Grey band: ", fmt(sum(is.na(dat$neighborhood))),
                         " inspections with no neighborhood recorded (not ranked).")) +
   theme_project(base_size = FIG_BASE) +
   theme(axis.text.y = element_text(size = rel(0.58)),
         axis.text.x = element_text(size = rel(0.68)),
-        axis.title.x = element_text(size = rel(0.75)),
+        axis.title.x = element_text(size = rel(0.72)),
+        axis.title.y = element_text(size = rel(0.66), angle = 90,
+                                    colour = fig_ink[["text_muted"]]),
         panel.grid.major.y = element_blank(),
         panel.spacing.x = unit(1.2, "lines"),
-        strip.text = element_text(size = rel(0.68), face = "bold", hjust = 0),
+        legend.box = "vertical",
+        legend.box.just = "left",
+        legend.title = element_text(size = rel(0.62), colour = fig_ink[["text_muted"]]),
+        legend.text = element_text(size = rel(0.62)),
+        legend.key.height = unit(0.8, "lines"),
+        legend.margin = margin(0, 0, 0, 0),
+        legend.spacing.y = unit(2, "pt"),
+        strip.text = element_text(size = rel(0.68), face = "bold", hjust = 0,
+                                  margin = margin(b = 8)),
         plot.title = element_text(size = rel(0.85)),
         plot.subtitle = element_text(size = rel(0.72)))
-save_figure(fig06, "fig06_priority1_share_by_neighborhood", width = FIG_WIDTH, height = 9.5,
+save_figure(fig06, "fig06_priority1_share_by_neighborhood", width = FIG_WIDTH, height = 10,
             formats = c("png", "pdf"), dpi = 300)
 
 top_share <- head(filter(fig06_stats, neighborhood != NO_NBHD), 5)
