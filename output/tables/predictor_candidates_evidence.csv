@@ -1,0 +1,13 @@
+"target","candidate","kind","known_when_scheduled","measure","value","rows","highest_group","highest_mean","highest_n","lowest_group","lowest_mean","lowest_n","gap","groups_used_for_gap","pearson_r","pearson_rows"
+"score","prev_score","numeric","Yes: earlier inspection","Pearson r",0.451,1087,,,,,,,,,,
+"score","prev_pass_no_p1","categorical (0/1)","Yes: earlier inspection","eta (correlation ratio)",0.284,1087,"1",96.188,446,"0",92.465,641,3.723,"2 of 2 groups (20 or more rows)",0.284,1087
+"score","risk_level","categorical (ordered 1-3)","Yes: set by the city from food preparation, not from inspection results (dictionary)","eta (correlation ratio)",0.17,1242,"3",97.862,29,"1",93.258,1027,4.604,"3 of 3 groups (20 or more rows)",0.17,1242
+"score","month","categorical (1-12)","Yes, if the inspection happens in the month it is scheduled for","eta (correlation ratio)",0.082,1242,"1",94.673,101,"5",92.727,77,1.946,"11 of 11 groups (20 or more rows)",-0.018,1242
+"score","neighborhood","categorical (82 + missing)","Yes: restaurant location","eta (correlation ratio)",0.412,1242,"Lyndale",95.9,20,"Prospect Park - East River Road",90.9,40,5,"17 of 83 groups (20 or more rows)",,
+"score","ward","categorical (13 + missing)","Yes: restaurant location","eta (correlation ratio)",0.267,1242,"12",96.462,65,"4",84,25,12.462,"14 of 14 groups (20 or more rows)",,
+"pass_no_p1","prev_score","numeric","Yes: earlier inspection","Pearson r",0.322,1087,,,,,,,,,,
+"pass_no_p1","prev_pass_no_p1","categorical (0/1)","Yes: earlier inspection","eta (correlation ratio)",0.289,1087,"1",0.635,446,"0",0.342,641,0.293,"2 of 2 groups (20 or more rows)",0.289,1087
+"pass_no_p1","risk_level","categorical (ordered 1-3)","Yes: set by the city from food preparation, not from inspection results (dictionary)","eta (correlation ratio)",0.133,1242,"3",0.69,29,"1",0.422,1027,0.268,"3 of 3 groups (20 or more rows)",0.132,1242
+"pass_no_p1","month","categorical (1-12)","Yes, if the inspection happens in the month it is scheduled for","eta (correlation ratio)",0.068,1242,"4",0.523,107,"11",0.402,82,0.121,"11 of 11 groups (20 or more rows)",-0.021,1242
+"pass_no_p1","neighborhood","categorical (82 + missing)","Yes: restaurant location","eta (correlation ratio)",0.344,1242,"Midtown Phillips",0.567,30,"Downtown East",0.13,23,0.436,"17 of 83 groups (20 or more rows)",,
+"pass_no_p1","ward","categorical (13 + missing)","Yes: restaurant location","eta (correlation ratio)",0.202,1242,"12",0.6,65,"4",0.12,25,0.48,"14 of 14 groups (20 or more rows)",,

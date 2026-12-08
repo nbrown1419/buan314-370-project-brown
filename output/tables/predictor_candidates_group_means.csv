@@ -1,0 +1,227 @@
+"target","candidate","group","n","mean"
+"score","prev_pass_no_p1","0",641,92.465
+"score","prev_pass_no_p1","1",446,96.188
+"score","risk_level","1",1027,93.258
+"score","risk_level","2",186,95.925
+"score","risk_level","3",29,97.862
+"score","month","1",101,94.673
+"score","month","10",142,93.845
+"score","month","11",82,93.146
+"score","month","2",107,93.514
+"score","month","3",109,94.367
+"score","month","4",107,93.421
+"score","month","5",77,92.727
+"score","month","6",120,94.05
+"score","month","7",144,93.417
+"score","month","8",119,93.311
+"score","month","9",134,94.478
+"score","neighborhood","(missing)",21,94.476
+"score","neighborhood","Armatage",7,95.714
+"score","neighborhood","Audubon Park",13,96.923
+"score","neighborhood","Bancroft",1,98
+"score","neighborhood","Beltrami",1,98
+"score","neighborhood","Bottineau",4,97
+"score","neighborhood","Bryn - Mawr",2,99
+"score","neighborhood","Camden Industrial",2,71
+"score","neighborhood","Cedar - Isles - Dean",12,96.667
+"score","neighborhood","Cedar Riverside",28,93.143
+"score","neighborhood","Central",25,93.92
+"score","neighborhood","Cleveland",3,90
+"score","neighborhood","Columbia Park",1,100
+"score","neighborhood","Como",9,91.333
+"score","neighborhood","Cooper",11,97.091
+"score","neighborhood","Corcoran",2,97
+"score","neighborhood","Diamond Lake",5,96.8
+"score","neighborhood","Downtown East",23,91.391
+"score","neighborhood","Downtown West",195,94.021
+"score","neighborhood","East Bde Maka Ska",6,89
+"score","neighborhood","East Harriet",1,90
+"score","neighborhood","East Isles",23,93.043
+"score","neighborhood","East Phillips",11,93.273
+"score","neighborhood","Elliot Park",11,91.091
+"score","neighborhood","Ericsson",9,95.333
+"score","neighborhood","Field",6,90
+"score","neighborhood","Folwell",3,73.333
+"score","neighborhood","Fulton",10,93.4
+"score","neighborhood","Hale",4,95
+"score","neighborhood","Harrison",5,96
+"score","neighborhood","Hawthorne",14,92.143
+"score","neighborhood","Hiawatha",15,95.733
+"score","neighborhood","Holland",14,97
+"score","neighborhood","Howe",9,98
+"score","neighborhood","Jordan",7,83.429
+"score","neighborhood","Keewaydin",4,94
+"score","neighborhood","Kenwood",1,96
+"score","neighborhood","King Field",23,93.478
+"score","neighborhood","Lind - Bohanon",3,84
+"score","neighborhood","Linden Hills",15,97.867
+"score","neighborhood","Logan Park",11,97.091
+"score","neighborhood","Longfellow",18,98.444
+"score","neighborhood","Loring Park",26,93.231
+"score","neighborhood","Lowry Hill",3,97.333
+"score","neighborhood","Lowry Hill East",30,93.333
+"score","neighborhood","Lyndale",20,95.9
+"score","neighborhood","Lynnhurst",5,84.4
+"score","neighborhood","Marcy Holmes",52,93.962
+"score","neighborhood","Marshall Terrace",1,100
+"score","neighborhood","McKinley",4,83.5
+"score","neighborhood","Mid - City Industrial",7,90.857
+"score","neighborhood","Midtown Phillips",30,94
+"score","neighborhood","Minnehaha",7,96
+"score","neighborhood","Morris Park",2,96
+"score","neighborhood","Near - North",9,97.778
+"score","neighborhood","Nicollet Island - East Bank",33,94.727
+"score","neighborhood","North Loop",62,93
+"score","neighborhood","Northeast Park",10,97.8
+"score","neighborhood","Northrop",4,94.5
+"score","neighborhood","Page",1,100
+"score","neighborhood","Phillips West",10,95.2
+"score","neighborhood","Powderhorn Park",25,92.56
+"score","neighborhood","Prospect Park - East River Road",40,90.9
+"score","neighborhood","Seward",16,96.375
+"score","neighborhood","Sheridan",17,97.176
+"score","neighborhood","South Uptown",13,90.923
+"score","neighborhood","St. Anthony East",3,91.333
+"score","neighborhood","St. Anthony West",6,96
+"score","neighborhood","Standish",14,95.714
+"score","neighborhood","Steven's Square - Loring Heights",10,92.2
+"score","neighborhood","Sumner - Glenwood",1,96
+"score","neighborhood","Tangletown",15,94.933
+"score","neighborhood","University of Minnesota",14,88.714
+"score","neighborhood","Ventura Village",18,91.556
+"score","neighborhood","Victory",3,92.667
+"score","neighborhood","Waite Park",2,100
+"score","neighborhood","Webber - Camden",6,87
+"score","neighborhood","Wenonah",4,96
+"score","neighborhood","West Maka Ska",9,98.222
+"score","neighborhood","Whittier",96,93.562
+"score","neighborhood","Willard - Hay",4,92
+"score","neighborhood","Windom",10,90.2
+"score","neighborhood","Windom Park",12,95.667
+"score","ward","(missing)",21,94.476
+"score","ward","1",78,96.333
+"score","ward","10",153,93.137
+"score","ward","11",49,94
+"score","ward","12",65,96.462
+"score","ward","13",38,94.316
+"score","ward","2",101,91.842
+"score","ward","3",185,93.859
+"score","ward","4",25,84
+"score","ward","5",46,93.304
+"score","ward","6",80,92.95
+"score","ward","7",240,94.167
+"score","ward","8",73,94.082
+"score","ward","9",88,94.455
+"pass_no_p1","prev_pass_no_p1","0",641,0.342
+"pass_no_p1","prev_pass_no_p1","1",446,0.635
+"pass_no_p1","risk_level","1",1027,0.422
+"pass_no_p1","risk_level","2",186,0.575
+"pass_no_p1","risk_level","3",29,0.69
+"pass_no_p1","month","1",101,0.436
+"pass_no_p1","month","10",142,0.437
+"pass_no_p1","month","11",82,0.402
+"pass_no_p1","month","2",107,0.467
+"pass_no_p1","month","3",109,0.468
+"pass_no_p1","month","4",107,0.523
+"pass_no_p1","month","5",77,0.403
+"pass_no_p1","month","6",120,0.442
+"pass_no_p1","month","7",144,0.458
+"pass_no_p1","month","8",119,0.412
+"pass_no_p1","month","9",134,0.485
+"pass_no_p1","neighborhood","(missing)",21,0.333
+"pass_no_p1","neighborhood","Armatage",7,0.714
+"pass_no_p1","neighborhood","Audubon Park",13,0.615
+"pass_no_p1","neighborhood","Bancroft",1,1
+"pass_no_p1","neighborhood","Beltrami",1,1
+"pass_no_p1","neighborhood","Bottineau",4,0.5
+"pass_no_p1","neighborhood","Bryn - Mawr",2,1
+"pass_no_p1","neighborhood","Camden Industrial",2,0
+"pass_no_p1","neighborhood","Cedar - Isles - Dean",12,0.75
+"pass_no_p1","neighborhood","Cedar Riverside",28,0.464
+"pass_no_p1","neighborhood","Central",25,0.4
+"pass_no_p1","neighborhood","Cleveland",3,0.333
+"pass_no_p1","neighborhood","Columbia Park",1,1
+"pass_no_p1","neighborhood","Como",9,0.111
+"pass_no_p1","neighborhood","Cooper",11,0.545
+"pass_no_p1","neighborhood","Corcoran",2,0.5
+"pass_no_p1","neighborhood","Diamond Lake",5,0.8
+"pass_no_p1","neighborhood","Downtown East",23,0.13
+"pass_no_p1","neighborhood","Downtown West",195,0.492
+"pass_no_p1","neighborhood","East Bde Maka Ska",6,0.167
+"pass_no_p1","neighborhood","East Harriet",1,0
+"pass_no_p1","neighborhood","East Isles",23,0.391
+"pass_no_p1","neighborhood","East Phillips",11,0.364
+"pass_no_p1","neighborhood","Elliot Park",11,0.273
+"pass_no_p1","neighborhood","Ericsson",9,0.444
+"pass_no_p1","neighborhood","Field",6,0.167
+"pass_no_p1","neighborhood","Folwell",3,0
+"pass_no_p1","neighborhood","Fulton",10,0.3
+"pass_no_p1","neighborhood","Hale",4,0.25
+"pass_no_p1","neighborhood","Harrison",5,0.8
+"pass_no_p1","neighborhood","Hawthorne",14,0.429
+"pass_no_p1","neighborhood","Hiawatha",15,0.533
+"pass_no_p1","neighborhood","Holland",14,0.429
+"pass_no_p1","neighborhood","Howe",9,0.889
+"pass_no_p1","neighborhood","Jordan",7,0.286
+"pass_no_p1","neighborhood","Keewaydin",4,0.25
+"pass_no_p1","neighborhood","Kenwood",1,0
+"pass_no_p1","neighborhood","King Field",23,0.348
+"pass_no_p1","neighborhood","Lind - Bohanon",3,0
+"pass_no_p1","neighborhood","Linden Hills",15,0.867
+"pass_no_p1","neighborhood","Logan Park",11,0.636
+"pass_no_p1","neighborhood","Longfellow",18,0.778
+"pass_no_p1","neighborhood","Loring Park",26,0.5
+"pass_no_p1","neighborhood","Lowry Hill",3,0.667
+"pass_no_p1","neighborhood","Lowry Hill East",30,0.333
+"pass_no_p1","neighborhood","Lyndale",20,0.45
+"pass_no_p1","neighborhood","Lynnhurst",5,0.2
+"pass_no_p1","neighborhood","Marcy Holmes",52,0.404
+"pass_no_p1","neighborhood","Marshall Terrace",1,1
+"pass_no_p1","neighborhood","McKinley",4,0
+"pass_no_p1","neighborhood","Mid - City Industrial",7,0.286
+"pass_no_p1","neighborhood","Midtown Phillips",30,0.567
+"pass_no_p1","neighborhood","Minnehaha",7,0.714
+"pass_no_p1","neighborhood","Morris Park",2,0.5
+"pass_no_p1","neighborhood","Near - North",9,0.778
+"pass_no_p1","neighborhood","Nicollet Island - East Bank",33,0.515
+"pass_no_p1","neighborhood","North Loop",62,0.355
+"pass_no_p1","neighborhood","Northeast Park",10,0.8
+"pass_no_p1","neighborhood","Northrop",4,0.75
+"pass_no_p1","neighborhood","Page",1,1
+"pass_no_p1","neighborhood","Phillips West",10,0.5
+"pass_no_p1","neighborhood","Powderhorn Park",25,0.4
+"pass_no_p1","neighborhood","Prospect Park - East River Road",40,0.3
+"pass_no_p1","neighborhood","Seward",16,0.562
+"pass_no_p1","neighborhood","Sheridan",17,0.647
+"pass_no_p1","neighborhood","South Uptown",13,0
+"pass_no_p1","neighborhood","St. Anthony East",3,0.333
+"pass_no_p1","neighborhood","St. Anthony West",6,0.333
+"pass_no_p1","neighborhood","Standish",14,0.5
+"pass_no_p1","neighborhood","Steven's Square - Loring Heights",10,0.3
+"pass_no_p1","neighborhood","Sumner - Glenwood",1,1
+"pass_no_p1","neighborhood","Tangletown",15,0.467
+"pass_no_p1","neighborhood","University of Minnesota",14,0.357
+"pass_no_p1","neighborhood","Ventura Village",18,0.444
+"pass_no_p1","neighborhood","Victory",3,0.333
+"pass_no_p1","neighborhood","Waite Park",2,1
+"pass_no_p1","neighborhood","Webber - Camden",6,0.167
+"pass_no_p1","neighborhood","Wenonah",4,0.5
+"pass_no_p1","neighborhood","West Maka Ska",9,0.889
+"pass_no_p1","neighborhood","Whittier",96,0.406
+"pass_no_p1","neighborhood","Willard - Hay",4,0.5
+"pass_no_p1","neighborhood","Windom",10,0.2
+"pass_no_p1","neighborhood","Windom Park",12,0.667
+"pass_no_p1","ward","(missing)",21,0.333
+"pass_no_p1","ward","1",78,0.59
+"pass_no_p1","ward","10",153,0.353
+"pass_no_p1","ward","11",49,0.429
+"pass_no_p1","ward","12",65,0.6
+"pass_no_p1","ward","13",38,0.579
+"pass_no_p1","ward","2",101,0.347
+"pass_no_p1","ward","3",185,0.395
+"pass_no_p1","ward","4",25,0.12
+"pass_no_p1","ward","5",46,0.587
+"pass_no_p1","ward","6",80,0.438
+"pass_no_p1","ward","7",240,0.512
+"pass_no_p1","ward","8",73,0.384
+"pass_no_p1","ward","9",88,0.534

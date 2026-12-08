@@ -1,0 +1,13 @@
+"variable","reason","r_with_score","r_with_pass_no_p1","rows"
+"score","Another version of the classification target; also the regression target",,0.644,1242
+"pass_no_p1","Another version of the regression target; also the classification target",0.644,,1242
+"n_violations","Not known when scheduled: counted at the inspection; score = 100 minus violation points",-0.79,-0.526,1242
+"n_priority1","Not known when scheduled, and another version of pass_no_p1 (0 exactly when pass_no_p1 = 1)",-0.865,-0.754,1242
+"n_priority2","Not known when scheduled: counted at the inspection",-0.771,-0.333,1242
+"n_priority3","Not known when scheduled: counted at the inspection",-0.444,-0.325,1242
+"same_day_pair","Not known when scheduled: flags a second inspection on the same day",0.001,0.004,1242
+"score_mismatch","Not known when scheduled: data-quality flag on the inspection's own score",-0.24,0.03,1242
+"low_inspection_id","Not known when scheduled: data-quality flag on the inspection's own record (0 in every 2026 row)",,,1242
+"year","Constant in the training rows (all 2026)",,,1242
+"inspection_id, facility_id","Identifiers, not measurements",,,1242
+"inspection_datetime, inspection_date, week","Finer versions of month; the statement names month",,,1242
