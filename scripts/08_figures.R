@@ -1007,91 +1007,113 @@ cat("\nTable behind fig07 (output/tables/fig07_risk_level_by_neighborhood_summar
 print(fig07_summary, row.names = FALSE, right = FALSE)
 
 # ---- fig08: sub-question 8, inspection score by Priority 1 result -----------
-# Side-by-side box plots of score for pass_no_p1 = 1 (no Priority 1 violation,
-# blue) and pass_no_p1 = 0 (at least one, orange). Behind each box, every
-# inspection is a dot, spread sideways at random so equal scores do not sit on
-# top of one another (scores are not moved up or down). Beside each box: n,
-# median, mean, quartiles and range.
-fig08_dat <- dat %>%
-  mutate(group = fig_label("pass_no_p1", pass_no_p1))
-fig08_stats <- fig08_dat %>%
-  group_by(group) %>%
+# Side-by-side box plots of score for inspections with no Priority 1 violation
+# (pass_no_p1 = 1) and with at least one (pass_no_p1 = 0), in the project's
+# blue and orange. Every inspection is also drawn as a faint jittered dot
+# behind its box, so the spread outside the box can be seen (jitter is
+# sideways only; seed set). White diamond: the mean. Labels beside each box
+# give the median, the quartiles and the mean.
+fig08_stats <- dat %>%
+  group_by(pass_no_p1) %>%
   summarise(inspections = n(), mean = round(mean(score), 2), median = median(score),
             q1 = unname(quantile(score, 0.25)), q3 = unname(quantile(score, 0.75)),
-            min = min(score), max = max(score), .groups = "drop")
-# How many inspections in each group score inside the other group's min-max range
-other_range <- function(g) {
-  o <- filter(fig08_stats, group != g)
-  s <- fig08_dat$score[fig08_dat$group == g]
-  sum(s >= o$min & s <= o$max)
-}
-fig08_stats$in_other_range <- sapply(as.character(fig08_stats$group), other_range)
-fig08_stats$in_other_range_pct <- round(100 * fig08_stats$in_other_range / fig08_stats$inspections, 1)
+            min = min(score), max = max(score), .groups = "drop") %>%
+  arrange(desc(pass_no_p1))
 stopifnot(sum(fig08_stats$inspections) == n_rows)
 
 # Same numbers as the sub-question 8 table from 06_explore.R?
 q08 <- read.csv(file.path("output", "tables", "q08_score_by_priority1_result.csv"),
                 check.names = FALSE)
-q08$group <- fig_label("pass_no_p1", substr(q08[[1]], 1, 1))
-q08_check <- merge(fig08_stats, setNames(q08[, c(2:10, 12)],
-                   c("n8", "mean8", "median8", "q1_8", "q3_8", "min8", "max8", "in8", "pct8", "group")),
-                   by = "group")
+q08$pass_no_p1 <- as.integer(substr(q08[[1]], 1, 1))
+q08_check <- merge(fig08_stats, q08, by = "pass_no_p1")
 stopifnot(nrow(q08_check) == 2,
-          all(q08_check$inspections == q08_check$n8), all(q08_check$mean == q08_check$mean8),
-          all(q08_check$median == q08_check$median8), all(q08_check$q1 == q08_check$q1_8),
-          all(q08_check$q3 == q08_check$q3_8), all(q08_check$min == q08_check$min8),
-          all(q08_check$max == q08_check$max8), all(q08_check$in_other_range == q08_check$in8),
-          all(q08_check$in_other_range_pct == q08_check$pct8))
-write.csv(fig08_stats, file.path("output", "tables", "fig08_score_by_priority1_result.csv"),
-          row.names = FALSE)
+          all(q08_check$inspections == q08_check[["Inspections (n)"]]),
+          all(q08_check$mean == q08_check[["Inspection score - mean"]]),
+          all(q08_check$median == q08_check[["Inspection score - median"]]),
+          all(q08_check$q1 == q08_check[["Inspection score - first quartile"]]),
+          all(q08_check$q3 == q08_check[["Inspection score - third quartile"]]),
+          all(q08_check$min == q08_check[["Inspection score - minimum"]]),
+          all(q08_check$max == q08_check[["Inspection score - maximum"]]))
 
-grp_names8 <- levels(fig08_dat$group)
-x_labels8 <- setNames(paste0(grp_names8, "\n(", fmt(fig08_stats$inspections[match(grp_names8,
-                             fig08_stats$group)]), " inspections)"), grp_names8)
-fig08_text <- fig08_stats %>%
-  mutate(x = as.numeric(group) + 0.3,
-         text = paste0("Median ", median, "\nMean ", sprintf("%.1f", mean),
-                       "\nMiddle half ", q1, " to ", q3, "\nRange ", min, " to ", max))
+grp8 <- fig_label("pass_no_p1", c("1", "0"))
+fig08_stats <- mutate(fig08_stats,
+                      group = fig_label("pass_no_p1", as.character(pass_no_p1)),
+                      group = factor(group, levels = levels(grp8)),
+                      x_label = paste0(group, "\n(", fmt(inspections), " inspections, ",
+                                       pct(inspections), "%)"))
+write.csv(select(fig08_stats, pass_no_p1, group, inspections, mean, median, q1, q3, min, max),
+          file.path("output", "tables", "fig08_score_by_priority1_result.csv"), row.names = FALSE)
+x_labels8 <- setNames(fig08_stats$x_label, as.character(fig08_stats$group))
+pts8 <- mutate(dat, group = factor(as.character(fig_label("pass_no_p1", as.character(pass_no_p1))),
+                                   levels = levels(grp8)))
+stat_text8 <- mutate(fig08_stats,
+                     text = paste0("Median ", median, "\nMiddle half ", q1, " to ", q3,
+                                   "\nMean ", sprintf("%.1f", mean),
+                                   "\nRange ", min, " to ", max))
 
-set.seed(314)  # sideways spread of the dots
-fig08 <- ggplot(fig08_dat, aes(x = group, y = score)) +
-  geom_jitter(aes(colour = group), width = 0.18, height = 0, size = 0.45, alpha = 0.25,
+set.seed(314)  # for the sideways jitter of the dots
+fig08 <- ggplot(pts8, aes(x = group, y = score)) +
+  geom_jitter(aes(colour = group), width = 0.28, height = 0, size = 0.45, alpha = 0.18,
               show.legend = FALSE) +
-  geom_boxplot(width = 0.4, fill = NA, colour = fig_ink[["text"]], linewidth = 0.45,
-               outlier.shape = NA, staplewidth = 0.3) +
-  geom_text(data = fig08_text, aes(x = x, y = q1, label = text), inherit.aes = FALSE,
-            hjust = 0, vjust = 1, size = 2.9, lineheight = 0.95, colour = fig_ink[["text"]]) +
-  scale_colour_project("pass_no_p1") +
-  scale_x_discrete(labels = x_labels8, expand = expansion(add = c(0.5, 0.9))) +
+  geom_boxplot(aes(fill = group), width = 0.42, outlier.shape = NA, colour = fig_ink[["text"]],
+               linewidth = 0.45, alpha = 0.85, show.legend = FALSE) +
+  stat_summary(fun = mean, geom = "point", shape = 23, size = 2.4, fill = "white",
+               colour = fig_ink[["text"]]) +
+  # labels outside the dots: left of the first box, right of the second
+  geom_text(data = stat_text8,
+            aes(x = as.numeric(group) + ifelse(as.numeric(group) == 1, -0.33, 0.33),
+                y = ifelse(as.numeric(group) == 1, 97, median), label = text,
+                hjust = ifelse(as.numeric(group) == 1, 1, 0)),
+            vjust = 1, size = 2.8, lineheight = 0.95, colour = fig_ink[["text"]],
+            inherit.aes = FALSE) +
+  scale_fill_project("pass_no_p1", guide = "none") +
+  scale_colour_project("pass_no_p1", guide = "none") +
+  scale_x_discrete(labels = x_labels8, expand = expansion(add = c(0.95, 0.95))) +
   scale_y_continuous(limits = c(30, 100), breaks = seq(30, 100, 10)) +
-  labs(title = paste0("nspections with no Priority 1 violation will have a higher median and ",
-                      "tighter upper\ndistribution, while those with at least one Priority 1 ",
-                      "violation will score lower\non average with a wider spread."),
-       subtitle = paste0("Inspection score for each of the ", fmt(n_rows), " inspections ",
-                         "(one dot each), split by the Priority 1 result.\nBox: middle half; ",
-                         "line in the box: median; whiskers: up to 1.5 times the box height."),
+  labs(title = paste0("Inspections with no Priority 1 violation will have a higher median and ",
+                      "tighter\nupper distribution, while those with at least one Priority 1 ",
+                      "violation will\nscore lower on average with a wider spread."),
+       subtitle = paste0("Box: middle half of scores; line: median; whiskers: up to 1.5 box ",
+                         "lengths;\nwhite diamond: mean. Each dot is one inspection."),
        x = axis_title("pass_no_p1", blank = "Priority 1 result of the inspection"),
        y = axis_title("score"),
-       caption = paste0(SOURCE_NOTE, "\n",
-                        "Dots are spread sideways only so equal scores can be seen; ",
-                        "their height is the exact score.")) +
+       caption = SOURCE_NOTE) +
   theme_project(base_size = FIG_BASE) +
-  theme(axis.text.x = element_text(size = rel(0.75)),
+  theme(axis.text.x = element_text(size = rel(0.72), colour = fig_ink[["text"]]),
         axis.text.y = element_text(size = rel(0.68)),
         axis.title = element_text(size = rel(0.75)),
         panel.grid.major.x = element_blank(),
-        panel.grid.minor = element_blank(),
         plot.title = element_text(size = rel(0.85)),
         plot.subtitle = element_text(size = rel(0.72)),
         plot.caption = element_text(size = rel(0.6)))
-save_figure(fig08, "fig08_score_by_priority1_result", width = FIG_WIDTH, height = 6,
+save_figure(fig08, "fig08_score_by_priority1_result", width = FIG_WIDTH, height = 5.75,
             formats = c("png", "pdf"), dpi = 300)
 
-fig08_summary <- fig08_stats %>%
-  transmute(group = as.character(group), inspections = fmt(inspections),
-            median, mean = sprintf("%.2f", mean), q1, q3, min, max,
-            in_other_range = paste0(fmt(in_other_range), " (", sprintf("%.1f", in_other_range_pct), "%)"))
+no8 <- filter(fig08_stats, pass_no_p1 == 1); yes8 <- filter(fig08_stats, pass_no_p1 == 0)
+fig08_summary <- data.frame(
+  measure = c("Inspections (rows)",
+              "No Priority 1 violation: n (% of all)",
+              "At least one Priority 1 violation: n (% of all)",
+              "Median score: no / at least one", "Middle half (Q1 to Q3): no / at least one",
+              "Mean score: no / at least one", "Range (min to max): no / at least one",
+              "No-violation inspections scoring 100: n (% of group)",
+              "At-least-one inspections scoring 97 or more: n (% of group)",
+              "No-violation inspections scoring within the other group's range (32 to 96): n (%)"),
+  value = c(fmt(n_rows),
+            paste0(fmt(no8$inspections), " (", pct(no8$inspections), "%)"),
+            paste0(fmt(yes8$inspections), " (", pct(yes8$inspections), "%)"),
+            paste0(no8$median, " / ", yes8$median),
+            paste0(no8$q1, " to ", no8$q3, " / ", yes8$q1, " to ", yes8$q3),
+            paste0(sprintf("%.2f", no8$mean), " / ", sprintf("%.2f", yes8$mean)),
+            paste0(no8$min, " to ", no8$max, " / ", yes8$min, " to ", yes8$max),
+            {k <- sum(dat$pass_no_p1 == 1 & dat$score == 100)
+             paste0(fmt(k), " (", sprintf("%.1f", 100 * k / no8$inspections), "%)")},
+            {k <- sum(dat$pass_no_p1 == 0 & dat$score >= 97)
+             paste0(fmt(k), " (", sprintf("%.1f", 100 * k / yes8$inspections), "%)")},
+            {k <- sum(dat$pass_no_p1 == 1 & dat$score >= yes8$min & dat$score <= yes8$max)
+             paste0(fmt(k), " (", sprintf("%.1f", 100 * k / no8$inspections), "%)")})
+)
 write.csv(fig08_summary, file.path("output", "tables", "fig08_score_by_priority1_result_summary.csv"),
           row.names = FALSE)
 cat("\nTable behind fig08 (output/tables/fig08_score_by_priority1_result_summary.csv):\n")
-print(as.data.frame(fig08_summary), row.names = FALSE, right = FALSE)
+print(fig08_summary, row.names = FALSE, right = FALSE)
