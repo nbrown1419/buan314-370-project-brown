@@ -1354,3 +1354,184 @@ write.csv(fig09_summary, file.path("output", "tables", "fig09_neighborhood_by_ye
           row.names = FALSE)
 cat("\nTable behind fig09 (output/tables/fig09_neighborhood_by_year_summary.csv):\n")
 print(fig09_summary, row.names = FALSE, right = FALSE)
+
+# ---- fig10: sub-question 10, Priority 1 result by the previous result -------
+# Paired dot plot: for each neighborhood, two dots on one row, at the share of
+# its inspections with at least one Priority 1 violation (pass_no_p1 = 0)
+# among inspections whose previous routine inspection of the same restaurant
+# had one (prev_pass_no_p1 = 0, orange) and among those whose previous one had
+# none (prev_pass_no_p1 = 1, blue), joined by a grey line. Inspections with no
+# earlier routine inspection in the data (prev_pass_no_p1 missing) are not
+# drawn; their counts are in the caption and the tables. Rows are ranked by
+# the gap (orange share minus blue share), largest first; rows missing one of
+# the two groups go last. Neighborhoods with 30 or more inspections that have
+# a previous result are in the left panel, the rest in the right; both panels
+# start with a row for all neighborhoods on a grey band, and the left one also
+# has the inspections with no neighborhood (not ranked). Hollow dot: the share
+# rests on fewer than 5 inspections. Blank rows pad the shorter panel so rows
+# line up.
+prev_lab10 <- c("0" = "Previous: at least one Priority 1 violation",
+                "1" = "Previous: no Priority 1 violation")
+fig10_cells <- dat %>%
+  filter(!is.na(prev_pass_no_p1)) %>%
+  mutate(neighborhood = ifelse(is.na(neighborhood), NO_NBHD, as.character(neighborhood))) %>%
+  group_by(neighborhood, prev_pass_no_p1) %>%
+  summarise(inspections = n(), with_p1 = sum(pass_no_p1 == 0), .groups = "drop") %>%
+  mutate(share_pct = round(100 * with_p1 / inspections, 1))
+no_prev10 <- filter(dat, is.na(prev_pass_no_p1))
+stopifnot(sum(fig10_cells$inspections) + nrow(no_prev10) == n_rows)
+
+# Same numbers as the sub-question 10 table from 06_explore.R?
+q10 <- read.csv(file.path("output", "tables", "q10_priority1_by_previous_result.csv"),
+                check.names = FALSE)
+q10 <- setNames(q10[, 1:5], c("neighborhood", "prev", "n10", "k10", "p10"))
+q10 <- filter(q10, !grepl("^None", prev)) %>%
+  mutate(prev_pass_no_p1 = as.integer(sub("^Previous ([01]).*", "\\1", prev)))
+q10_check <- merge(fig10_cells, q10, by = c("neighborhood", "prev_pass_no_p1"))
+stopifnot(nrow(q10_check) == nrow(fig10_cells), nrow(q10) == nrow(fig10_cells),
+          all(q10_check$inspections == q10_check$n10), all(q10_check$with_p1 == q10_check$k10),
+          all(q10_check$share_pct == q10_check$p10))
+
+all10 <- dat %>% filter(!is.na(prev_pass_no_p1)) %>% group_by(prev_pass_no_p1) %>%
+  summarise(inspections = n(), with_p1 = sum(pass_no_p1 == 0), .groups = "drop") %>%
+  mutate(share_pct = round(100 * with_p1 / inspections, 1), neighborhood = "(all)")
+wide10 <- bind_rows(fig10_cells, all10) %>%
+  tidyr::pivot_wider(id_cols = neighborhood, names_from = prev_pass_no_p1,
+                     values_from = c(inspections, with_p1, share_pct)) %>%
+  mutate(across(starts_with("inspections_"), ~ tidyr::replace_na(.x, 0L)),
+         n_prev = inspections_0 + inspections_1,
+         gap_pp = share_pct_0 - share_pct_1,
+         kind = case_when(neighborhood == "(all)" ~ "all",
+                          neighborhood == NO_NBHD ~ "none",
+                          n_prev >= 30 ~ "big", TRUE ~ "small")) %>%
+  arrange(is.na(gap_pp), desc(gap_pp), desc(n_prev), neighborhood)
+panel10 <- c(paste0("30 or more inspections (", sum(wide10$kind == "big"), ")"),
+             paste0("Fewer than 30 (", sum(wide10$kind == "small"), ")"))
+ALL_LABEL10 <- paste0("All neighborhoods (", fmt(all10$inspections[all10$prev_pass_no_p1 == 0]),
+                      " / ", fmt(all10$inspections[all10$prev_pass_no_p1 == 1]), ")")
+wide10 <- mutate(wide10,
+                 label = ifelse(kind == "all", ALL_LABEL10,
+                                paste0(ifelse(kind == "none", NO_NBHD_LABEL, neighborhood), " (",
+                                       inspections_0, " / ", inspections_1, ")")))
+write.csv(filter(wide10, kind != "all") %>%
+            transmute(panel = ifelse(kind == "big", panel10[1],
+                                     ifelse(kind == "small", panel10[2], "Not ranked")),
+                      neighborhood,
+                      after_p1_inspections = inspections_0, after_p1_with_p1 = with_p1_0,
+                      after_p1_share_pct = share_pct_0,
+                      after_none_inspections = inspections_1, after_none_with_p1 = with_p1_1,
+                      after_none_share_pct = share_pct_1, gap_pp = round(gap_pp, 1)),
+          file.path("output", "tables", "fig10_priority1_by_previous_result.csv"),
+          row.names = FALSE, na = "")
+
+# Rows of each panel, top to bottom, padded so both panels have the same rows
+rows10 <- bind_rows(
+  bind_rows(filter(wide10, kind == "all"), filter(wide10, kind == "none"),
+            filter(wide10, kind == "big")) %>% mutate(panel = panel10[1]),
+  bind_rows(filter(wide10, kind == "all"), data.frame(label = " ", kind = "pad"),
+            filter(wide10, kind == "small")) %>% mutate(panel = panel10[2]))
+pad10 <- max(table(rows10$panel)) - min(table(rows10$panel))
+rows10 <- bind_rows(rows10, data.frame(label = strrep(" ", seq_len(pad10)), kind = "pad",
+                                       panel = names(which.min(table(rows10$panel)))))
+rows10 <- mutate(rows10, panel = factor(panel, levels = panel10),
+                 label = factor(label, levels = rev(unique(c(ALL_LABEL10,
+                                                             wide10$label[wide10$kind == "none"],
+                                                             " ", label)))))
+dots10 <- filter(rows10, !kind %in% "pad") %>%
+  select(panel, label, kind, inspections_0, inspections_1, share_pct_0, share_pct_1) %>%
+  tidyr::pivot_longer(c(inspections_0, inspections_1, share_pct_0, share_pct_1),
+                      names_to = c(".value", "prev"), names_pattern = "(.*)_([01])") %>%
+  filter(inspections > 0) %>%
+  mutate(group = factor(prev_lab10[prev], levels = prev_lab10),
+         small = inspections < 5)
+segs10 <- filter(rows10, !kind %in% "pad", !is.na(share_pct_0), !is.na(share_pct_1))
+bands10 <- filter(rows10, kind %in% c("all", "none"))
+cols10 <- fig_colors("prev_pass_no_p1")[prev_lab10]
+
+fig10 <- ggplot(rows10, aes(y = label)) +
+  geom_blank() +
+  geom_tile(data = bands10, aes(x = 50, y = label), width = 100, height = 1, fill = "#F0F0F0") +
+  geom_vline(xintercept = all10$share_pct[all10$prev_pass_no_p1 == 0], colour = cols10[[1]],
+             linewidth = 0.35, linetype = "dashed") +
+  geom_vline(xintercept = all10$share_pct[all10$prev_pass_no_p1 == 1], colour = cols10[[2]],
+             linewidth = 0.35, linetype = "dashed") +
+  geom_segment(data = segs10, aes(x = share_pct_1, xend = share_pct_0, y = label, yend = label),
+               colour = "#9E9E9E", linewidth = 0.5) +
+  geom_point(data = dots10, aes(x = share_pct, y = label, colour = group,
+                                fill = ifelse(small, "white", as.character(cols10[as.character(group)]))),
+             shape = 21, size = 1.7, stroke = 0.6) +
+  scale_fill_identity() +
+  scale_colour_manual(values = cols10, name = NULL) +
+  facet_wrap(~ panel, ncol = 2, scales = "free_y") +
+  scale_x_continuous(limits = c(0, 100), breaks = seq(0, 100, 25), expand = c(0, 0),
+                     labels = function(x) paste0(x, "%")) +
+  scale_y_discrete(expand = expansion(add = 0.7)) +
+  coord_cartesian(clip = "off") +
+  labs(title = paste0("Restaurants with a previous Priority 1 violation will show a higher rate\n",
+                      "of a repeat Priority 1 violations than those without one."),
+       subtitle = paste0("Share of inspections with at least one Priority 1 violation, by the ",
+                         "result of the restaurant's previous\nroutine inspection. Brackets ",
+                         "(and panels): inspections after a violation / after none. Rows ranked\n",
+                         "by the gap between the two dots, largest first. Dashed lines: all ",
+                         "neighborhoods (",
+                         sprintf("%.1f", all10$share_pct[all10$prev_pass_no_p1 == 0]), "% and ",
+                         sprintf("%.1f", all10$share_pct[all10$prev_pass_no_p1 == 1]), "%)."),
+       x = "Inspections with at least one Priority 1 violation (% of the group's inspections)",
+       y = paste0(axis_title("neighborhood"), " (inspections)"),
+       caption = paste0(SOURCE_NOTE, "\n", "Drawn: ", fmt(sum(all10$inspections)),
+                        " inspections with an earlier routine inspection of the same restaurant. ",
+                        "Not drawn: ", fmt(nrow(no_prev10)), " with none\n(",
+                        fmt(sum(no_prev10$pass_no_p1 == 0)), " of them with a Priority 1 violation). ",
+                        "Hollow dot: fewer than 5 inspections. Grey bands: all neighborhoods,\n",
+                        "and the inspections with no neighborhood recorded (not ranked).")) +
+  theme_project(base_size = FIG_BASE) +
+  guides(colour = guide_legend(override.aes = list(fill = unname(cols10), size = 2.4))) +
+  theme(axis.text.y = element_text(size = rel(0.5)),
+        axis.text.x = element_text(size = rel(0.65)),
+        axis.title = element_text(size = rel(0.7)),
+        panel.grid.major.y = element_blank(),
+        panel.spacing.x = unit(1, "lines"),
+        legend.text = element_text(size = rel(0.62)),
+        legend.margin = margin(0, 0, 0, 0),
+        strip.text = element_text(size = rel(0.62), face = "bold", hjust = 0),
+        plot.title = element_text(size = rel(0.85)),
+        plot.subtitle = element_text(size = rel(0.68)),
+        plot.caption = element_text(size = rel(0.55)))
+save_figure(fig10, "fig10_priority1_by_previous_result", width = FIG_WIDTH, height = 9.5,
+            formats = c("png", "pdf"), dpi = 300)
+
+real10 <- filter(wide10, kind %in% c("big", "small"))
+both10 <- filter(real10, !is.na(gap_pp))
+big10 <- filter(both10, kind == "big")
+gap_row10 <- function(d) paste0(d$neighborhood, ": ", d$with_p1_0, "/", d$inspections_0, " vs ",
+                                d$with_p1_1, "/", d$inspections_1, " (",
+                                ifelse(d$gap_pp > 0, "+", ""), sprintf("%.1f", d$gap_pp), ")")
+a0 <- filter(all10, prev_pass_no_p1 == 0); a1 <- filter(all10, prev_pass_no_p1 == 1)
+fig10_summary <- data.frame(
+  measure = c("Inspections (rows)",
+              "With a previous routine inspection / without one",
+              "After a Priority 1 violation: with one again (%)",
+              "After no Priority 1 violation: with one (%)",
+              "No earlier inspection: with a Priority 1 violation (%)",
+              "Neighborhoods: 30 or more with a previous result / fewer than 30",
+              "Neighborhoods with both groups / with only one",
+              "Neighborhoods where the after-violation share is higher / lower / equal",
+              "Same, 30 or more only",
+              paste0("30 or more: largest gaps, ", 1:3),
+              paste0("30 or more: smallest gaps, ", 1:3)),
+  value = c(fmt(n_rows),
+            paste0(fmt(sum(all10$inspections)), " / ", fmt(nrow(no_prev10))),
+            paste0(fmt(a0$with_p1), " of ", fmt(a0$inspections), " (", sprintf("%.1f", a0$share_pct), "%)"),
+            paste0(fmt(a1$with_p1), " of ", fmt(a1$inspections), " (", sprintf("%.1f", a1$share_pct), "%)"),
+            paste0(fmt(sum(no_prev10$pass_no_p1 == 0)), " of ", fmt(nrow(no_prev10)), " (",
+                   sprintf("%.1f", 100 * mean(no_prev10$pass_no_p1 == 0)), "%)"),
+            paste0(sum(real10$kind == "big"), " / ", sum(real10$kind == "small")),
+            paste0(nrow(both10), " / ", nrow(real10) - nrow(both10)),
+            paste0(sum(both10$gap_pp > 0), " / ", sum(both10$gap_pp < 0), " / ", sum(both10$gap_pp == 0)),
+            paste0(sum(big10$gap_pp > 0), " / ", sum(big10$gap_pp < 0), " / ", sum(big10$gap_pp == 0)),
+            gap_row10(head(big10, 3)), gap_row10(tail(big10, 3)))
+)
+write.csv(fig10_summary, file.path("output", "tables", "fig10_priority1_by_previous_result_summary.csv"),
+          row.names = FALSE)
+cat("\nTable behind fig10 (output/tables/fig10_priority1_by_previous_result_summary.csv):\n")
+print(fig10_summary, row.names = FALSE, right = FALSE)
