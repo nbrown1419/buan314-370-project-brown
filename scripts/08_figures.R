@@ -525,57 +525,99 @@ fig05_stats <- bind_rows(real5, filter(fig05_stats, neighborhood == NO_NBHD) %>%
 write.csv(fig05_stats, file.path("output", "tables", "fig05_score_by_neighborhood.csv"),
           row.names = FALSE)
 
-panel5 <- c(paste0("Ranks 1 to ", half5),
-            paste0("Ranks ", half5 + 1, " to ", n_real5))
+# Review fixes (prompt-log row 62):
+#  1. Neighborhoods with 30 or more inspections are ranked on their own (left
+#     panel); those with fewer than 30 are listed apart (right panel), so the
+#     smallest groups no longer sit at the top and bottom of one ranking.
+#  2. The score axis shows 70 to 100, where the boxes are; the statistics
+#     still use every score, and each row says how many scores fall below 70.
+#  3. A subtitle says what is drawn (scores) and box height grows with the
+#     number of inspections, so the title's point about counts can be seen.
+#  4. Groups under 30 are drawn as a median dot and a min-to-max line, not a
+#     box built from a handful of scores.
+#  5. One ranked list per panel, larger text; the all-inspections median is a
+#     solid line, and the no-neighborhood row sits on a grey band.
+X_MIN5 <- 70
+city_median <- median(dat$score)
+panel5 <- c(paste0("30 or more inspections (", sum(real5$inspections >= 30), ")"),
+            paste0("Fewer than 30 (", sum(real5$inspections < 30), ")"))
 row_label <- function(name, n) paste0(name, " (", fmt(n), ")")
 fig05_order <- fig05_stats %>%
-  mutate(label = row_label(ifelse(neighborhood == NO_NBHD, NO_NBHD_LABEL, neighborhood),
+  mutate(big = inspections >= 30,
+         label = row_label(ifelse(neighborhood == NO_NBHD, NO_NBHD_LABEL, neighborhood),
                            inspections),
-         panel = factor(ifelse(!is.na(rank) & rank <= half5, panel5[1], panel5[2]),
-                        levels = panel5),
-         small = inspections < 30)
+         panel = factor(ifelse(big, panel5[1], panel5[2]), levels = panel5),
+         # within each panel: ranked by median (then mean, name); no neighborhood last
+         sort_key = ifelse(neighborhood == NO_NBHD, Inf, seq_len(n())))
+below5 <- dat %>%
+  mutate(neighborhood = ifelse(is.na(neighborhood), NO_NBHD, as.character(neighborhood))) %>%
+  group_by(neighborhood) %>% summarise(below = sum(score < X_MIN5), .groups = "drop")
+fig05_order <- left_join(fig05_order, below5, by = "neighborhood") %>%
+  arrange(panel, sort_key) %>%
+  # scores below the axis are counted in the row name
+  mutate(label = ifelse(below > 0,
+                        paste0(sub("\\)$", "", label), "; ", below, " below ", X_MIN5, ")"),
+                        label))
+lab_levels <- rev(fig05_order$label)
+fig05_order$label <- factor(fig05_order$label, levels = lab_levels)
+
 fig05_plot <- dat %>%
   mutate(neighborhood = ifelse(is.na(neighborhood), NO_NBHD, as.character(neighborhood))) %>%
-  inner_join(select(fig05_order, neighborhood, label, panel, small), by = "neighborhood") %>%
-  mutate(label = factor(label, levels = rev(fig05_order$label)),
-         box_fill = ifelse(small, "Fewer than 30 inspections (hollow)", "30 or more inspections"))
-city_median <- median(dat$score)
+  inner_join(select(fig05_order, neighborhood, label, panel, big), by = "neighborhood")
+nbhd_row <- filter(fig05_order, neighborhood == NO_NBHD)
 
-fig05 <- ggplot(fig05_plot, aes(x = score, y = label)) +
-  geom_vline(xintercept = city_median, colour = fig_ink[["text_muted"]],
-             linewidth = 0.4, linetype = "22") +
-  geom_boxplot(aes(fill = box_fill), colour = fig_ink[["single"]], width = 0.7,
+fig05 <- ggplot() +
+  # grey band behind the no-neighborhood row
+  geom_tile(data = mutate(nbhd_row, x = (X_MIN5 + 100.5) / 2, w = 100.5 - X_MIN5),
+            aes(x = x, y = label, width = w), height = 1, fill = "#F0F0F0") +
+  geom_vline(xintercept = city_median, colour = fig_ink[["text_muted"]], linewidth = 0.4) +
+  # 30 or more: box plots, height growing with the number of inspections
+  geom_boxplot(data = filter(fig05_plot, big), aes(x = score, y = label),
+               fill = fig_ink[["box_fill"]], colour = fig_ink[["single"]], varwidth = TRUE,
                linewidth = 0.35, outlier.size = 0.5, outlier.colour = fig_ink[["single"]],
                outlier.alpha = 0.7, median.linewidth = 0.9) +
-  geom_hline(data = data.frame(panel = factor(panel5[2], levels = panel5)),
-             aes(yintercept = 1.5), linetype = "22", colour = fig_ink[["text_muted"]],
-             linewidth = 0.4) +
+  # fewer than 30: median dot and min-to-max line
+  geom_segment(data = filter(fig05_order, !big),
+               aes(x = pmax(min, X_MIN5), xend = max, y = label, yend = label),
+               colour = fig_ink[["single"]], linewidth = 0.4) +
+  geom_point(data = filter(fig05_order, !big), aes(x = median, y = label),
+             colour = fig_ink[["single"]], size = 1.6) +
   facet_wrap(~ panel, ncol = 2, scales = "free_y") +
-  scale_fill_manual(values = c("30 or more inspections" = fig_ink[["box_fill"]],
-                               "Fewer than 30 inspections (hollow)" = "white")) +
-  scale_x_continuous(breaks = seq(40, 100, 20), limits = c(min(dat$score) - 1, 101)) +
+  scale_x_continuous(breaks = seq(X_MIN5, 100, 10), expand = c(0, 0)) +
+  scale_y_discrete(expand = expansion(add = 0.7)) +
+  coord_cartesian(xlim = c(X_MIN5, 100.5), clip = "on") +
   labs(title = paste0("Neighborhoods ranked in the top 5 and and bottom 8 have less inspections,\n",
                       "and everything between that shows consistent high inspection numbers,\n",
                       "with the exception of some outliers"),
+       subtitle = paste0("Inspection scores by neighborhood, ranked by median score. ",
+                         "Number of inspections in brackets;\n",
+                         "on the left, a taller box means more inspections. ",
+                         "Vertical line: median of all ", fmt(n_rows), " inspections (",
+                         city_median, ")."),
        x = axis_title("score"),
        y = paste0(axis_title("neighborhood"), " (inspections)"),
        caption = paste0(SOURCE_NOTE, "\n",
-                        n_real5, " neighborhoods sorted by median score, highest first; inspections ",
-                        "in brackets. Box: middle half; line: median;\n",
-                        "dots: inspections beyond 1.5 x the box length. Dashed vertical line: ",
-                        "median of all ", fmt(n_rows), " inspections (", city_median, ").\n",
-                        "Below the dashed line: ", fmt(sum(is.na(dat$neighborhood))),
-                        " inspections with no neighborhood recorded (not ranked).")) +
+                        "Left: box = middle half, line = median, dots = scores beyond 1.5 x ",
+                        "the box length. Right: dot = median, line = lowest to highest.\n",
+                        "Axis starts at ", X_MIN5, "; \"k below ", X_MIN5, "\" counts scores off the axis ",
+                        "(", sum(dat$score < X_MIN5), " in all), still used in every box. ",
+                        "Grey band: ", fmt(sum(is.na(dat$neighborhood))),
+                        " inspections\nwith no neighborhood recorded (not ranked).")) +
   theme_project(base_size = FIG_BASE) +
   theme(axis.text.y = element_text(size = rel(0.58)),
         axis.text.x = element_text(size = rel(0.68)),
         panel.grid.major.y = element_blank(),
         panel.spacing.x = unit(1, "lines"),
-        strip.text = element_text(size = rel(0.72), face = "bold", hjust = 0),
-        legend.text = element_text(size = rel(0.68)),
-        plot.title = element_text(size = rel(0.95)))
-save_figure(fig05, "fig05_score_by_neighborhood", width = FIG_WIDTH, height = 9.5,
-            formats = c("png", "pdf"), dpi = 300)
+        strip.text = element_text(size = rel(0.68), face = "bold", hjust = 0),
+        plot.title = element_text(size = rel(0.95)),
+        plot.subtitle = element_text(size = rel(0.72)))
+# The right-hand panel has no boxes, so ggplot warns that it cannot size
+# them there ("no non-missing arguments to max"); only that warning is muted.
+withCallingHandlers(
+  save_figure(fig05, "fig05_score_by_neighborhood", width = FIG_WIDTH, height = 9.5,
+              formats = c("png", "pdf"), dpi = 300),
+  warning = function(w) if (grepl("no non-missing arguments to max", conditionMessage(w)))
+    invokeRestart("muffleWarning"))
 
 fig05_summary <- data.frame(
   measure = c("Inspections (rows)", "Neighborhoods ranked", "Inspections with no neighborhood",
