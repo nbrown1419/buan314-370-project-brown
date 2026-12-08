@@ -819,11 +819,12 @@ print(fig06_summary, row.names = FALSE, right = FALSE)
 # 100% stacked bar chart: one horizontal bar per neighborhood, split into the
 # share of its inspections at Risk Level 1, 2 and 3 (darkest = Level 1, as in
 # figure 4). Bars are ranked by the share at Levels 2 and 3 combined, highest
-# first (ties: more inspections first, then name). As in figures 5 and 6,
-# neighborhoods with 30 or more inspections are in the left panel and those
-# with fewer than 30 in the right; the inspections with no neighborhood sit at
-# the foot of the left panel, not ranked. Vertical line: the Level 1 share
-# for all inspections.
+# first (ties: more inspections first, then name). Neighborhoods with 30 or
+# more inspections are in the left panel; those with fewer than 30 are in the
+# right panel, drawn as thin bars. Both panels start with a bar for all
+# inspections on a grey band; the left one also has the inspections with no
+# neighborhood on a grey band, not ranked. Right of each bar: the counts at
+# Level 2 + Level 3. Dashed line: the Level 1 share for all inspections.
 fig07_stats <- dat %>%
   mutate(neighborhood = ifelse(is.na(neighborhood), NO_NBHD, as.character(neighborhood))) %>%
   group_by(neighborhood) %>%
@@ -875,49 +876,99 @@ write.csv(select(fig07_order, panel, rank_in_panel, neighborhood, inspections,
           file.path("output", "tables", "fig07_risk_level_by_neighborhood.csv"),
           row.names = FALSE)
 
-# Long form: one row per neighborhood and level, with unrounded shares so
-# every bar adds to exactly 100%. Level 1 is drawn first, at the
-# left of each bar, so every bar starts with the same dark block.
-fig07_long <- bind_rows(
-  transmute(fig07_order, label, panel, inspections, level = "1",
-            share = 100 * level1 / inspections, n = level1),
-  transmute(fig07_order, label, panel, inspections, level = "2",
-            share = 100 * level2 / inspections, n = level2),
-  transmute(fig07_order, label, panel, inspections, level = "3",
-            share = 100 * level3 / inspections, n = level3)) %>%
-  mutate(level = fig_label("risk_level", level),
-         level = factor(level, levels = rev(levels(level))))  # stack 1 at the left
-lvl_labels <- levels(fig_label("risk_level", c("1", "2", "3")))
+# Rows of the figure, top to bottom in each panel. Both panels get the same
+# number of rows (blank rows pad the right panel), so bars line up across them.
+CITY_LABEL <- paste0("All inspections (", fmt(n_rows), ")")
+HEAD_LABEL <- " "
+city7 <- dat %>% summarise(inspections = n(), level1 = sum(risk_level == "1"),
+                           level2 = sum(risk_level == "2"), level3 = sum(risk_level == "3"))
+rows7 <- bind_rows(
+  lapply(panel7, function(pn) {
+    ranked <- filter(fig07_order, panel == pn, neighborhood != NO_NBHD)
+    nb <- if (pn == panel7[1]) {
+      mutate(select(filter(fig07_order, neighborhood == NO_NBHD), inspections, level1, level2,
+                    level3, label), label = as.character(label), kind = "reference")
+    } else {
+      data.frame(label = "\u00a0", kind = "pad")  # blank row opposite "No neighborhood"
+    }
+    bind_rows(
+      mutate(city7, label = CITY_LABEL, kind = "reference"),
+      nb,
+      data.frame(label = HEAD_LABEL, kind = "header"),
+      mutate(select(ranked, inspections, level1, level2, level3, label),
+             label = as.character(label), kind = ifelse(pn == panel7[1], "big", "small"))) %>%
+      mutate(panel = factor(pn, levels = panel7))
+  }))
+n_pad7 <- max(table(rows7$panel)) - min(table(rows7$panel))
+short7 <- names(which.min(table(rows7$panel)))
+rows7 <- bind_rows(rows7, data.frame(label = strrep(" ", seq_len(n_pad7) + 1), kind = "pad",
+                                     panel = factor(short7, levels = panel7)))
+stopifnot(length(unique(table(rows7$panel))) == 1)
+# Row order: the two reference rows (or the blank opposite them), the header,
+# then the ranked bars and the padding.
+rows7$label <- factor(rows7$label,
+                      levels = rev(unique(c(rows7$label[rows7$kind == "reference"], "\u00a0",
+                                            rows7$label))))
 
-fig07 <- ggplot(fig07_long, aes(x = share, y = label, fill = level)) +
-  geom_col(width = 0.8) +
-  geom_vline(xintercept = city_l1_7, colour = "white", linewidth = 0.5, linetype = "dashed") +
+# Long form: one row per bar and level, with unrounded shares so every bar
+# adds to exactly 100%. Level 1 is drawn at the left of each bar.
+bars7 <- filter(rows7, kind %in% c("reference", "big", "small"))
+fig07_long <- bind_rows(
+  transmute(bars7, label, panel, kind, level = "1", share = 100 * level1 / inspections),
+  transmute(bars7, label, panel, kind, level = "2", share = 100 * level2 / inspections),
+  transmute(bars7, label, panel, kind, level = "3", share = 100 * level3 / inspections)) %>%
+  mutate(level = fig_label("risk_level", level),
+         level = factor(level, levels = rev(levels(level))),  # stack 1 at the left
+         bar_w = ifelse(kind == "small", 0.4, 0.8))
+counts7 <- mutate(bars7, text = paste0(level2, " + ", level3))
+bands7 <- filter(rows7, kind == "reference")
+heads7 <- filter(rows7, kind == "header")
+X_END7 <- 133
+
+fig07 <- ggplot(fig07_long, aes(x = share, y = label)) +
+  # first layer: every row, padding included, so the row order is set here
+  geom_blank(data = rows7, aes(y = label), inherit.aes = FALSE) +
+  geom_tile(data = bands7, aes(x = X_END7 / 2, y = label), width = X_END7, height = 1,
+            fill = "#F0F0F0", inherit.aes = FALSE) +
+  geom_col(aes(fill = level, width = bar_w), colour = "white", linewidth = 0.15) +
+  geom_vline(xintercept = city_l1_7, colour = "#8C8C8C", linewidth = 0.4,
+             linetype = "dashed") +
+  geom_text(data = counts7, aes(x = 103, y = label, label = text), inherit.aes = FALSE,
+            hjust = 0, size = 2.15, colour = fig_ink[["text"]]) +
+  geom_text(data = heads7, aes(x = 103, y = label), label = "Level 2 + 3", inherit.aes = FALSE,
+            hjust = 0, size = 2.15, fontface = "bold", colour = fig_ink[["text"]]) +
+  geom_text(data = heads7, aes(x = city_l1_7 - 3, y = label),
+            label = paste0("Level 1, all: ", sprintf("%.1f", city_l1_7), "%"),
+            inherit.aes = FALSE, hjust = 1, size = 2.15, colour = fig_ink[["text_muted"]]) +
   facet_wrap(~ panel, ncol = 2, scales = "free_y") +
   scale_fill_project("risk_level", name = NULL) +
-  scale_x_continuous(limits = c(0, 100.01), breaks = seq(0, 100, 25), expand = c(0, 0),
+  scale_x_continuous(limits = c(0, X_END7), breaks = seq(0, 100, 25), expand = c(0, 0),
                      labels = function(x) paste0(x, "%")) +
   scale_y_discrete(expand = expansion(add = 0.7)) +
   coord_cartesian(clip = "off") +
-  labs(title = paste0("Neighborhoods will show noticeably different risk-level mixes\n",
-                      "depending on the foot traffic/entertainment value."),
+  labs(title = "Neighborhoods show noticeably different risk-level mixes.",
        subtitle = paste0("Share of each neighborhood's inspections at each facility risk level, ",
                          "ranked by the share at\nLevels 2 and 3 (highest first). Inspections in ",
-                         "brackets. Dashed line: Level 1 share for all\n", fmt(n_rows),
-                         " inspections (", fmt(sum(dat$risk_level == "1")), ", ",
-                         sprintf("%.1f", city_l1_7), "%)."),
+                         "brackets; right of each bar, the number at Level 2 + Level 3.\n",
+                         "Dashed line: Level 1 share for all ", fmt(n_rows), " inspections (",
+                         fmt(city7$level1), ", ", sprintf("%.1f", city_l1_7), "%)."),
        x = paste0(axis_title("risk_level"), ": % of the neighborhood's inspections"),
        y = paste0(axis_title("neighborhood"), " (inspections)"),
        caption = paste0(SOURCE_NOTE, "\n",
-                        "Bottom of the left panel: ", fmt(sum(is.na(dat$neighborhood))),
-                        " inspections with no neighborhood recorded (not ranked).\n",
+                        "Thin bars: neighborhoods with fewer than 30 inspections. Grey bands: all ",
+                        "inspections, and the ", fmt(sum(is.na(dat$neighborhood))),
+                        "\ninspections with no neighborhood recorded (not ranked). ",
                         "Counts for every bar: output/tables/fig07_risk_level_by_neighborhood.csv.")) +
   theme_project(base_size = FIG_BASE) +
   theme(axis.text.y = element_text(size = rel(0.58)),
         axis.text.x = element_text(size = rel(0.68)),
-        axis.title.x = element_text(size = rel(0.75)),
+        axis.title.x = element_text(size = rel(0.75), hjust = 0.4),
+        axis.title.y = element_text(size = rel(0.75)),
         legend.text = element_text(size = rel(0.7)),
+        legend.key.size = unit(0.8, "lines"),
+        legend.margin = margin(0, 0, 0, 0),
         panel.grid.major.y = element_blank(),
-        panel.spacing.x = unit(1.2, "lines"),
+        panel.spacing.x = unit(0.8, "lines"),
         strip.text = element_text(size = rel(0.68), face = "bold", hjust = 0),
         plot.title = element_text(size = rel(0.85)),
         plot.subtitle = element_text(size = rel(0.72)),
