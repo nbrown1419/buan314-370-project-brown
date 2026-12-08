@@ -814,3 +814,143 @@ write.csv(fig06_summary,
           row.names = FALSE)
 cat("\nTable behind fig06 (output/tables/fig06_priority1_share_by_neighborhood_summary.csv):\n")
 print(fig06_summary, row.names = FALSE, right = FALSE)
+
+# ---- fig07: sub-question 7, mix of facility risk levels by neighborhood -----
+# 100% stacked bar chart: one horizontal bar per neighborhood, split into the
+# share of its inspections at Risk Level 1, 2 and 3 (darkest = Level 1, as in
+# figure 4). Bars are ranked by the share at Levels 2 and 3 combined, highest
+# first (ties: more inspections first, then name). As in figures 5 and 6,
+# neighborhoods with 30 or more inspections are in the left panel and those
+# with fewer than 30 in the right; the inspections with no neighborhood sit at
+# the foot of the left panel, not ranked. Vertical line: the Level 1 share
+# for all inspections.
+fig07_stats <- dat %>%
+  mutate(neighborhood = ifelse(is.na(neighborhood), NO_NBHD, as.character(neighborhood))) %>%
+  group_by(neighborhood) %>%
+  summarise(inspections = n(),
+            level1 = sum(risk_level == "1"), level2 = sum(risk_level == "2"),
+            level3 = sum(risk_level == "3"), .groups = "drop") %>%
+  mutate(level1_pct = round(100 * level1 / inspections, 1),
+         level2_pct = round(100 * level2 / inspections, 1),
+         level3_pct = round(100 * level3 / inspections, 1),
+         level23 = level2 + level3,
+         level23_pct = round(100 * level23 / inspections, 1),
+         fewer_than_30 = ifelse(inspections < 30, "yes", "")) %>%
+  arrange(desc(level23_pct), desc(inspections), neighborhood)
+stopifnot(sum(fig07_stats$inspections) == n_rows,
+          all(fig07_stats$level1 + fig07_stats$level23 == fig07_stats$inspections))
+
+# Same numbers as the sub-question 7 table from 06_explore.R?
+q07 <- read.csv(file.path("output", "tables", "q07_risk_level_by_neighborhood.csv"),
+                check.names = FALSE)
+q07_check <- merge(fig07_stats,
+                   setNames(q07[, 1:8], c("neighborhood", "n7", "l1", "p1", "l2", "p2", "l3", "p3")),
+                   by = "neighborhood")
+stopifnot(nrow(q07_check) == nrow(fig07_stats),
+          all(q07_check$inspections == q07_check$n7),
+          all(q07_check$level1 == q07_check$l1), all(q07_check$level2 == q07_check$l2),
+          all(q07_check$level3 == q07_check$l3),
+          all(q07_check$level1_pct == q07_check$p1), all(q07_check$level2_pct == q07_check$p2),
+          all(q07_check$level3_pct == q07_check$p3))
+
+city_l1_7 <- round(100 * sum(dat$risk_level == "1") / n_rows, 1)
+real7 <- filter(fig07_stats, neighborhood != NO_NBHD)
+panel7 <- c(paste0("30 or more inspections (", sum(real7$inspections >= 30), ")"),
+            paste0("Fewer than 30 (", sum(real7$inspections < 30), ")"))
+fig07_order <- fig07_stats %>%
+  mutate(big = inspections >= 30,
+         label = paste0(ifelse(neighborhood == NO_NBHD, NO_NBHD_LABEL, neighborhood),
+                        " (", fmt(inspections), ")"),
+         panel = factor(ifelse(big, panel7[1], panel7[2]), levels = panel7),
+         sort_key = ifelse(neighborhood == NO_NBHD, Inf, seq_len(n()))) %>%
+  arrange(panel, sort_key) %>%
+  group_by(panel) %>%
+  mutate(rank_in_panel = ifelse(neighborhood == NO_NBHD, NA_integer_,
+                                cumsum(neighborhood != NO_NBHD))) %>%
+  ungroup()
+fig07_order$label <- factor(fig07_order$label, levels = rev(fig07_order$label))
+write.csv(select(fig07_order, panel, rank_in_panel, neighborhood, inspections,
+                 level1, level1_pct, level2, level2_pct, level3, level3_pct,
+                 level23, level23_pct, fewer_than_30),
+          file.path("output", "tables", "fig07_risk_level_by_neighborhood.csv"),
+          row.names = FALSE)
+
+# Long form: one row per neighborhood and level, with unrounded shares so
+# every bar adds to exactly 100%. Level 1 is drawn first, at the
+# left of each bar, so every bar starts with the same dark block.
+fig07_long <- bind_rows(
+  transmute(fig07_order, label, panel, inspections, level = "1",
+            share = 100 * level1 / inspections, n = level1),
+  transmute(fig07_order, label, panel, inspections, level = "2",
+            share = 100 * level2 / inspections, n = level2),
+  transmute(fig07_order, label, panel, inspections, level = "3",
+            share = 100 * level3 / inspections, n = level3)) %>%
+  mutate(level = fig_label("risk_level", level),
+         level = factor(level, levels = rev(levels(level))))  # stack 1 at the left
+lvl_labels <- levels(fig_label("risk_level", c("1", "2", "3")))
+
+fig07 <- ggplot(fig07_long, aes(x = share, y = label, fill = level)) +
+  geom_col(width = 0.8) +
+  geom_vline(xintercept = city_l1_7, colour = "white", linewidth = 0.5, linetype = "dashed") +
+  facet_wrap(~ panel, ncol = 2, scales = "free_y") +
+  scale_fill_project("risk_level", name = NULL) +
+  scale_x_continuous(limits = c(0, 100.01), breaks = seq(0, 100, 25), expand = c(0, 0),
+                     labels = function(x) paste0(x, "%")) +
+  scale_y_discrete(expand = expansion(add = 0.7)) +
+  coord_cartesian(clip = "off") +
+  labs(title = paste0("Neighborhoods will show noticeably different risk-level mixes\n",
+                      "depending on the foot traffic/entertainment value."),
+       subtitle = paste0("Share of each neighborhood's inspections at each facility risk level, ",
+                         "ranked by the share at\nLevels 2 and 3 (highest first). Inspections in ",
+                         "brackets. Dashed line: Level 1 share for all\n", fmt(n_rows),
+                         " inspections (", fmt(sum(dat$risk_level == "1")), ", ",
+                         sprintf("%.1f", city_l1_7), "%)."),
+       x = paste0(axis_title("risk_level"), ": % of the neighborhood's inspections"),
+       y = paste0(axis_title("neighborhood"), " (inspections)"),
+       caption = paste0(SOURCE_NOTE, "\n",
+                        "Bottom of the left panel: ", fmt(sum(is.na(dat$neighborhood))),
+                        " inspections with no neighborhood recorded (not ranked).\n",
+                        "Counts for every bar: output/tables/fig07_risk_level_by_neighborhood.csv.")) +
+  theme_project(base_size = FIG_BASE) +
+  theme(axis.text.y = element_text(size = rel(0.58)),
+        axis.text.x = element_text(size = rel(0.68)),
+        axis.title.x = element_text(size = rel(0.75)),
+        legend.text = element_text(size = rel(0.7)),
+        panel.grid.major.y = element_blank(),
+        panel.spacing.x = unit(1.2, "lines"),
+        strip.text = element_text(size = rel(0.68), face = "bold", hjust = 0),
+        plot.title = element_text(size = rel(0.85)),
+        plot.subtitle = element_text(size = rel(0.72)),
+        plot.caption = element_text(size = rel(0.6)))
+save_figure(fig07, "fig07_risk_level_by_neighborhood", width = FIG_WIDTH, height = 9.5,
+            formats = c("png", "pdf"), dpi = 300)
+
+big7 <- filter(real7, inspections >= 30)
+nb7 <- filter(fig07_stats, neighborhood == NO_NBHD)
+row7 <- function(d) paste0(d$neighborhood, ": ", d$level23, " of ", d$inspections,
+                           " at Level 2 or 3 (", sprintf("%.1f", d$level23_pct), "%)")
+fig07_summary <- data.frame(
+  measure = c("Inspections (rows)",
+              "Risk Level 1: n (% of all)", "Risk Level 2: n (% of all)",
+              "Risk Level 3: n (% of all)",
+              "Neighborhoods: 30 or more inspections / fewer than 30",
+              "Inspections with no neighborhood: Level 1 / 2 / 3",
+              paste0("30 or more: highest share at Levels 2 and 3, ", 1:5),
+              paste0("30 or more: lowest share at Levels 2 and 3, ", 1:5),
+              "Neighborhoods with every inspection at Level 1 (n)",
+              "Neighborhoods with any Level 3 inspection (n)"),
+  value = c(fmt(n_rows),
+            paste0(fmt(sum(dat$risk_level == "1")), " (", sprintf("%.1f", city_l1_7), "%)"),
+            paste0(fmt(sum(dat$risk_level == "2")), " (", pct(sum(dat$risk_level == "2")), "%)"),
+            paste0(fmt(sum(dat$risk_level == "3")), " (", pct(sum(dat$risk_level == "3")), "%)"),
+            paste0(nrow(big7), " / ", sum(real7$inspections < 30)),
+            paste0(nb7$level1, " / ", nb7$level2, " / ", nb7$level3, " of ", nb7$inspections),
+            row7(head(big7, 5)), row7(tail(big7, 5)),
+            paste0(sum(real7$level23 == 0), ": ",
+                   paste(real7$neighborhood[real7$level23 == 0], collapse = ", ")),
+            paste0(sum(real7$level3 > 0), " of ", nrow(real7)))
+)
+write.csv(fig07_summary, file.path("output", "tables", "fig07_risk_level_by_neighborhood_summary.csv"),
+          row.names = FALSE)
+cat("\nTable behind fig07 (output/tables/fig07_risk_level_by_neighborhood_summary.csv):\n")
+print(fig07_summary, row.names = FALSE, right = FALSE)
