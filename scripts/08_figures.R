@@ -1007,12 +1007,13 @@ cat("\nTable behind fig07 (output/tables/fig07_risk_level_by_neighborhood_summar
 print(fig07_summary, row.names = FALSE, right = FALSE)
 
 # ---- fig08: sub-question 8, inspection score by Priority 1 result -----------
-# Side-by-side box plots of score for inspections with no Priority 1 violation
-# (pass_no_p1 = 1) and with at least one (pass_no_p1 = 0), in the project's
-# blue and orange. Every inspection is also drawn as a faint jittered dot
-# behind its box, so the spread outside the box can be seen (jitter is
-# sideways only; seed set). White diamond: the mean. Labels beside each box
-# give the median, the quartiles and the mean.
+# Back-to-back bar chart (revised after the review): one row per score, the
+# number of inspections with no Priority 1 violation (pass_no_p1 = 1) as a
+# blue bar to the left of the centre and the number with at least one
+# (pass_no_p1 = 0) as an orange bar to the right. Every score in the data is
+# even, so rows run 70, 72, ..., 100; the few scores below 70 share one row at
+# the bottom. Each group's median row is labelled and its mean is a dashed
+# line; a line between 96 and 98 marks the highest score of the orange group.
 fig08_stats <- dat %>%
   group_by(pass_no_p1) %>%
   summarise(inspections = n(), mean = round(mean(score), 2), median = median(score),
@@ -1043,53 +1044,108 @@ fig08_stats <- mutate(fig08_stats,
                                        pct(inspections), "%)"))
 write.csv(select(fig08_stats, pass_no_p1, group, inspections, mean, median, q1, q3, min, max),
           file.path("output", "tables", "fig08_score_by_priority1_result.csv"), row.names = FALSE)
-x_labels8 <- setNames(fig08_stats$x_label, as.character(fig08_stats$group))
-pts8 <- mutate(dat, group = factor(as.character(fig_label("pass_no_p1", as.character(pass_no_p1))),
-                                   levels = levels(grp8)))
-stat_text8 <- mutate(fig08_stats,
-                     text = paste0("Median ", median, "\nMiddle half ", q1, " to ", q3,
-                                   "\nMean ", sprintf("%.1f", mean),
-                                   "\nRange ", min, " to ", max))
+no8 <- filter(fig08_stats, pass_no_p1 == 1); yes8 <- filter(fig08_stats, pass_no_p1 == 0)
+stopifnot(all(dat$score %% 2 == 0))  # every score is even, so one row per even score
 
-set.seed(314)  # for the sideways jitter of the dots
-fig08 <- ggplot(pts8, aes(x = group, y = score)) +
-  geom_jitter(aes(colour = group), width = 0.28, height = 0, size = 0.45, alpha = 0.18,
-              show.legend = FALSE) +
-  geom_boxplot(aes(fill = group), width = 0.42, outlier.shape = NA, colour = fig_ink[["text"]],
-               linewidth = 0.45, alpha = 0.85, show.legend = FALSE) +
-  stat_summary(fun = mean, geom = "point", shape = 23, size = 2.4, fill = "white",
-               colour = fig_ink[["text"]]) +
-  # labels outside the dots: left of the first box, right of the second
-  geom_text(data = stat_text8,
-            aes(x = as.numeric(group) + ifelse(as.numeric(group) == 1, -0.33, 0.33),
-                y = ifelse(as.numeric(group) == 1, 97, median), label = text,
-                hjust = ifelse(as.numeric(group) == 1, 1, 0)),
-            vjust = 1, size = 2.8, lineheight = 0.95, colour = fig_ink[["text"]],
-            inherit.aes = FALSE) +
+# Rows: each even score from 70 to 100, and one row for all scores below 70
+LOW8 <- 70; LOW_Y8 <- 66
+counts8 <- dat %>%
+  mutate(row_y = ifelse(score < LOW8, LOW_Y8, score)) %>%
+  count(pass_no_p1, row_y, name = "inspections") %>%
+  tidyr::complete(pass_no_p1, row_y = c(LOW_Y8, seq(LOW8, 100, 2)),
+                  fill = list(inspections = 0L)) %>%
+  mutate(row = ifelse(row_y == LOW_Y8, paste0("Below ", LOW8), as.character(row_y)),
+         side = ifelse(pass_no_p1 == 1, -1, 1),
+         group = fig_label("pass_no_p1", as.character(pass_no_p1)))
+stopifnot(sum(counts8$inspections) == n_rows)
+write.csv(arrange(counts8, desc(row_y), desc(pass_no_p1)) %>%
+            transmute(score_row = row, pass_no_p1, inspections),
+          file.path("output", "tables", "fig08_score_by_priority1_result_counts.csv"),
+          row.names = FALSE)
+low8 <- filter(dat, score < LOW8)
+top_n8 <- sum(dat$score > yes8$max)            # inspections above the orange maximum
+stopifnot(all(dat$pass_no_p1[dat$score > yes8$max] == 1))
+inside8 <- sum(dat$pass_no_p1 == 1 & dat$score <= yes8$max)
+
+blue8 <- fig_colors("pass_no_p1")[["No Priority 1 violation"]]
+orng8 <- fig_colors("pass_no_p1")[["At least one Priority 1 violation"]]
+X_LEFT8 <- -1250; X_RIGHT8 <- 1050
+bar_txt8 <- filter(counts8, inspections > 0 | (pass_no_p1 == 0 & row_y > yes8$max)) %>%
+  mutate(x = side * (inspections + 18), hj = ifelse(side < 0, 1, 0),
+         text = paste0(fmt(inspections),
+                       ifelse(row_y == ifelse(pass_no_p1 == 1, no8$median, yes8$median),
+                              ifelse(side < 0, "  median ", "  median"), "")),
+         text = ifelse(side < 0 & grepl("median", text), paste0("median  ", fmt(inspections)),
+                       text))
+means8 <- data.frame(side = c(-1, 1), y = c(no8$mean, yes8$mean),
+                     col = c(blue8, orng8),
+                     text = c(paste0("mean ", sprintf("%.1f", no8$mean)),
+                              paste0("mean ", sprintf("%.1f", yes8$mean))))
+y_breaks8 <- c(LOW_Y8, seq(LOW8, 100, 2))
+y_labels8 <- c(paste0("Below ", LOW8, "\n(", min(low8$score), " to ", max(low8$score), ")"),
+               seq(LOW8, 100, 2))
+
+fig08 <- ggplot(counts8) +
+  geom_rect(aes(xmin = 0, xmax = side * inspections, ymin = row_y - 0.8, ymax = row_y + 0.8,
+                fill = group)) +
+  geom_vline(xintercept = 0, colour = fig_ink[["text"]], linewidth = 0.4) +
+  # mean of each group: a dashed line across its own side
+  geom_segment(data = means8, aes(x = 0, xend = side * 900, y = y, yend = y),
+               colour = fig_ink[["text"]], linewidth = 0.4, linetype = "dashed") +
+  geom_text(data = means8, aes(x = side * 905, y = y, label = text,
+                               hjust = ifelse(side < 0, 1, 0)),
+            vjust = 0.5, size = 2.6, colour = fig_ink[["text"]]) +
+  # highest score with a Priority 1 violation
+  annotate("segment", x = X_LEFT8 * 0.98, xend = X_RIGHT8, y = yes8$max + 1, yend = yes8$max + 1,
+           colour = fig_ink[["text_muted"]], linewidth = 0.4) +
+  annotate("text", x = 80, y = 99, hjust = 0, vjust = 0.5, size = 2.6, lineheight = 0.95,
+           colour = fig_ink[["text"]],
+           label = paste0("No inspection with a Priority 1 violation\nscored above ", yes8$max,
+                          ". All ", fmt(top_n8), " that scored\n98 or 100 had none.")) +
+  annotate("text", x = 240, y = LOW8 + 4, hjust = 0, vjust = 0.5, size = 2.6, lineheight = 0.95,
+           colour = fig_ink[["text"]],
+           label = paste0("At ", yes8$max, " and below, both groups:\n", fmt(inside8), " of ",
+                          fmt(no8$inspections), " inspections with no Priority 1\nviolation (",
+                          sprintf("%.1f", 100 * inside8 / no8$inspections),
+                          "%) and all ", fmt(yes8$inspections), " with one.")) +
+  # white behind the count labels so the dashed mean lines pass behind them
+  geom_label(data = bar_txt8, aes(x = x, y = row_y, label = text, hjust = hj),
+             size = 2.4, colour = fig_ink[["text"]], fill = "white", linewidth = 0,
+             label.padding = unit(0.06, "lines")) +
+  annotate("text", x = -30, y = 104.2, hjust = 1, size = 3, fontface = "bold", colour = blue8,
+           label = paste0("No Priority 1 violation (", fmt(no8$inspections), ")")) +
+  annotate("text", x = 30, y = 104.2, hjust = 0, size = 3, fontface = "bold", colour = orng8,
+           label = paste0("At least one Priority 1 violation (", fmt(yes8$inspections), ")")) +
   scale_fill_project("pass_no_p1", guide = "none") +
-  scale_colour_project("pass_no_p1", guide = "none") +
-  scale_x_discrete(labels = x_labels8, expand = expansion(add = c(0.95, 0.95))) +
-  scale_y_continuous(limits = c(30, 100), breaks = seq(30, 100, 10)) +
-  labs(title = paste0("Inspections with no Priority 1 violation will have a higher median and ",
+  scale_x_continuous(limits = c(X_LEFT8, X_RIGHT8), breaks = seq(-1000, 1000, 250),
+                     labels = function(x) fmt(abs(x)), expand = c(0, 0)) +
+  scale_y_continuous(breaks = y_breaks8, labels = y_labels8, limits = c(LOW_Y8 - 1, 105.2),
+                     expand = c(0, 0)) +
+  coord_cartesian(clip = "off") +
+  labs(title = paste0("Inspections with no Priority 1 violation have a higher median and ",
                       "tighter\nupper distribution, while those with at least one Priority 1 ",
-                      "violation will\nscore lower on average with a wider spread."),
-       subtitle = paste0("Box: middle half of scores; line: median; whiskers: up to 1.5 box ",
-                         "lengths;\nwhite diamond: mean. Each dot is one inspection."),
-       x = axis_title("pass_no_p1", blank = "Priority 1 result of the inspection"),
+                      "violation\nscore lower on average with a wider spread."),
+       subtitle = paste0("Number of inspections at each score: no Priority 1 violation to the ",
+                         "left, at least one\nto the right. Every score is even. Dashed lines: ",
+                         "each group's mean."),
+       x = "Inspections (number)",
        y = axis_title("score"),
-       caption = SOURCE_NOTE) +
+       caption = paste0(SOURCE_NOTE, "\n", "Bottom row: the ", nrow(low8),
+                        " inspections scoring below ", LOW8, " (",
+                        sum(low8$pass_no_p1 == 1), " with no Priority 1 violation, ",
+                        sum(low8$pass_no_p1 == 0), " with one).")) +
   theme_project(base_size = FIG_BASE) +
-  theme(axis.text.x = element_text(size = rel(0.72), colour = fig_ink[["text"]]),
-        axis.text.y = element_text(size = rel(0.68)),
+  theme(axis.text.x = element_text(size = rel(0.68)),
+        axis.text.y = element_text(size = rel(0.62), lineheight = 0.85),
         axis.title = element_text(size = rel(0.75)),
-        panel.grid.major.x = element_blank(),
+        panel.grid.major.y = element_blank(),
+        panel.grid.minor = element_blank(),
         plot.title = element_text(size = rel(0.85)),
         plot.subtitle = element_text(size = rel(0.72)),
         plot.caption = element_text(size = rel(0.6)))
-save_figure(fig08, "fig08_score_by_priority1_result", width = FIG_WIDTH, height = 5.75,
+save_figure(fig08, "fig08_score_by_priority1_result", width = FIG_WIDTH, height = 6.5,
             formats = c("png", "pdf"), dpi = 300)
 
-no8 <- filter(fig08_stats, pass_no_p1 == 1); yes8 <- filter(fig08_stats, pass_no_p1 == 0)
 fig08_summary <- data.frame(
   measure = c("Inspections (rows)",
               "No Priority 1 violation: n (% of all)",
