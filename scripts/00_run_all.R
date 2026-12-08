@@ -11,7 +11,8 @@ scripts <- c(
   "scripts/05_validate_data.R",
   "scripts/06_explore.R",
   "scripts/07_figure_style.R",
-  "scripts/08_figures.R"
+  "scripts/08_figures.R",
+  "scripts/09_report_data.R"
 )
 
 for (s in scripts) {
