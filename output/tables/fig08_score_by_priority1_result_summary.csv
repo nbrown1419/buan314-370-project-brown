@@ -1,0 +1,3 @@
+"group","inspections","median","mean","q1","q3","min","max","in_other_range"
+"No Priority 1 violation","1,912",100,"98.18",98,100,44,100,"404 (21.1%)"
+"At least one Priority 1 violation","2,751",92,"89.53",86,94,32,96,"2,749 (99.9%)"
