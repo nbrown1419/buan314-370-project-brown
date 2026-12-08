@@ -69,6 +69,13 @@ message("Color check passed: ", nrow(checks), " pairs, smallest distance under "
         "color-vision deficiency = ", min(checks$worst_cvd))
 
 # ---- 2. Colors for the HTML report ------------------------------------------
+# Sequential ramps: lightness must fall at every step (light = low).
+for (r in names(fig_sequential)) {
+  steps <- diff(fig_lightness(fig_sequential[[r]]))
+  if (!all(steps <= -0.06)) stop("Ramp ", r, " does not darken by 0.06 at every step")
+}
+message("Sequential ramps pass: each step darkens by at least 0.06")
+
 css_name <- function(v, value) {
   paste0("--", gsub("_", "-", v), "-", ifelse(value == "NA", "missing", value))
 }
@@ -80,6 +87,9 @@ css <- c(
   paste0("  --ink-", gsub("_", "-", names(fig_ink)), ": ", fig_ink, ";"),
   paste0("  ", css_name(fig_palette$variable, fig_palette$value), ": ",
          fig_palette$hex, ";  /* ", fig_palette$label, " */"),
+  unlist(lapply(names(fig_sequential), function(r)
+    paste0("  --seq-", gsub("_", "-", r), "-", seq_along(fig_sequential[[r]]), ": ",
+           fig_sequential[[r]], ";  /* ramp, light (1) to dark */"))),
   "}"
 )
 writeLines(css, "docs/figure_colors.css")

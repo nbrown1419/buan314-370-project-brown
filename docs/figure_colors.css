@@ -25,4 +25,14 @@
   --score-100-below 100: #7F95AC;  /* Below 100 */
   --nbhd-count-restaurants: #91B3DC;  /* Distinct restaurants */
   --nbhd-count-inspections: #2B6CB0;  /* Routine inspections */
+  --seq-score-blue-1: #F1F5FA;  /* ramp, light (1) to dark */
+  --seq-score-blue-2: #B7CDE8;  /* ramp, light (1) to dark */
+  --seq-score-blue-3: #5F8FC8;  /* ramp, light (1) to dark */
+  --seq-score-blue-4: #2B6CB0;  /* ramp, light (1) to dark */
+  --seq-score-blue-5: #173F6E;  /* ramp, light (1) to dark */
+  --seq-p1-orange-1: #FDF3EA;  /* ramp, light (1) to dark */
+  --seq-p1-orange-2: #F6C49C;  /* ramp, light (1) to dark */
+  --seq-p1-orange-3: #E98B4C;  /* ramp, light (1) to dark */
+  --seq-p1-orange-4: #D3600F;  /* ramp, light (1) to dark */
+  --seq-p1-orange-5: #7E3505;  /* ramp, light (1) to dark */
 }

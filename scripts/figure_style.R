@@ -68,6 +68,15 @@ fig_ink <- c(
   box_fill   = "#C9D9EE"    # fill of box plots (blue tint); white = small group
 )
 
+# Sequential ramps for numeric fills (heatmaps), light = low to dark = high.
+# Each ends in the matching category color, so blue still means "better
+# score / no Priority 1 violation" and orange "Priority 1 violation".
+# 07_figure_style.R checks that each ramp steps one way in lightness.
+fig_sequential <- list(
+  score_blue = c("#F1F5FA", "#B7CDE8", "#5F8FC8", "#2B6CB0", "#173F6E"),
+  p1_orange  = c("#FDF3EA", "#F6C49C", "#E98B4C", "#D3600F", "#7E3505")
+)
+
 # ---- 2. Helpers -------------------------------------------------------------
 # Turn a column into a factor with readable labels in the fixed order,
 # e.g. fig_label("risk_level", df$risk_level).
