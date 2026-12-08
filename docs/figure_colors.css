@@ -9,7 +9,6 @@
   --ink-axis: #BDBDBD;
   --ink-single: #2B6CB0;
   --ink-box-fill: #C9D9EE;
-  --ink-tint-p1: #F8D9C0;
   --pass-no-p1-1: #2B6CB0;  /* No Priority 1 violation */
   --pass-no-p1-0: #D3600F;  /* At least one Priority 1 violation */
   --prev-pass-no-p1-1: #2B6CB0;  /* Previous: no Priority 1 violation */

@@ -65,8 +65,7 @@ fig_ink <- c(
   grid       = "#E6E6E6",   # light gridlines
   axis       = "#BDBDBD",   # baseline
   single     = "#2B6CB0",    # the one color for a figure with no categories
-  box_fill   = "#C9D9EE",   # blue tint: fill of box plots; highlighted rows
-  tint_p1    = "#F8D9C0"    # orange tint: highlighted rows tied to Priority 1 shares
+  box_fill   = "#C9D9EE"    # fill of box plots (blue tint); white = small group
 )
 
 # ---- 2. Helpers -------------------------------------------------------------
