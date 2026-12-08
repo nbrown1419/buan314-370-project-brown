@@ -646,3 +646,130 @@ cat("\nTop 5 and bottom 8 by median (all rows in output/tables/fig05_score_by_ne
 print(as.data.frame(real5[c(1:5, (n_real5 - 7):n_real5),
                           c("rank", "neighborhood", "inspections", "median", "mean", "q1", "q3")]),
       row.names = FALSE)
+
+# ---- fig06: sub-question 6, share of inspections with a Priority 1 violation
+# Ranked dot plot: one dot per neighborhood at the share of its inspections
+# with pass_no_p1 = 0 (at least one Priority 1 violation), ranked from the
+# highest share (ties: more inspections first, then name, as in the q06
+# table), with the number of inspections (n) beside each name. As in figure
+# 5, neighborhoods with 30 or more inspections are ranked in the left panel
+# and those with fewer than 30 in the right panel; the inspections with no
+# neighborhood sit on a grey band, not ranked. Vertical line: the share for
+# all inspections.
+fig06_stats <- dat %>%
+  mutate(neighborhood = ifelse(is.na(neighborhood), NO_NBHD, as.character(neighborhood))) %>%
+  group_by(neighborhood) %>%
+  summarise(inspections = n(), with_p1 = sum(pass_no_p1 == 0), .groups = "drop") %>%
+  mutate(share_pct = round(100 * with_p1 / inspections, 1)) %>%
+  arrange(desc(share_pct), desc(inspections), neighborhood) %>%
+  mutate(fewer_than_30 = ifelse(inspections < 30, "yes", ""))
+stopifnot(sum(fig06_stats$inspections) == n_rows)
+
+# Same numbers as the sub-question 6 table from 06_explore.R?
+q06 <- read.csv(file.path("output", "tables", "q06_priority1_share_by_neighborhood.csv"),
+                check.names = FALSE)
+q06_check <- merge(fig06_stats, setNames(q06[, 2:5], c("neighborhood", "n6", "k6", "p6")),
+                   by = "neighborhood")
+stopifnot(nrow(q06_check) == nrow(fig06_stats),
+          all(q06_check$inspections == q06_check$n6),
+          all(q06_check$with_p1 == q06_check$k6),
+          all(q06_check$share_pct == q06_check$p6))
+
+city_share6 <- round(100 * sum(dat$pass_no_p1 == 0) / n_rows, 1)
+real6 <- filter(fig06_stats, neighborhood != NO_NBHD)
+panel6 <- c(paste0("30 or more inspections (", sum(real6$inspections >= 30), ")"),
+            paste0("Fewer than 30 (", sum(real6$inspections < 30), ")"))
+fig06_order <- fig06_stats %>%
+  mutate(big = inspections >= 30,
+         rank_in_panel = ifelse(neighborhood == NO_NBHD, NA_integer_,
+                                ave(seq_along(big), big, FUN = seq_along)),
+         label = paste0(ifelse(neighborhood == NO_NBHD, NO_NBHD_LABEL, neighborhood),
+                        " (", fmt(inspections), ")"),
+         panel = factor(ifelse(big, panel6[1], panel6[2]), levels = panel6),
+         sort_key = ifelse(neighborhood == NO_NBHD, Inf, seq_len(n()))) %>%
+  arrange(panel, sort_key)
+# rank within each panel, counting only real neighborhoods
+fig06_order <- fig06_order %>% group_by(panel) %>%
+  mutate(rank_in_panel = ifelse(neighborhood == NO_NBHD, NA_integer_,
+                                cumsum(neighborhood != NO_NBHD))) %>% ungroup()
+fig06_order$label <- factor(fig06_order$label, levels = rev(fig06_order$label))
+write.csv(select(fig06_order, panel, rank_in_panel, neighborhood, inspections, with_p1,
+                 share_pct, fewer_than_30),
+          file.path("output", "tables", "fig06_priority1_share_by_neighborhood.csv"),
+          row.names = FALSE)
+nbhd_row6 <- filter(fig06_order, neighborhood == NO_NBHD)
+p1_col <- fig_colors("pass_no_p1")[["At least one Priority 1 violation"]]
+
+fig06 <- ggplot(fig06_order, aes(x = share_pct, y = label)) +
+  geom_tile(data = mutate(nbhd_row6, x = 50, w = 100), aes(x = x, y = label, width = w),
+            height = 1, fill = "#F0F0F0") +
+  geom_vline(xintercept = city_share6, colour = fig_ink[["text_muted"]], linewidth = 0.4) +
+  geom_segment(aes(x = 0, xend = share_pct, yend = label), colour = fig_ink[["grid"]],
+               linewidth = 0.4) +
+  geom_point(colour = p1_col, size = 1.8) +
+  facet_wrap(~ panel, ncol = 2, scales = "free_y") +
+  scale_x_continuous(limits = c(0, 100), breaks = seq(0, 100, 25), expand = c(0, 0),
+                     labels = function(x) paste0(x, "%")) +
+  scale_y_discrete(expand = expansion(add = 0.7)) +
+  coord_cartesian(clip = "off") +
+  labs(title = paste0("Top 5 by share: Lind - Bohanon (12), Folwell (8), Camden Industrial (5), ",
+                      "Cleveland (9),\nSouth Uptown (44). All of them, except for South Uptown, ",
+                      "have fewer than 30 rows.\nTop 5 overall: Downtown West (748), Whittier (318), ",
+                      "North Loop (222), Marcy Holmes (179),\nProspect Park - East River Road (136)."),
+       subtitle = paste0("Share of each neighborhood's inspections with at least one Priority 1 ",
+                         "violation, ranked highest first.\nInspections in brackets. Vertical line: ",
+                         "all ", fmt(n_rows), " inspections (", sprintf("%.1f", city_share6), "%)."),
+       x = paste0("Inspections with at least one Priority 1 violation (% of the neighborhood's ",
+                  "inspections)"),
+       y = paste0(axis_title("neighborhood"), " (inspections)"),
+       caption = paste0(SOURCE_NOTE, "\n",
+                        "Dot: % of the neighborhood's inspections with ",
+                        axis_title("pass_no_p1", blank = "pass_no_p1"), " = 0 ",
+                        "(at least one Priority 1 violation).\n",
+                        "Grey band: ", fmt(sum(is.na(dat$neighborhood))),
+                        " inspections with no neighborhood recorded (not ranked).")) +
+  theme_project(base_size = FIG_BASE) +
+  theme(axis.text.y = element_text(size = rel(0.58)),
+        axis.text.x = element_text(size = rel(0.68)),
+        axis.title.x = element_text(size = rel(0.75)),
+        panel.grid.major.y = element_blank(),
+        panel.spacing.x = unit(1.2, "lines"),
+        strip.text = element_text(size = rel(0.68), face = "bold", hjust = 0),
+        plot.title = element_text(size = rel(0.85)),
+        plot.subtitle = element_text(size = rel(0.72)))
+save_figure(fig06, "fig06_priority1_share_by_neighborhood", width = FIG_WIDTH, height = 9.5,
+            formats = c("png", "pdf"), dpi = 300)
+
+top_share <- head(filter(fig06_stats, neighborhood != NO_NBHD), 5)
+top_n <- head(arrange(filter(fig06_stats, neighborhood != NO_NBHD), desc(inspections)), 5)
+big6 <- filter(fig06_order, big, neighborhood != NO_NBHD)
+fig06_summary <- data.frame(
+  measure = c("Inspections (rows)", "With at least one Priority 1 violation: n (% of all)",
+              "Neighborhoods: 30 or more inspections / fewer than 30",
+              "Inspections with no neighborhood: n (% with a Priority 1 violation)",
+              paste0("Top 5 by share, ", 1:5),
+              paste0("Top 5 by inspections, ", 1:5),
+              "Highest share among neighborhoods with 30 or more",
+              "Lowest share among neighborhoods with 30 or more",
+              "Neighborhoods at 100%", "Neighborhoods at 0%"),
+  value = c(fmt(n_rows),
+            paste0(fmt(sum(dat$pass_no_p1 == 0)), " (", sprintf("%.1f", city_share6), "%)"),
+            paste0(nrow(big6), " / ", sum(real6$inspections < 30)),
+            paste0(nbhd_row6$inspections, " (", nbhd_row6$share_pct, "%)"),
+            paste0(top_share$neighborhood, ": ", top_share$with_p1, " of ", top_share$inspections,
+                   " (", top_share$share_pct, "%)"),
+            paste0(top_n$neighborhood, ": ", top_n$with_p1, " of ", top_n$inspections,
+                   " (", top_n$share_pct, "%)"),
+            paste0(big6$neighborhood[1], ": ", big6$with_p1[1], " of ", big6$inspections[1],
+                   " (", big6$share_pct[1], "%)"),
+            paste0(big6$neighborhood[nrow(big6)], ": ", big6$with_p1[nrow(big6)], " of ",
+                   big6$inspections[nrow(big6)], " (", big6$share_pct[nrow(big6)], "%)"),
+            paste(real6$neighborhood[real6$share_pct == 100], collapse = ", "),
+            ifelse(any(real6$share_pct == 0),
+                   paste(real6$neighborhood[real6$share_pct == 0], collapse = ", "), "none"))
+)
+write.csv(fig06_summary,
+          file.path("output", "tables", "fig06_priority1_share_by_neighborhood_summary.csv"),
+          row.names = FALSE)
+cat("\nTable behind fig06 (output/tables/fig06_priority1_share_by_neighborhood_summary.csv):\n")
+print(fig06_summary, row.names = FALSE, right = FALSE)
