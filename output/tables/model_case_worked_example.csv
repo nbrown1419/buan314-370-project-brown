@@ -1,0 +1,11 @@
+"case","model","term","value","coefficient","contribution","running_total"
+2,"score","(Intercept)",1,60.1961,60.1961,60.1961
+2,"score","prev_score",80,0.3864,30.9119,91.108
+2,"score","prev_pass_no_p1",0,0.0462,0,91.108
+2,"score","month8",1,-1.484,-1.484,89.6239
+2,"score","ward4",1,-7.4317,-7.4317,82.1922
+2,"pass","(Intercept)",1,-0.9868,-0.9868,-0.9868
+2,"pass","prev_score",80,0.0155,1.2419,0.2551
+2,"pass","prev_pass_no_p1",0,0.1322,0,0.2551
+2,"pass","month8",1,-0.0209,-0.0209,0.2342
+2,"pass","ward4",1,-0.2796,-0.2796,-0.0454

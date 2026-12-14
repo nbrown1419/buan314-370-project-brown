@@ -1,0 +1,4 @@
+"case","description","prev_score","prev_pass_no_p1","risk_level","month","ward","predicted_score_points","predicted_probability_no_p1","predicted_yes_at_0.5","outside_data","rows_same_ward","rows_same_risk_level","rows_same_month","rows_same_risk_month_ward","prev_score_range_in_data"
+1,"Typical full-service restaurant",94,1,"1",7,"7",93.2218,0.5815,"Yes","None: every value is inside the data",214,896,127,22,"56 to 100"
+2,"Restaurant that had problems last time",80,0,"1",8,"4",82.1922,-0.0454,"No","None: every value is inside the data",22,896,104,5,"56 to 100"
+3,"Low-risk restaurant with a perfect last inspection",100,1,"3",3,"12",99.5736,0.8017,"Yes","None: every value is inside the data",61,24,102,0,"56 to 100"
