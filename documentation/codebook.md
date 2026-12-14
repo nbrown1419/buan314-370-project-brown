@@ -1,6 +1,6 @@
 # Codebook
 
-_Written by `scripts/04_write_codebook.R` on 2026-12-14 00:54 CST. Ranges and missing shares are computed from `data/processed/restaurant_inspections.rds` (4,663 rows, 21 columns). Rerun the script rather than editing by hand; labels typed into blank Label cells are kept._
+_Written by `scripts/04_write_codebook.R` on 2026-12-14 01:22 CST. Ranges and missing shares are computed from `data/processed/restaurant_inspections.rds` (4,663 rows, 21 columns). Rerun the script rather than editing by hand; labels typed into blank Label cells are kept._
 
 Definitions are quoted from the publisher's data dictionary, `data/raw/Bulk-data-field-descriptions.pdf` ("Bulk data field descriptions", last updated September 2024), with page and field name. Where the dictionary does not define a variable, the Notes say UNDOCUMENTED and the Label is left blank for the analyst. Step numbers refer to `documentation/wrangling_log.md`.
 
@@ -46,6 +46,18 @@ These variables take only the values 0 and 1. They are created by this project (
 | same_day_pair | Another inspection ID exists for the same restaurant on the same date | No other inspection ID for the same restaurant on that date | Never | 8 |
 | score_mismatch | The score differs from 100 minus the inspection's violation points | The score equals 100 minus the violation points | Never | 9 |
 | low_inspection_id | The inspection ID is under 1,000,000 | The inspection ID is 1,000,000 or more | Never | 14 |
+
+## How the models code the predictors
+
+Used only inside the model scripts (`scripts/12_model_score.R`, `scripts/13_model_pass.R`, `scripts/14_case_predictions.R`); the data files are not changed. Analyst's decisions of 2026-12-13 (documentation/model_plan.md).
+
+| Variable | How it enters the models | Comparison group |
+|---|---|---|
+| `prev_score` | Number (points) | none |
+| `prev_pass_no_p1` | Number, 0 or 1 | none |
+| `risk_level` | Plain categories 1, 2, 3 (its stored order is not used) | Level 1 |
+| `month` | Categories 1 to 11 (the 2026 rows have no December, so month 12 has no estimate) | 1 (January) |
+| `ward` | Categories 1 to 13, plus "(no ward)" for rows where `ward` is missing | Ward 1 |
 
 ## Allowed neighborhood names
 
