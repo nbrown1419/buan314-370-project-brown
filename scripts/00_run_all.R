@@ -15,7 +15,8 @@ scripts <- c(
   "scripts/09_report_data.R",
   "scripts/10_predictor_candidates.R",
   "scripts/11_model_data.R",
-  "scripts/12_model_score.R"
+  "scripts/12_model_score.R",
+  "scripts/13_model_pass.R"
 )
 
 for (s in scripts) {

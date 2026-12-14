@@ -332,7 +332,7 @@ lines <- c(
   "",
   "## How the 0 and 1 variables are coded",
   "",
-  "These variables take only the values 0 and 1. They are created by this project (none is defined in the publisher's dictionary) and are used as numbers in the correlation matrix (`scripts/06_explore.R`).",
+  "These variables take only the values 0 and 1. They are created by this project (none is defined in the publisher's dictionary) and are used as numbers in the correlation matrix (`scripts/06_explore.R`). `pass_no_p1` is also the yes-or-no target of the linear probability model (`scripts/13_model_pass.R`): 1 (no Priority 1 violation) is the yes, and the model's fitted value is read as the probability of a 1. `prev_pass_no_p1` enters both models as a 0/1 predictor.",
   "",
   "| Variable | 1 means | 0 means | Missing | Step |",
   "|---|---|---|---|---|",

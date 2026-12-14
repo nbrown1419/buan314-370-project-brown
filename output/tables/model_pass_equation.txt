@@ -1,0 +1,33 @@
+Fitted equation, linear probability model (scripts/13_model_pass.R)
+Target: pass_no_p1 (1 = no Priority 1 violation). Rows used: 1087 of 1087 (data/processed/model_training_2026.rds)
+[x = k] is 1 when the inspection is in that group and 0 otherwise.
+Comparison groups (all indicators 0): risk_level 1, month 1 (January), Ward 1.
+
+predicted probability of no Priority 1 violation = -0.9868
+     + 0.0155 x prev_score
+     + 0.1322 x prev_pass_no_p1
+     + 0.1179 x [risk_level = 2]
+     + 0.1601 x [risk_level = 3]
+     + 0.0019 x [month = 2]
+     + 0.0013 x [month = 3]
+     + 0.1001 x [month = 4]
+     + 0.0077 x [month = 5]
+     + 0.0633 x [month = 6]
+     + 0.0367 x [month = 7]
+     - 0.0209 x [month = 8]
+     + 0.0641 x [month = 9]
+     - 0.0230 x [month = 10]
+     - 0.0333 x [month = 11]
+     - 0.1264 x [ward = 2]
+     - 0.1638 x [ward = 3]
+     - 0.2796 x [ward = 4]
+     + 0.1099 x [ward = 5]
+     - 0.0527 x [ward = 6]
+     - 0.0599 x [ward = 7]
+     - 0.1739 x [ward = 8]
+     - 0.0217 x [ward = 9]
+     - 0.1577 x [ward = 10]
+     - 0.1615 x [ward = 11]
+     - 0.0575 x [ward = 12]
+     - 0.0005 x [ward = 13]
+     - 0.2137 x [ward = (no ward)]

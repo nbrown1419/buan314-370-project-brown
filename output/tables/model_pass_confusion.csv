@@ -1,0 +1,4 @@
+"predicted","actual_yes","actual_no","total"
+"Yes (1): probability 0.5 or more",305,170,475
+"No (0): probability below 0.5",197,415,612
+"Total",502,585,1087
