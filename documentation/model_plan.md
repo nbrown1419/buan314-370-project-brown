@@ -1,0 +1,32 @@
+# Model plan (Statement 2)
+
+**Status:** predictors chosen by the analyst on 2026-12-13. The expected directions below were written **before any model was fitted**. Nothing has been fitted yet.
+
+**Models:** two ordinary linear regressions, as CLAUDE.md requires:
+- **Regression model:** target `score` (inspection score, in points).
+- **Classification model:** target `pass_no_p1` (1 = no Priority 1 violation). This is a linear probability model, so its fitted values are read as the chance of passing.
+
+**Rows:** the S2 training history, the 2026 routine restaurant inspections (1,242 rows). `prev_score` and `prev_pass_no_p1` come from the same restaurant's 2023-2025 inspections.
+
+**Evidence:** the evidence for every candidate is in `output/tables/predictor_candidates_evidence.csv` and `output/tables/corr_matrix_training_2026.csv`, both written by `scripts/10_predictor_candidates.R`.
+
+## Predictors (the same for both models)
+
+| Predictor | How it enters | Expected direction for `score` | Expected direction for `pass_no_p1` | Why I expect it to matter |
+|---|---|---|---|---|
+| `prev_score` | Number (points) | Positive | Positive | A restaurant's kitchen, staff and habits change slowly between routine inspections, so a restaurant that scored higher last time is expected to score higher and pass more often this time. |
+| `prev_pass_no_p1` | 0/1 (1 = no Priority 1 violation last time) | Positive | Positive | A restaurant that avoided a Priority 1 violation at its last inspection is expected to be more likely to avoid one again, and to score higher, because the practices behind serious violations tend to persist. |
+| `risk_level` | Category (1, 2, 3); Level 1 is the comparison group | Higher for Levels 2 and 3 than for Level 1 | Higher for Levels 2 and 3 than for Level 1 | The city puts full-service restaurants with the most food handling in Level 1 and very limited handling in Level 3 (data dictionary), and more handling gives more chances for violations, so scores and pass chances are expected to rise from Level 1 to Level 3. |
+| `month` | Category (1 to 12); January is the comparison group | Small; if any, slightly lower in the summer months | Small; if any, slightly lower in the summer months | Busier summer trade and hot weather make cold-holding and temperature control harder, so summer inspections may score a little lower, but the 2026 evidence (r = -0.018 with score, -0.021 with pass, 1,242 rows) suggests the effect will be close to zero. |
+| `ward` | Category (13 wards); the comparison ward is to be set when fitting | Differs by ward, with no single direction (wards have no order) | Differs by ward, with no single direction | Wards differ in the kind and density of restaurants they contain (for example, busy commercial and nightlife areas against residential ones), so average scores and pass chances are expected to differ between wards. |
+
+## Left out by the analyst's choice
+
+- **`neighborhood`:** it overlaps almost completely with `ward` (Cramer's V = 0.958, 1,242 rows), and only 17 of its 83 groups have 20 or more training rows.
+- **Not known when the inspection is scheduled, or another version of a target:** `n_violations`, `n_priority1`, `n_priority2`, `n_priority3`, `same_day_pair`, `score_mismatch` and `low_inspection_id` (see `output/tables/predictor_candidates_excluded.csv`).
+
+## Decisions still needed before fitting
+
+1. **The 155 training rows with no previous inspection.** `prev_score` and `prev_pass_no_p1` are missing for these rows. CLAUDE.md says models use all rows and missing values are not filled in without approval, so how these rows are handled is the analyst's decision.
+2. **The 21 training rows with no ward.** These are the same 21 rows that have no neighborhood. They could be kept as their own group or handled another way; this is the analyst's decision.
+3. **Statement 2's wording.** It lists neighborhood among the information known beforehand. That stays true, but the models will not use neighborhood. The analyst may want the statement to say so.
