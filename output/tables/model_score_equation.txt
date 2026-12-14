@@ -1,0 +1,33 @@
+Fitted equation, regression model (scripts/12_model_score.R)
+Rows used: 1087 of 1087 (data/processed/model_training_2026.rds)
+[x = k] is 1 when the inspection is in that group and 0 otherwise.
+Comparison groups (all indicators 0): risk_level 1, month 1 (January), Ward 1.
+
+predicted score = 60.1961
+     + 0.3864 x prev_score
+     + 0.0462 x prev_pass_no_p1
+     + 2.0955 x [risk_level = 2]
+     + 2.5934 x [risk_level = 3]
+     - 1.8458 x [month = 2]
+     - 1.2902 x [month = 3]
+     - 1.5321 x [month = 4]
+     - 1.1589 x [month = 5]
+     - 0.1184 x [month = 6]
+     - 1.9091 x [month = 7]
+     - 1.4840 x [month = 8]
+     - 0.2593 x [month = 9]
+     - 1.5115 x [month = 10]
+     - 1.2575 x [month = 11]
+     - 2.6735 x [ward = 2]
+     - 1.4471 x [ward = 3]
+     - 7.4317 x [ward = 4]
+     - 0.3879 x [ward = 5]
+     - 1.7282 x [ward = 6]
+     - 1.4329 x [ward = 7]
+     - 1.4477 x [ward = 8]
+     - 1.1286 x [ward = 9]
+     - 1.3928 x [ward = 10]
+     - 2.0972 x [ward = 11]
+     - 0.6117 x [ward = 12]
+     - 1.2404 x [ward = 13]
+     - 0.6618 x [ward = (no ward)]

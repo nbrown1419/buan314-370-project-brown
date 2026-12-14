@@ -1,0 +1,29 @@
+"term","label","estimate","std_error","t_value","p_value","rows_in_group"
+"(Intercept)","Intercept (Level 1, January, Ward 1, prev_score = 0, prev_pass_no_p1 = 0)",60.1961,3.207,18.77,4.42e-68,
+"prev_score","prev_score (per point)",0.3864,0.0336,11.495,6.66e-29,
+"prev_pass_no_p1","prev_pass_no_p1 = 1",0.0462,0.4553,0.102,0.919,
+"risk_level2","risk_level = 2 (vs Level 1)",2.0955,0.4862,4.31,1.78e-05,167
+"risk_level3","risk_level = 3 (vs Level 1)",2.5934,1.1852,2.188,0.0289,24
+"month2","month = 2 (vs January)",-1.8458,0.8498,-2.172,0.0301,96
+"month3","month = 3 (vs January)",-1.2902,0.8351,-1.545,0.123,102
+"month4","month = 4 (vs January)",-1.5321,0.8486,-1.805,0.0713,98
+"month5","month = 5 (vs January)",-1.1589,0.95,-1.22,0.223,65
+"month6","month = 6 (vs January)",-0.1184,0.8341,-0.142,0.887,105
+"month7","month = 7 (vs January)",-1.9091,0.8025,-2.379,0.0175,127
+"month8","month = 8 (vs January)",-1.484,0.835,-1.777,0.0758,104
+"month9","month = 9 (vs January)",-0.2593,0.821,-0.316,0.752,114
+"month10","month = 10 (vs January)",-1.5115,0.8041,-1.88,0.0604,126
+"month11","month = 11 (vs January)",-1.2575,0.9407,-1.337,0.182,65
+"ward2","ward = 2 (vs Ward 1)",-2.6735,0.918,-2.912,0.00366,85
+"ward3","ward = 3 (vs Ward 1)",-1.4471,0.8047,-1.798,0.0724,166
+"ward4","ward = 4 (vs Ward 1)",-7.4317,1.4066,-5.283,1.54e-07,22
+"ward5","ward = 5 (vs Ward 1)",-0.3879,1.1634,-0.333,0.739,36
+"ward6","ward = 6 (vs Ward 1)",-1.7282,0.9562,-1.807,0.071,71
+"ward7","ward = 7 (vs Ward 1)",-1.4329,0.7774,-1.843,0.0656,214
+"ward8","ward = 8 (vs Ward 1)",-1.4477,0.9908,-1.461,0.144,62
+"ward9","ward = 9 (vs Ward 1)",-1.1286,0.9377,-1.204,0.229,77
+"ward10","ward = 10 (vs Ward 1)",-1.3928,0.8571,-1.625,0.104,120
+"ward11","ward = 11 (vs Ward 1)",-2.0972,1.079,-1.944,0.0522,46
+"ward12","ward = 12 (vs Ward 1)",-0.6117,1.002,-0.61,0.542,61
+"ward13","ward = 13 (vs Ward 1)",-1.2404,1.1631,-1.066,0.286,36
+"ward(no ward)","ward = (no ward) (vs Ward 1)",-0.6618,1.4687,-0.451,0.652,19
