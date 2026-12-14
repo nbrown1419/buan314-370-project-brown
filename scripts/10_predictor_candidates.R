@@ -22,6 +22,13 @@
 #         output/tables/predictor_candidates_group_means.csv
 #         output/tables/predictor_candidates_pairs.csv
 #         output/tables/predictor_candidates_excluded.csv
+#         output/tables/corr_matrix_training_2026.csv
+#         output/tables/corr_rows_used_training_2026.csv
+#
+# Two correlation matrices exist. output/tables/corr_matrix.csv (06_explore.R)
+# is an exploration result on all 4,663 inspections, 2023-2026. The one
+# written here uses only the 1,242 training rows (2026) named in Statement 2,
+# and is the one that belongs with the models.
 
 suppressPackageStartupMessages(library(dplyr))
 
@@ -158,6 +165,22 @@ excluded <- tibble::tribble(
 write.csv(excluded, file.path("output", "tables", "predictor_candidates_excluded.csv"),
           row.names = FALSE, na = "")
 
+# ---- correlation matrix on the training rows ---------------------------------------
+# The two targets and the candidates that can be written as numbers:
+# prev_pass_no_p1 (0/1), risk_level as 1-3 (ordered) and month as 1-12.
+# neighborhood and ward are categories with no order, so they cannot enter a
+# Pearson matrix; their evidence is the eta and Cramer's V values above.
+# Pairwise: pairs with prev_score or prev_pass_no_p1 use the 1,087 rows that
+# have a previous inspection; the rows behind each pair are saved alongside.
+cm_vars <- c("score", "pass_no_p1", "prev_score", "prev_pass_no_p1", "risk_level", "month")
+cm <- sapply(cm_vars, function(v) as.numeric(as.character(train[[v]])))
+r_train <- cor(cm, use = "pairwise.complete.obs")
+n_train_mat <- crossprod(!is.na(cm))
+write.csv(data.frame(variable = cm_vars, round(r_train, 3), check.names = FALSE),
+          file.path("output", "tables", "corr_matrix_training_2026.csv"), row.names = FALSE)
+write.csv(data.frame(variable = cm_vars, n_train_mat, check.names = FALSE),
+          file.path("output", "tables", "corr_rows_used_training_2026.csv"), row.names = FALSE)
+
 cat("Training rows (2026):", n_train, "; with a previous inspection:",
     sum(!is.na(train$prev_score)), "; neighborhood missing:", sum(is.na(train$neighborhood)),
     "; ward missing:", sum(is.na(train$ward)), "\n\n")
@@ -166,3 +189,5 @@ print(as.data.frame(select(evidence, target, candidate, measure, value, rows, pe
                            lowest_n, gap)), row.names = FALSE)
 cat("\n"); print(as.data.frame(pairs), row.names = FALSE)
 cat("\n"); print(as.data.frame(excluded), row.names = FALSE)
+cat("\nCorrelation matrix, training rows (2026):\n"); print(round(r_train, 3))
+cat("\nRows used for each pair:\n"); print(n_train_mat)
