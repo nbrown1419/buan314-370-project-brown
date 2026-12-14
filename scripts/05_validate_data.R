@@ -124,7 +124,10 @@ for (nm in cat_vars) {
 }
 
 # ---- Test 5: the row accounting in the wrangling log adds up ----
-log_rows <- grep("^\\| [0-9]+ \\|", log_lines, value = TRUE)
+# Only the cleaning table at the top (03_clean_data.R) is checked here; the
+# model-file section below it (11_model_data.R) starts from the processed file.
+log_main <- log_lines[seq_len(min(c(grep("^## ", log_lines), length(log_lines) + 1)) - 1)]
+log_rows <- grep("^\\| [0-9]+ \\|", log_main, value = TRUE)
 wl <- do.call(rbind, lapply(log_rows, function(r) {
   c <- split_row(r); k <- length(c)
   data.frame(step = as.integer(c[1]), before = as.numeric(gsub(",", "", c[k - 1])), after = as.numeric(gsub(",", "", c[k])))

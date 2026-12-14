@@ -25,3 +25,12 @@ _Written by `scripts/03_clean_data.R`. One row per step of the approved cleaning
 | 19 | `scripts/03_clean_data.R` | Added `prev_score` and `prev_pass_no_p1` from the same restaurant's most recent routine inspection on an earlier date (for 2026 rows, from 2023-2025 only); missing when there is none. | Drivers known before the inspection, for S2. | 4,663 | 4,663 |
 | 20 | `scripts/03_clean_data.R` | Kept all years 2023-2026 in one file with the `year` column. | S2 filters to 2026 at the modeling step. | 4,663 | 4,663 |
 | 21 | `scripts/03_clean_data.R` | Kept only the 21 columns the statements use; dropped 23: `x`, `y`, `objectid`, `facility_category`, `business_name`, `full_address`, `addr_num`, `addr_num_suffix`, `street_name`, `street_type`, `post_dir`, `unit`, `city`, `state`, `county`, `zip_code`, `inspection_type`, `inspection_result`, `apn`, `latitude`, `longitude`, `x_webmercator`, `y_webmercator`. | Analyst's decision. | 4,663 | 4,663 |
+
+## Model training file (`scripts/11_model_data.R`)
+
+_Written by `scripts/11_model_data.R`. Starts from the processed file (`data/processed/restaurant_inspections.rds`) and writes `data/processed/model_training_2026.rds`; the processed file itself is unchanged._
+
+| Step | Script | What changed | Why | Rows before | Rows after |
+|---|---|---|---|---|---|
+| 22 | `scripts/11_model_data.R` | Kept the 2026 inspections only (removed 3,421 from 2023-2025). | Statement 2 names 2026 as the training history; earlier years only supply each restaurant's previous result (step 19). | 4,663 | 1,242 |
+| 23 | `scripts/11_model_data.R` | Dropped the 155 inspections with no previous routine inspection (`prev_score` and `prev_pass_no_p1` missing). | Analyst's decision, 2026-12-13: both are model predictors (documentation/model_plan.md). | 1,242 | 1,087 |

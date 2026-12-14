@@ -13,7 +13,8 @@ scripts <- c(
   "scripts/07_figure_style.R",
   "scripts/08_figures.R",
   "scripts/09_report_data.R",
-  "scripts/10_predictor_candidates.R"
+  "scripts/10_predictor_candidates.R",
+  "scripts/11_model_data.R"
 )
 
 for (s in scripts) {
