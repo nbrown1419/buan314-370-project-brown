@@ -7,7 +7,7 @@
 #   data/processed/restaurant_inspections.rds
 #   documentation/codebook.md
 #   documentation/wrangling_log.md
-#   data/raw/Food_Inspections.csv (to count raw rows)
+#   data/raw/Food_Inspections.csv, or the shareable copy when it is missing (to count raw rows)
 #
 # Allowed values are read from the codebook's "Allowed values" and "Missing"
 # columns, so the tests follow the codebook. A missing value (NA) is accepted
@@ -19,6 +19,7 @@ suppressPackageStartupMessages({
   library(readr)
   library(dplyr)
 })
+source(file.path("scripts", "data_input.R"))
 
 dat <- readRDS(file.path("data", "processed", "restaurant_inspections.rds"))
 cb_lines  <- readLines(file.path("documentation", "codebook.md"), warn = FALSE)
@@ -132,7 +133,7 @@ wl <- do.call(rbind, lapply(log_rows, function(r) {
   c <- split_row(r); k <- length(c)
   data.frame(step = as.integer(c[1]), before = as.numeric(gsub(",", "", c[k - 1])), after = as.numeric(gsub(",", "", c[k])))
 }))
-raw_rows <- nrow(read_csv(file.path("data", "raw", "Food_Inspections.csv"),
+raw_rows <- nrow(read_csv(data_input()$path,   # raw file, or the shareable copy (same rows)
                           col_types = cols(.default = col_character()), progress = FALSE))
 chain_ok  <- all(wl$step == seq_len(nrow(wl))) && all(head(wl$after, -1) == tail(wl$before, -1))
 start_ok  <- wl$before[1] == raw_rows

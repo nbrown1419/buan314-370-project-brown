@@ -3,6 +3,15 @@
 # data/raw/ under their original names, then writes documentation/data_provenance.md
 # (addresses, date and time, size, SHA-256 checksum, rows and columns).
 #
+# It also makes the shareable copy of the data file (approved by the analyst on
+# 2026-12-14): data/processed/Food_Inspections_no_comments.csv.gz holds every row and
+# every column of data/raw/Food_Inspections.csv except InspectorComments, in the same
+# order, and its record (..._record.csv) holds the source file's checksum and the
+# count of InspectorComments values. The copy is made once and never overwritten;
+# the script stops if the raw file no longer matches the one the copy was made from.
+# When data/raw/Food_Inspections.csv is missing but the shareable copy is present
+# (a fresh copy of the repository), nothing is downloaded and the copy is used.
+#
 # Rules this script follows:
 #   - A file in data/raw/ is never edited or overwritten.
 #   - If a file is already in data/raw/ with the checksum recorded in
@@ -18,6 +27,7 @@ suppressPackageStartupMessages({
   library(jsonlite)
   library(readr)
 })
+source(file.path("scripts", "data_input.R"))
 
 raw_dir         <- file.path("data", "raw")
 provenance_path <- file.path("documentation", "data_provenance.md")
@@ -90,6 +100,14 @@ for (s in sources) {
   dest <- file.path(raw_dir, s$file)
   rec  <- recorded[[s$file]]
 
+  if (!file.exists(dest) && s$file == "Food_Inspections.csv" && file.exists(shared_data_path)) {
+    message(s$file, ": not on this computer; the shareable copy without InspectorComments ",
+            "is used instead and nothing is downloaded.")
+    if (is.null(rec)) rec <- list(downloaded = "not recorded", bytes = "not recorded", sha256 = "not recorded")
+    files[[s$file]] <- c(s, rec, status = "not on this computer; shareable copy used")
+    next
+  }
+
   if (file.exists(dest)) {
     if (!is.null(rec) && identical(sha256(dest), rec$sha256)) {
       message(s$file, ": already in data/raw/ with the recorded checksum; not downloaded again.")
@@ -113,8 +131,44 @@ for (s in sources) {
                        status = "downloaded")
 }
 
+# ---- Shareable copy without InspectorComments (made once, never overwritten) ----
+if (file.exists(raw_data_path)) {
+  raw_sha <- sha256(raw_data_path)
+  rec_sh  <- read_shared_record()
+  if (file.exists(shared_data_path) && !is.null(rec_sh)) {
+    if (!identical(rec_sh$source_sha256, raw_sha)) {
+      stop("data/raw/Food_Inspections.csv is not the file the shareable copy was made from. ",
+           "The shareable copy is never overwritten, so the script stops here.", call. = FALSE)
+    }
+    message("Shareable copy: already made from this file; not written again.")
+  } else {
+    full <- read_csv(raw_data_path, col_types = cols(.default = col_character()),
+                     progress = FALSE, show_col_types = FALSE)
+    n_comments <- sum(!is.na(full$InspectorComments))
+    full$InspectorComments <- NULL
+    write_csv(full, shared_data_path, na = "")
+    back <- read_csv(shared_data_path, col_types = cols(.default = col_character()),
+                     progress = FALSE, show_col_types = FALSE)
+    if (!identical(as.data.frame(back), as.data.frame(full))) {
+      unlink(shared_data_path)
+      stop("The shareable copy does not read back identical to the raw file without ",
+           "InspectorComments; it was deleted.", call. = FALSE)
+    }
+    write.csv(data.frame(
+      item  = c("source_file", "source_sha256", "rows", "columns", "inspector_comments_values",
+                "shared_file", "shared_sha256", "shared_bytes", "made"),
+      value = c("data/raw/Food_Inspections.csv", raw_sha, nrow(full), ncol(full), n_comments,
+                shared_data_path, sha256(shared_data_path), file.size(shared_data_path), now_text())),
+      shared_record, row.names = FALSE)
+    message("Shareable copy: wrote ", shared_data_path, " (", commas(nrow(full)), " rows, ",
+            ncol(full), " columns; reads back identical) and its record.")
+  }
+}
+shared_rec <- read_shared_record()
+
 # ---- Rows and columns of the data file (read only; nothing is changed) ----
-data_path <- file.path(raw_dir, "Food_Inspections.csv")
+input     <- data_input()
+data_path <- input$path
 dat <- read_csv(data_path, col_types = cols(.default = col_character()),
                 progress = FALSE, show_col_types = FALSE)
 n_rows <- nrow(dat)
@@ -178,20 +232,39 @@ lines <- c(
                                     f$file, f$downloaded, f$bytes, f$sha256, f$status),
          character(1)),
   "",
+  "## Shareable copy of the data file (on GitHub)",
+  "",
+  "`data/raw/Food_Inspections.csv` is kept off GitHub because its `InspectorComments` column holds staff names and contact details. This copy has every other column and every row, in the same order, so the scripts reproduce the results from it when the raw file is not on the computer. It was made by this script and is never overwritten.",
+  "",
+  "| Item | Value |",
+  "|---|---|",
+  if (is.null(shared_rec)) "| Shareable copy | not made |" else c(
+    sprintf("| File | `%s` |", shared_rec$shared_file),
+    sprintf("| Made from | `%s` (SHA-256 `%s`) |", shared_rec$source_file, shared_rec$source_sha256),
+    sprintf("| Made (date and time) | %s |", shared_rec$made),
+    sprintf("| Rows | %s |", commas(as.numeric(shared_rec$rows))),
+    sprintf("| Columns | %s (all except `InspectorComments`) |", shared_rec$columns),
+    sprintf("| `InspectorComments` values left out (counted in the source file) | %s |",
+            commas(as.numeric(shared_rec$inspector_comments_values))),
+    sprintf("| Size (bytes, compressed) | %s |", commas(as.numeric(shared_rec$shared_bytes))),
+    sprintf("| SHA-256 checksum | `%s` |", shared_rec$shared_sha256)),
+  "",
+  sprintf("File read for the counts below: `%s`.", input$label),
+  "",
   "## Shape of the data file",
   "",
   "| Item | Value | Where it comes from | Checked |",
   "|---|---|---|---|",
-  sprintf("| Rows in `Food_Inspections.csv` (not counting the header) | %s | `data/raw/Food_Inspections.csv` | %s |",
-          commas(n_rows), checked_at),
-  sprintf("| Columns in `Food_Inspections.csv` | %s | `data/raw/Food_Inspections.csv` | %s |",
-          commas(n_cols), checked_at),
+  sprintf("| Rows in `Food_Inspections.csv` (not counting the header) | %s | `%s` | %s |",
+          commas(n_rows), input$label, checked_at),
+  sprintf("| Columns in `Food_Inspections.csv` | %s | `%s` | %s |",
+          commas(n_cols), input$label, checked_at),
   sprintf("| Record count reported by the publisher's data service | %s | %s | %s |",
           ifelse(is.na(publisher_count), "not available", commas(publisher_count)), count_url, checked_at),
   "",
   "## Row structure of the data file (checked by this script)",
   "",
-  "| Check on `data/raw/Food_Inspections.csv` | Count |",
+  sprintf("| Check on `%s` | Count |", input$label),
   "|---|---|",
   sprintf("| Rows | %s |", commas(n_rows)),
   sprintf("| Rows with `ViolationIDNumber` = -1 | %s |", commas(n_no_viol)),

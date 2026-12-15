@@ -14,8 +14,10 @@ suppressPackageStartupMessages({
   library(dplyr)
   library(lubridate)
 })
+source(file.path("scripts", "data_input.R"))
 
-raw_path   <- file.path("data", "raw", "Food_Inspections.csv")
+input      <- data_input()   # raw file if present, otherwise the shareable copy (see data_input.R)
+raw_path   <- input$path
 audit_path <- file.path("documentation", "data_audit.md")
 run_at     <- format(Sys.time(), "%Y-%m-%d %H:%M:%S %Z", tz = "America/Chicago")
 
@@ -302,8 +304,10 @@ lines <- c(
   "",
   sprintf("_Written by `scripts/02_audit_raw_data.R` on %s. Report only: nothing was fixed, dropped or saved. Rerun the script rather than editing by hand._", run_at),
   "",
-  sprintf("File: `data/raw/Food_Inspections.csv`, %s rows, %s columns. Intended unit: one routine inspection of one Minneapolis restaurant (`FacilityCategory` = \"RESTAURANT\", `InspectionType` = \"Routine\"), identified by `InspectionIDNumber`: %s such inspections on %s rows.",
-          commas(n), ncol(typed), commas(unit_insp), commas(sum(unit))),
+  if (input$shared) "**File read: the shareable copy without `InspectorComments`** (`data/raw/Food_Inspections.csv` is not on this computer). It has the same rows as the raw file, so every count below except those about `InspectorComments` is the same; `InspectorComments` is not in it and is not profiled." else NULL,
+  if (input$shared) "" else NULL,
+  sprintf("File: `%s`, %s rows, %s columns. Intended unit: one routine inspection of one Minneapolis restaurant (`FacilityCategory` = \"RESTAURANT\", `InspectionType` = \"Routine\"), identified by `InspectionIDNumber`: %s such inspections on %s rows.",
+          input$label, commas(n), ncol(typed), commas(unit_insp), commas(sum(unit))),
   "",
   "`file_row` in the examples is the line number when the CSV is opened in a spreadsheet (line 1 is the header). `InspectorComments` is never shown.",
   "",

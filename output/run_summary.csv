@@ -4,9 +4,9 @@
 3,"scripts/03_clean_data.R",3.7,"finished",3
 4,"scripts/04_write_codebook.R",0.5,"finished",1
 5,"scripts/05_validate_data.R",0.7,"finished",0
-6,"scripts/06_explore.R",1.1,"finished",16
+6,"scripts/06_explore.R",1,"finished",16
 7,"scripts/07_figure_style.R",0.9,"finished",4
-8,"scripts/08_figures.R",5.5,"finished",41
+8,"scripts/08_figures.R",5.4,"finished",41
 9,"scripts/09_report_data.R",1.3,"finished",1
 10,"scripts/10_predictor_candidates.R",0.5,"finished",6
 11,"scripts/11_model_data.R",0.4,"finished",3

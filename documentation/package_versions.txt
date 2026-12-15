@@ -1,9 +1,9 @@
 Package versions used by this project
-Written by scripts/15_record_versions.R on 2026-12-14 20:40 PST.
+Written by scripts/15_record_versions.R on 2026-12-14 20:57 PST.
 Machine-readable copy: renv.lock (project root).
 
 R 4.6.1 (R version 4.6.1 (2026-06-24)), aarch64-apple-darwin23
-Packages that come with R and are used by the scripts: grDevices, tools (their version is R's version).
+Packages that come with R and are used by the scripts: grDevices, stats, tools, utils (their version is R's version).
 
 Loaded by the scripts (9), all from CRAN:
   curl           8.0.0

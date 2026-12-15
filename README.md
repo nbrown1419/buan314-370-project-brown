@@ -36,16 +36,11 @@ The proposal and its viability scorecard are in [documentation/proposal.md](docu
   - The publisher's data dictionary, `Bulk-data-field-descriptions.pdf`.
 
   The full record of both files is in [documentation/data_provenance.md](documentation/data_provenance.md).
-- **How to obtain it:** `scripts/01_download_data.R` downloads both files from the public addresses. No sign-in or key is needed.
-  - **The data CSV is not on GitHub.** Its `InspectorComments` column contains staff first names and contact details. The data dictionary *is* in the repository.
+- **How to obtain it: it is included.** The raw file cannot go on GitHub, because its `InspectorComments` column holds staff first names and contact details. The repository instead holds a **shareable copy** of the 2 December 2026 file, `data/processed/Food_Inspections_no_comments.csv.gz` (2.7 MB compressed). It has every row and every other column, in the same order, with only `InspectorComments` left out, and the scripts never use that column (the cleaning drops it at step 1). Its record, `data/processed/Food_Inspections_no_comments_record.csv`, holds its checksum, the checksum of the file it was made from, and the count of comment values left out. The data dictionary is in the repository too.
 
-> **Important for exact reproduction:** the city updates this file. It covers "the current year and 3 previous years", and its record count was 46,296 on 6 December 2026 and 48,271 on 14 December 2026. A fresh download will therefore not match the 2 December file. `scripts/03_clean_data.R` checks every cleaning step against the counts in the approved cleaning plan, so with a different file it **stops by design** and writes nothing. To reproduce these results exactly, place the 2 December 2026 copy of `Food_Inspections.csv` (checksum above) in `data/raw/` before running. The master script then uses that copy and downloads nothing.
+> **How the scripts use it:** when `data/raw/Food_Inspections.csv` is not on the computer (as in a fresh download of this repository), the scripts read the shareable copy, check its checksum against the record, and download nothing. The results are the same as from the raw file: a fresh copy of this repository was run this way and its processed data, tables and figures matched the author's. Only two documentation files read differently: `data_audit.md` notes that it profiled the shareable copy and has no `InspectorComments` row, and `data_provenance.md` records which file was read.
 >
-> **Getting the 2 December 2026 file.**
-> - **It is not publicly available.** It is not in this repository, because its `InspectorComments` column holds staff names and contact details. The city's portal serves only the current version.
-> - **The author keeps the copy used for this project.** A reader who needs it to reproduce the results exactly should ask the author.
-> - **Check the copy you receive.** Its SHA-256 checksum must be `12dad09203ffafe9bb472b23c40a561b214ec880dc420e1bba512081490a8200`. You can check it in R with `digest::digest(file = "data/raw/Food_Inspections.csv", algo = "sha256")`.
-> - **Without it, the scripts still run up to the cleaning step.** With a newer download, `01_download_data.R` and `02_audit_raw_data.R` run and record and profile the new file, and `03_clean_data.R` then stops with a message naming the first count that differs.
+> **Why not download the file again?** The city updates it. It covers "the current year and 3 previous years", and its record count was 46,296 on 6 December 2026 and 48,271 on 14 December 2026. A new download therefore does not match the 2 December file, and `scripts/03_clean_data.R` checks every cleaning step against the counts in the approved cleaning plan, so with a different file it **stops by design** and writes nothing. The download in `01_download_data.R` runs only when neither the raw file nor the shareable copy is present.
 
 ## Software needed
 
@@ -67,7 +62,7 @@ You need only R and RStudio installed.
 2. **Open the project.** Double-click `BUAN-314 Final Project.Rproj`. It opens in RStudio with the right working folder.
 3. **Install the packages (once).** In the RStudio Console, run:
    `install.packages(c("curl", "digest", "jsonlite", "readr", "dplyr", "lubridate", "ggplot2", "tidyr", "tibble"))`
-4. **Run the master script.** In the Console, run `source("scripts/00_run_all.R")`. It runs every numbered script in order, each in a fresh R session, and prints each step's time and the number of files it wrote. If something is missing, it stops with a message saying what (for example, a package to install). For exact results, see the data note above.
+4. **Run the master script.** In the Console, run `source("scripts/00_run_all.R")`. It runs every numbered script in order, each in a fresh R session, and prints each step's time and the number of files it wrote. If something is missing, it stops with a message saying what (for example, a package to install). The data are included, so no download is needed.
 5. **Check the results.** The figures are in `output/figures/` and the tables in `output/tables/`. `output/run_summary.csv` lists each step with its time and status, and `output/run_files.csv` lists every file each step wrote.
 
 **Expected run time:** about 25 seconds on a 2026 Mac laptop when the raw files are already in `data/raw/` (24.6 seconds for the 15 scripts on 14 December 2026). If the 30 MB data file has to be downloaded, add the download time.
@@ -81,8 +76,8 @@ You need only R and RStudio installed.
 | `renv.lock` | R and package versions, in the form `renv::restore()` reads (plain-text copy: `documentation/package_versions.txt`) |
 | `CLAUDE.md` | Standing rules the AI assistant (Claude Code) read at the start of every session |
 | `data/raw/` | Files exactly as downloaded; read-only, never edited. The data CSV is kept off GitHub |
-| `data/processed/` | Analysis-ready files written by the scripts: `restaurant_inspections` (4,663 routine restaurant inspections) and `model_training_2026` (the 1,087 rows the models use), each as `.rds` and `.csv` |
-| `scripts/` | The numbered R scripts, run in order by `00_run_all.R`, plus `figure_style.R` (the shared figure style) |
+| `data/processed/` | The shareable copy of the raw data without `InspectorComments` (`Food_Inspections_no_comments.csv.gz` and its record), and analysis-ready files written by the scripts: `restaurant_inspections` (4,663 routine restaurant inspections) and `model_training_2026` (the 1,087 rows the models use), each as `.rds` and `.csv` |
+| `scripts/` | The numbered R scripts, run in order by `00_run_all.R`, plus `figure_style.R` (the shared figure style) and `data_input.R` (chooses the raw file or the shareable copy) |
 | `documentation/` | Proposal, data provenance, data audit, cleaning plan, wrangling log, codebook, exploration plan, interactive-report plan, model plan, prompt log, postmortem |
 | `output/tables/` | Every summary table, model estimate and prediction (CSV, plus a few `.txt` and `.md`) |
 | `output/figures/` | Every figure (PNG and PDF), used in the static report and the slides |
@@ -99,11 +94,11 @@ Built from each script's own header and checked against the files each step wrot
 | Script | What it does | Reads | Writes |
 |---|---|---|---|
 | `00_run_all.R` | Runs scripts 01 to 15 in order, each in a fresh R session. Reports each step's time and files, stops at the first failure, and checks that `data/raw/` is unchanged | the scripts | `output/run_summary.csv`, `output/run_files.csv`, `output/session_info.txt` |
-| `01_download_data.R` | Downloads the data file and the data dictionary if they are not already in `data/raw/`, and records addresses, times, sizes, checksums and the file's shape. Never overwrites a raw file | the public addresses; `data/raw/` | `data/raw/` (only missing files), `documentation/data_provenance.md` |
-| `02_audit_raw_data.R` | Profiles every raw column and lists data problems with counts. Report only; prints none of the comment text | `data/raw/Food_Inspections.csv` | `documentation/data_audit.md` |
-| `03_clean_data.R` | Applies the approved cleaning plan step by step and checks each step's count against the plan. Writes nothing if any count differs | `data/raw/Food_Inspections.csv` | `data/processed/restaurant_inspections.rds` / `.csv`, `documentation/wrangling_log.md` |
+| `01_download_data.R` | Makes the shareable copy without `InspectorComments` from the raw file (once; never overwritten), or uses that copy when the raw file is missing. Downloads a file only when neither is present. Records addresses, times, sizes, checksums and the file's shape. Never overwrites a raw file | `data/raw/`, or the shareable copy; the public addresses only if needed | `data/processed/Food_Inspections_no_comments.csv.gz` and its record (only if missing), `data/raw/` (only missing files), `documentation/data_provenance.md` |
+| `02_audit_raw_data.R` | Profiles every raw column and lists data problems with counts. Report only; prints none of the comment text | `data/raw/Food_Inspections.csv`, or the shareable copy | `documentation/data_audit.md` |
+| `03_clean_data.R` | Applies the approved cleaning plan step by step and checks each step's count against the plan. Writes nothing if any count differs | `data/raw/Food_Inspections.csv`, or the shareable copy | `data/processed/restaurant_inspections.rds` / `.csv`, `documentation/wrangling_log.md` |
 | `04_write_codebook.R` | Writes one codebook row per variable, with definitions from the data dictionary or UNDOCUMENTED, and checks allowed values | `data/processed/restaurant_inspections.rds` | `documentation/codebook.md` |
-| `05_validate_data.R` | Tests the processed data against the codebook and the wrangling log, and stops if any test fails | processed data, codebook, wrangling log, raw CSV (row count) | nothing |
+| `05_validate_data.R` | Tests the processed data against the codebook and the wrangling log, and stops if any test fails | processed data, codebook, wrangling log, raw CSV or shareable copy (row count) | nothing |
 | `06_explore.R` | One summary table per exploration sub-question, plus the correlation matrix of every numeric variable and its heat map | processed data, codebook | `output/tables/q01`–`q10*.csv`, `corr_*.csv`, `exploration_tables.md`; `output/figures/corr_heatmap.png` |
 | `07_figure_style.R` | Checks the project colors for color-vision deficiency and exports them for the HTML report | `scripts/figure_style.R` | `output/tables/figure_palette*.csv`, `docs/figure_colors.css`, `output/figures/style_sample.png` |
 | `08_figures.R` | Figures 1 to 10, one per sub-question, with the table behind each | processed data, codebook | `output/figures/fig01`–`fig10` (PNG and PDF), `output/tables/fig01`–`fig10*.csv` |
@@ -115,6 +110,7 @@ Built from each script's own header and checked against the files each step wrot
 | `14_case_predictions.R` | Predictions from both models for the three decision-maker cases, with checks against the data range | `model_training_2026.rds`, the saved estimates | `output/tables/model_case_predictions.csv`, `model_case_worked_example.csv` |
 | `15_record_versions.R` | Finds every package the scripts load by reading them, and records the R version and the version of each package and of the packages they need. Stops if a loaded package is missing from the record | `scripts/*.R`, the installed packages | `renv.lock`, `documentation/package_versions.txt` |
 | `figure_style.R` | Shared figure style and fixed category colors; loaded by the figure and model scripts. Not run on its own | nothing | nothing |
+| `data_input.R` | Chooses which data file scripts 01, 02, 03 and 05 read: the raw file if present, otherwise the shareable copy after checking its checksum. Not run on its own | `data/raw/`, the shareable copy and its record | nothing |
 
 ## AI-use statement
 

@@ -26,6 +26,14 @@ _Written by `scripts/03_clean_data.R`. One row per step of the approved cleaning
 | 20 | `scripts/03_clean_data.R` | Kept all years 2023-2026 in one file with the `year` column. | S2 filters to 2026 at the modeling step. | 4,663 | 4,663 |
 | 21 | `scripts/03_clean_data.R` | Kept only the 21 columns the statements use; dropped 23: `x`, `y`, `objectid`, `facility_category`, `business_name`, `full_address`, `addr_num`, `addr_num_suffix`, `street_name`, `street_type`, `post_dir`, `unit`, `city`, `state`, `county`, `zip_code`, `inspection_type`, `inspection_result`, `apn`, `latitude`, `longitude`, `x_webmercator`, `y_webmercator`. | Analyst's decision. | 4,663 | 4,663 |
 
+## Shareable copy of the raw file (`scripts/01_download_data.R`)
+
+_Made once from `data/raw/Food_Inspections.csv` and kept on GitHub so the project reproduces without the raw file. The raw file is unchanged. Details: `documentation/data_provenance.md`._
+
+| Step | Script | What changed | Why | Rows before | Rows after |
+|---|---|---|---|---|---|
+| 24 | `scripts/01_download_data.R` | Wrote `data/processed/Food_Inspections_no_comments.csv.gz`: every row and every column of the raw file except `InspectorComments` (41,432 values left out), same order; 38 to 37 columns. | Lets the repository reproduce the results by itself: the raw file cannot go on GitHub because `InspectorComments` holds staff names and contact details (analyst's decision, 2026-12-14). | 50,122 | 50,122 |
+
 ## Model training file (`scripts/11_model_data.R`)
 
 _Written by `scripts/11_model_data.R`. Starts from the processed file (`data/processed/restaurant_inspections.rds`) and writes `data/processed/model_training_2026.rds`; the processed file itself is unchanged._

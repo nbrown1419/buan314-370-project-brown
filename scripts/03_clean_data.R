@@ -18,8 +18,13 @@ suppressPackageStartupMessages({
   library(dplyr)
   library(lubridate)
 })
+source(file.path("scripts", "data_input.R"))
 
-raw_path <- file.path("data", "raw", "Food_Inspections.csv")
+# Reads data/raw/Food_Inspections.csv when it is here; otherwise the shareable copy,
+# which has the same rows in the same order and every column except InspectorComments
+# (see scripts/data_input.R). Every step from 2 on gives the same result either way.
+input    <- data_input()
+raw_path <- input$path
 out_rds  <- file.path("data", "processed", "restaurant_inspections.rds")
 out_csv  <- file.path("data", "processed", "restaurant_inspections.csv")
 log_path <- file.path("documentation", "wrangling_log.md")
@@ -78,12 +83,20 @@ check <- function(step, label, actual, predicted) {
 # ---- Read the raw file (all columns as text; types are set in step 16) ----
 dat <- read_csv(raw_path, col_types = cols(.default = col_character()), progress = FALSE)
 n_raw <- nrow(dat)
-message("Raw file: ", commas(n_raw), " rows, ", ncol(dat), " columns")
+message("Read ", input$label, ": ", commas(n_raw), " rows, ", ncol(dat), " columns")
 
 # Step 1: leave InspectorComments out
 before <- nrow(dat)
-check(1, "InspectorComments values left out", sum(!is.na(dat$InspectorComments)), expected$s1_values)
-dat$InspectorComments <- NULL
+if (input$shared) {
+  # The shareable copy has no InspectorComments column; its record holds the count
+  # measured in the 2 December 2026 file when the copy was made (checksum checked).
+  check(1, "InspectorComments values left out (from the shareable copy's record)",
+        as.numeric(input$record$inspector_comments_values), expected$s1_values)
+  check(1, "columns in the shareable copy", ncol(dat), 37)
+} else {
+  check(1, "InspectorComments values left out", sum(!is.na(dat$InspectorComments)), expected$s1_values)
+  dat$InspectorComments <- NULL
+}
 record(1, "Left out the `InspectorComments` column (41,432 values); 38 to 37 columns.",
        "Contains staff names and contact details (approved in CLAUDE.md).", before, nrow(dat))
 
@@ -303,6 +316,23 @@ writeLines(c(
   "| Step | Script | What changed | Why | Rows before | Rows after |",
   "|---|---|---|---|---|---|",
   sprintf("| %d | `%s` | %s | %s | %s | %s |", log_df$step, script, log_df$what, log_df$why,
-          commas(log_df$before), commas(log_df$after))
+          commas(log_df$before), commas(log_df$after)),
+  # The shareable copy is made by 01_download_data.R; this section is written here,
+  # from the copy's record, because this script rewrites the whole log file.
+  if (!is.null(input$record)) c(
+    "",
+    "## Shareable copy of the raw file (`scripts/01_download_data.R`)",
+    "",
+    "_Made once from `data/raw/Food_Inspections.csv` and kept on GitHub so the project reproduces without the raw file. The raw file is unchanged. Details: `documentation/data_provenance.md`._",
+    "",
+    "| Step | Script | What changed | Why | Rows before | Rows after |",
+    "|---|---|---|---|---|---|",
+    sprintf(paste0("| 24 | `scripts/01_download_data.R` | Wrote `%s`: every row and every column of the raw file except ",
+                   "`InspectorComments` (%s values left out), same order; %s to %s columns. | ",
+                   "Lets the repository reproduce the results by itself: the raw file cannot go on GitHub because ",
+                   "`InspectorComments` holds staff names and contact details (analyst's decision, 2026-12-14). | %s | %s |"),
+            input$record$shared_file, commas(as.numeric(input$record$inspector_comments_values)),
+            as.numeric(input$record$columns) + 1, input$record$columns,
+            commas(as.numeric(input$record$rows)), commas(as.numeric(input$record$rows))))
 ), log_path)
 message("Wrote ", out_rds, ", ", out_csv, " and ", log_path)

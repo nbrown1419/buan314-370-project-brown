@@ -20,13 +20,30 @@ _The sections down to the marker line are written by `scripts/01_download_data.R
 | `Food_Inspections.csv` | 2026-12-02 21:30:16 CST | 29,634,986 | `12dad09203ffafe9bb472b23c40a561b214ec880dc420e1bba512081490a8200` | kept (checksum matches) |
 | `Bulk-data-field-descriptions.pdf` | 2026-12-02 21:30:17 CST | 209,570 | `ba3f34c04082c70be365233bb2a333cd3941ba82cdd0989c7665f1b3075edc01` | kept (checksum matches) |
 
+## Shareable copy of the data file (on GitHub)
+
+`data/raw/Food_Inspections.csv` is kept off GitHub because its `InspectorComments` column holds staff names and contact details. This copy has every other column and every row, in the same order, so the scripts reproduce the results from it when the raw file is not on the computer. It was made by this script and is never overwritten.
+
+| Item | Value |
+|---|---|
+| File | `data/processed/Food_Inspections_no_comments.csv.gz` |
+| Made from | `data/raw/Food_Inspections.csv` (SHA-256 `12dad09203ffafe9bb472b23c40a561b214ec880dc420e1bba512081490a8200`) |
+| Made (date and time) | 2026-12-14 22:55:08 CST |
+| Rows | 50,122 |
+| Columns | 37 (all except `InspectorComments`) |
+| `InspectorComments` values left out (counted in the source file) | 41,432 |
+| Size (bytes, compressed) | 2,698,350 |
+| SHA-256 checksum | `4a2345243bcfd1c5ddcc557141bce6d2599dd13610f3ba4bd9d83f0204f7b3f2` |
+
+File read for the counts below: `data/raw/Food_Inspections.csv`.
+
 ## Shape of the data file
 
 | Item | Value | Where it comes from | Checked |
 |---|---|---|---|
-| Rows in `Food_Inspections.csv` (not counting the header) | 50,122 | `data/raw/Food_Inspections.csv` | 2026-12-14 22:40:17 CST |
-| Columns in `Food_Inspections.csv` | 38 | `data/raw/Food_Inspections.csv` | 2026-12-14 22:40:17 CST |
-| Record count reported by the publisher's data service | 48,271 | https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Food_Inspections/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json | 2026-12-14 22:40:17 CST |
+| Rows in `Food_Inspections.csv` (not counting the header) | 50,122 | `data/raw/Food_Inspections.csv` | 2026-12-14 22:57:12 CST |
+| Columns in `Food_Inspections.csv` | 38 | `data/raw/Food_Inspections.csv` | 2026-12-14 22:57:12 CST |
+| Record count reported by the publisher's data service | 48,271 | https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Food_Inspections/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json | 2026-12-14 22:57:12 CST |
 
 ## Row structure of the data file (checked by this script)
 

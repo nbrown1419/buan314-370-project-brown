@@ -70,3 +70,9 @@ id_ed25519*
 # contact details). scripts/01_download_data.R downloads it again on any computer.
 data/raw/Food_Inspections.csv
 data/raw/Food_Inspections_*.csv
+
+# ---- Shareable copy of the data (approved 2026-12-14) ----
+# Same rows as data/raw/Food_Inspections.csv with InspectorComments left out,
+# made by scripts/01_download_data.R. It is on GitHub so the project reproduces
+# by itself; the exception below overrides the "*.gz" rule above.
+!data/processed/Food_Inspections_no_comments.csv.gz
