@@ -118,7 +118,7 @@ Built from each script's own header and checked against the files each step wrot
 
 ## AI-use statement
 
-**[DRAFT: Nyla to review and confirm or rewrite.]** I used Claude Code (Anthropic's AI coding assistant) throughout this project.
+I used Claude Code (Anthropic's AI coding assistant) throughout this project.
 - **What Claude did:** it wrote and ran the R scripts, drafted the documentation files, and built the figures and the HTML report from my instructions.
 - **What I did:** I am the analyst and decision-maker. I wrote the problem statements, approved every cleaning step, chose the exploration questions, the chart forms and the model predictors, decided how missing values were handled, and decided the interpretation of the results. Claude drafted some of its wording, which I checked against the estimates and revised.
 - **How it is recorded:** the standing rules I gave the assistant are in `CLAUDE.md`, and every prompt I gave, with what came back and the files changed, is in [documentation/prompt_log.md](documentation/prompt_log.md).
