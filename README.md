@@ -40,6 +40,12 @@ The proposal and its viability scorecard are in [documentation/proposal.md](docu
   - **The data CSV is not on GitHub.** Its `InspectorComments` column contains staff first names and contact details. The data dictionary *is* in the repository.
 
 > **Important for exact reproduction:** the city updates this file. It covers "the current year and 3 previous years", and its record count was 46,296 on 6 December 2026 and 48,271 on 14 December 2026. A fresh download will therefore not match the 2 December file. `scripts/03_clean_data.R` checks every cleaning step against the counts in the approved cleaning plan, so with a different file it **stops by design** and writes nothing. To reproduce these results exactly, place the 2 December 2026 copy of `Food_Inspections.csv` (checksum above) in `data/raw/` before running. The master script then uses that copy and downloads nothing.
+>
+> **Getting the 2 December 2026 file.**
+> - **It is not publicly available.** It is not in this repository, because its `InspectorComments` column holds staff names and contact details. The city's portal serves only the current version.
+> - **The author keeps the copy used for this project.** A reader who needs it to reproduce the results exactly should ask the author.
+> - **Check the copy you receive.** Its SHA-256 checksum must be `12dad09203ffafe9bb472b23c40a561b214ec880dc420e1bba512081490a8200`. You can check it in R with `digest::digest(file = "data/raw/Food_Inspections.csv", algo = "sha256")`.
+> - **Without it, the scripts still run up to the cleaning step.** With a newer download, `01_download_data.R` and `02_audit_raw_data.R` run and record and profile the new file, and `03_clean_data.R` then stops with a message naming the first count that differs.
 
 ## Software needed
 
