@@ -57,6 +57,8 @@ The proposal and its viability scorecard are in [documentation/proposal.md](docu
 
 An internet connection is needed only if `data/raw/` is missing a file, and for one optional record-count check in step 1. The complete session information from the last full run is in [output/session_info.txt](output/session_info.txt).
 
+**Exact package versions:** the version of R and of every package the scripts load, plus the packages those need (44 in all), are recorded in [renv.lock](renv.lock), with a plain-text copy in [documentation/package_versions.txt](documentation/package_versions.txt). To reinstall those exact versions, run `install.packages("renv")` in R from the project folder, then `renv::restore(lockfile = "renv.lock", library = .libPaths()[1])`. renv then installs each listed version, fetching older ones from the CRAN archive. With a newer R than 4.6.1, it may need build tools to compile them (Xcode command-line tools on a Mac, Rtools on Windows).
+
 ## How to run everything
 
 You need only R and RStudio installed.
@@ -68,7 +70,7 @@ You need only R and RStudio installed.
 4. **Run the master script.** In the Console, run `source("scripts/00_run_all.R")`. It runs every numbered script in order, each in a fresh R session, and prints each step's time and the number of files it wrote. If something is missing, it stops with a message saying what (for example, a package to install). For exact results, see the data note above.
 5. **Check the results.** The figures are in `output/figures/` and the tables in `output/tables/`. `output/run_summary.csv` lists each step with its time and status, and `output/run_files.csv` lists every file each step wrote.
 
-**Expected run time:** about 25 seconds on a 2026 Mac laptop when the raw files are already in `data/raw/` (24.4 seconds for the 14 scripts on 14 December 2026). If the 30 MB data file has to be downloaded, add the download time.
+**Expected run time:** about 25 seconds on a 2026 Mac laptop when the raw files are already in `data/raw/` (24.6 seconds for the 15 scripts on 14 December 2026). If the 30 MB data file has to be downloaded, add the download time.
 
 ## Folder map
 
@@ -76,6 +78,7 @@ You need only R and RStudio installed.
 |---|---|
 | `README.md` | This file |
 | `BUAN-314 Final Project.Rproj` | RStudio project file; open it to start |
+| `renv.lock` | R and package versions, in the form `renv::restore()` reads (plain-text copy: `documentation/package_versions.txt`) |
 | `CLAUDE.md` | Standing rules the AI assistant (Claude Code) read at the start of every session |
 | `data/raw/` | Files exactly as downloaded; read-only, never edited. The data CSV is kept off GitHub |
 | `data/processed/` | Analysis-ready files written by the scripts: `restaurant_inspections` (4,663 routine restaurant inspections) and `model_training_2026` (the 1,087 rows the models use), each as `.rds` and `.csv` |
@@ -95,7 +98,7 @@ Built from each script's own header and checked against the files each step wrot
 
 | Script | What it does | Reads | Writes |
 |---|---|---|---|
-| `00_run_all.R` | Runs scripts 01 to 14 in order, each in a fresh R session. Reports each step's time and files, stops at the first failure, and checks that `data/raw/` is unchanged | the scripts | `output/run_summary.csv`, `output/run_files.csv`, `output/session_info.txt` |
+| `00_run_all.R` | Runs scripts 01 to 15 in order, each in a fresh R session. Reports each step's time and files, stops at the first failure, and checks that `data/raw/` is unchanged | the scripts | `output/run_summary.csv`, `output/run_files.csv`, `output/session_info.txt` |
 | `01_download_data.R` | Downloads the data file and the data dictionary if they are not already in `data/raw/`, and records addresses, times, sizes, checksums and the file's shape. Never overwrites a raw file | the public addresses; `data/raw/` | `data/raw/` (only missing files), `documentation/data_provenance.md` |
 | `02_audit_raw_data.R` | Profiles every raw column and lists data problems with counts. Report only; prints none of the comment text | `data/raw/Food_Inspections.csv` | `documentation/data_audit.md` |
 | `03_clean_data.R` | Applies the approved cleaning plan step by step and checks each step's count against the plan. Writes nothing if any count differs | `data/raw/Food_Inspections.csv` | `data/processed/restaurant_inspections.rds` / `.csv`, `documentation/wrangling_log.md` |
@@ -110,6 +113,7 @@ Built from each script's own header and checked against the files each step wrot
 | `12_model_score.R` | Ordinary linear regression of `score` on the chosen predictors, with fit, equation, worked examples and two check figures | `model_training_2026.rds` | `output/tables/model_score_*`, `output/figures/model_score_*` |
 | `13_model_pass.R` | Linear probability model of `pass_no_p1` on the same predictors: range of predictions, the 0.5-cutoff two-by-two table and a figure | `model_training_2026.rds` | `output/tables/model_pass_*`, `output/figures/model_pass_*` |
 | `14_case_predictions.R` | Predictions from both models for the three decision-maker cases, with checks against the data range | `model_training_2026.rds`, the saved estimates | `output/tables/model_case_predictions.csv`, `model_case_worked_example.csv` |
+| `15_record_versions.R` | Finds every package the scripts load by reading them, and records the R version and the version of each package and of the packages they need. Stops if a loaded package is missing from the record | `scripts/*.R`, the installed packages | `renv.lock`, `documentation/package_versions.txt` |
 | `figure_style.R` | Shared figure style and fixed category colors; loaded by the figure and model scripts. Not run on its own | nothing | nothing |
 
 ## AI-use statement
