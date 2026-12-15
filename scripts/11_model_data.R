@@ -10,8 +10,8 @@
 #          on 2026-12-13 ("Drop those rows"); both predictors are in the model
 #          plan (documentation/model_plan.md).
 # All 21 columns are kept, and no value is filled in or recoded. The 19 kept
-# rows with no ward are left as they are; how they enter the models is still
-# the analyst's decision.
+# rows with no ward are left as they are; the models put them in their own
+# "(no ward)" group (analyst's decision, 2026-12-13; 12_model_score.R).
 #
 # Reads:  data/processed/restaurant_inspections.rds
 # Writes: data/processed/model_training_2026.rds and .csv
