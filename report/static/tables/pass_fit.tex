@@ -1,0 +1,27 @@
+% Written by scripts/16_report_static.R from output/tables/
+% model_pass_fit.csv
+\begin{table}[htbp]\centering\small
+\caption{Pass model (linear probability model): fit, predicted probabilities and classification.}\label{tab:pass-fit}
+\begin{tabular}{p{0.55\linewidth}p{0.35\linewidth}}
+\toprule
+\textbf{Measure} & \textbf{Value} \\
+\midrule
+Rows in the model file & 1,087 \\
+Rows used & 1,087 \\
+Rows left out for missing values & 0 \\
+Estimated terms (including intercept) & 28 \\
+R-squared & 0.1524 \\
+Smallest predicted probability & -0.3337 \\
+Largest predicted probability & 0.9623 \\
+Predictions below 0 & 12 of 1087 (1.1\%) \\
+Predictions above 1 & 0 of 1087 (0.0\%) \\
+Cutoff for a predicted yes & 0.5 \\
+Classified correctly (cutoff 0.5) & 720 of 1087 (66.2\%) \\
+Correct by always guessing the more common category & 585 of 1087 (53.8\%) \\
+More common category & 0 (at least one Priority 1 violation) \\
+Share of yes rows in the data (actual) & 502 of 1087 (0.4618) \\
+Average predicted probability & 0.4618 \\
+Comparison groups & risk\_level 1, month 1 (January), Ward 1 \\
+\bottomrule
+\end{tabular}
+\end{table}

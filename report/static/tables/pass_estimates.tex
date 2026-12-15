@@ -1,0 +1,38 @@
+% Written by scripts/16_report_static.R from output/tables/
+% model_pass_estimates.csv
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.26\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedright\arraybackslash}p{0.10\linewidth}}
+\caption{Pass model: estimated coefficients. Each category is compared with the comparison group named in Table~\ref{tab:pass-fit}.}\label{tab:pass-est}\\
+\toprule
+\textbf{Term} & \textbf{Estimate (probability)} & \textbf{Std. error} & \textbf{t} & \textbf{p} & \textbf{Rows in group} \\
+\midrule\endhead
+\bottomrule\endfoot
+Intercept (Level 1, January, Ward 1, prev\_score = 0, prev\_pass\_no\_p1 = 0) & $-$0.9868 & 0.2637 & $-$3.74 & $1.9\times10^{-4}$ &  \\
+prev\_score (per point) & 0.0155 & 0.0028 & 5.62 & $2.5\times10^{-8}$ &  \\
+prev\_pass\_no\_p1 = 1 & 0.1322 & 0.0374 & 3.53 & $4.3\times10^{-4}$ &  \\
+risk\_level = 2 (vs Level 1) & 0.1179 & 0.0400 & 2.95 & 0.003 & 167 \\
+risk\_level = 3 (vs Level 1) & 0.1601 & 0.0975 & 1.64 & 0.101 & 24 \\
+month = 2 (vs January) & 0.0019 & 0.0699 & 0.03 & 0.978 & 96 \\
+month = 3 (vs January) & 0.0013 & 0.0687 & 0.02 & 0.984 & 102 \\
+month = 4 (vs January) & 0.1001 & 0.0698 & 1.44 & 0.152 & 98 \\
+month = 5 (vs January) & 0.0077 & 0.0781 & 0.10 & 0.922 & 65 \\
+month = 6 (vs January) & 0.0633 & 0.0686 & 0.92 & 0.356 & 105 \\
+month = 7 (vs January) & 0.0367 & 0.0660 & 0.56 & 0.578 & 127 \\
+month = 8 (vs January) & $-$0.0209 & 0.0687 & $-$0.30 & 0.761 & 104 \\
+month = 9 (vs January) & 0.0641 & 0.0675 & 0.95 & 0.343 & 114 \\
+month = 10 (vs January) & $-$0.0230 & 0.0661 & $-$0.35 & 0.729 & 126 \\
+month = 11 (vs January) & $-$0.0333 & 0.0774 & $-$0.43 & 0.667 & 65 \\
+ward = 2 (vs Ward 1) & $-$0.1264 & 0.0755 & $-$1.68 & 0.094 & 85 \\
+ward = 3 (vs Ward 1) & $-$0.1638 & 0.0662 & $-$2.48 & 0.013 & 166 \\
+ward = 4 (vs Ward 1) & $-$0.2796 & 0.1157 & $-$2.42 & 0.016 & 22 \\
+ward = 5 (vs Ward 1) & 0.1099 & 0.0957 & 1.15 & 0.251 & 36 \\
+ward = 6 (vs Ward 1) & $-$0.0527 & 0.0786 & $-$0.67 & 0.503 & 71 \\
+ward = 7 (vs Ward 1) & $-$0.0599 & 0.0639 & $-$0.94 & 0.349 & 214 \\
+ward = 8 (vs Ward 1) & $-$0.1739 & 0.0815 & $-$2.13 & 0.033 & 62 \\
+ward = 9 (vs Ward 1) & $-$0.0217 & 0.0771 & $-$0.28 & 0.779 & 77 \\
+ward = 10 (vs Ward 1) & $-$0.1577 & 0.0705 & $-$2.24 & 0.025 & 120 \\
+ward = 11 (vs Ward 1) & $-$0.1615 & 0.0887 & $-$1.82 & 0.069 & 46 \\
+ward = 12 (vs Ward 1) & $-$0.0575 & 0.0824 & $-$0.70 & 0.485 & 61 \\
+ward = 13 (vs Ward 1) & $-$0.0005 & 0.0956 & $-$0.01 & 0.996 & 36 \\
+ward = (no ward) (vs Ward 1) & $-$0.2137 & 0.1208 & $-$1.77 & 0.077 & 19 \\
+\end{longtable}}

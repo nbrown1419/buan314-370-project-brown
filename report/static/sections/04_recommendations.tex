@@ -1,0 +1,13 @@
+% Section: Recommendations. The analyst's text, as written in the draft.
+
+\section{Recommendations (for the operations manager)}\label{sec:recommendations}
+
+\begin{enumerate}
+\item \textbf{Rank inspections by the previous result and score,} since that signal is consistent in both models and in \PatternNbhd{} of the \PatternOf{} neighborhoods checked. The pass model beats always guessing by \BeatsNaive{} percentage points (\CorrectPct\% against \NaivePct\%).
+\item \textbf{Watch the neighborhoods above the city share every year} (South Uptown, Lyndale, Downtown East and the others in Figure~\ref{fig:09}), and Ward 4, which is lower in both models.
+\item \textbf{Use the Priority 1 result, not the score alone,} to judge risk: \OverlapPct\% of inspections with no Priority 1 violation scored in the same range as inspections with one.
+\item \textbf{Treat neighborhoods with fewer than 30 inspections as uncertain.} Pool them, or wait for more data, before acting on their rankings.
+\item \textbf{Before using the predictions to schedule inspections (Statement 3), cap the probabilities between 0 and 1.} Also check the models on 2027 inspections, which they haven't seen.
+% NOTE FOR NYLA: "Statement 3" is not defined anywhere in the report; the problem
+% statements are only in the README and the proposal.
+\end{enumerate}
