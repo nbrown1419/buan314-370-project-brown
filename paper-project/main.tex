@@ -1,0 +1,57 @@
+% main.tex -- the paper. Compile with pdfLaTeX and BibTeX (Overleaf: pdfLaTeX).
+% Rules for this paper are in paper-project/CLAUDE.md.
+
+\documentclass[11pt]{article}
+
+% ---- Fonts: Latin Modern for both text and mathematics, so they match ----
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+
+% ---- Page, mathematics, figures, tables ----
+\usepackage[letterpaper, margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{caption}
+
+% ---- Citations: author and year, from references.bib only ----
+\usepackage[authoryear, round]{natbib}
+
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+% Figures and tables are read from the replication package, never typed by hand.
+\graphicspath{{replication/output/figures/}}
+\newcommand{\outputtable}[1]{\input{replication/output/tables/#1}}
+
+% Display equations are numbered by section.
+\numberwithin{equation}{section}
+
+\title{BUAN 314 / 370 PROJECT F26}
+\author{Nyla Brown}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\input{sections/01_abstract}
+\input{sections/02_introduction}
+\input{sections/03_literature_review}
+\input{sections/04_data}
+\input{sections/05_methods}
+\input{sections/06_results}
+\input{sections/07_discussion_limitations}
+\input{sections/08_conclusion}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+\input{sections/09_appendix_replication}
+
+\end{document}

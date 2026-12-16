@@ -39,3 +39,6 @@
 - Ask before installing software, deleting any file, or creating anything on GitHub.
 - No passwords, keys or personal information in any file. Never commit `.env`/`.Renviron` files or any file over 50 MB.
 - When a step is finished and checked, commit with a message that says what changed and why, then push. Never rewrite history.
+
+## Research paper
+- The research paper lives in `paper-project/`. Its standing rules are in `paper-project/CLAUDE.md`; follow them in every step of work on the paper.
