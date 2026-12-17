@@ -1,18 +1,25 @@
 # 16_report_static.R
 # Builds the generated parts of the LaTeX report in report/static/ (compiled in
-# Overleaf). The analyst's text is in report/static/sections/*.tex and main.tex,
-# which are written by hand and never touched by this script.
+# Overleaf). The analyst's text is in report/static/main.tex and
+# report/static/sections/*.tex, which are written by hand (the analyst's draft
+# sentences, with each number replaced by a command from numbers.tex) and are
+# never touched by this script. No number in the report is typed by hand.
 #
-# Reads:  output/tables/*.csv              (numbers and tables)
-#         output/figures/*.pdf              (figures)
-#         documentation/codebook.md, documentation/wrangling_log.md (appendices)
+# Reads:  output/tables/*.csv and *.txt     (numbers and tables)
+#         output/figures/*.pdf, corr_heatmap.png (figures)
+#         documentation/codebook.md, documentation/wrangling_log.md (appendices, key-variable
+#                                           and cleaning tables)
+#         documentation/eda_plan.md         (sub-question wording, used as headings)
 #         documentation/data_provenance.md  (data citation: addresses, access date)
-# Writes: report/static/numbers.tex         every number quoted in the text, as a
-#                                           LaTeX command (no number is typed by hand)
-#         report/static/tables/*.tex        the tables, built from output/tables
-#         report/static/appendix/*.tex      codebook and wrangling log
-#         report/static/references.bib      the data citation
-#         report/static/figures/*.pdf       copies of the figures the report uses
+#         README.md                         (title, author, course, problem statements,
+#                                           report links, AI-use statement)
+# Writes: report/static/numbers.tex         every number quoted in the text, as a command
+#         report/static/meta.tex            title page details, sub-question headings and the
+#                                           three problem statements, as commands
+#         report/static/tables/*.tex        the tables and the two fitted equations
+#         report/static/appendix/*.tex      codebook, wrangling log, AI-use statement
+#         report/static/references.bib      data citation, data dictionary, R and packages
+#         report/static/figures/*           copies of the figures the report uses
 # Stops:  if a figure or table the report needs is missing.
 
 out_dir <- file.path("report", "static")
@@ -73,8 +80,8 @@ longtable <- function(header, cells, caption = NULL, label = NULL, size = "\\scr
     "\\end{longtable}}")
 }
 # A whole markdown file -> LaTeX (headings, paragraphs, bullet lists, tables).
-md_file <- function(path, drop_title = TRUE) {
-  L <- readLines(path, warn = FALSE, encoding = "UTF-8")
+md_file <- function(path, drop_title = TRUE, lines = NULL) {
+  L <- if (is.null(lines)) readLines(path, warn = FALSE, encoding = "UTF-8") else lines
   out <- character(0); i <- 1
   while (i <= length(L)) {
     l <- L[i]
@@ -129,7 +136,8 @@ mp_fit <- kv("model_pass_fit.csv");  mp <- tab("model_pass_estimates.csv")
 conf <- tab("model_pass_confusion.csv"); cases <- tab("model_case_predictions.csv")
 est <- function(m, term) m$estimate[m$term == term]
 
-top4 <- sum(f2t$inspections[f2t$rank <= 4])
+top_k <- num_of(grep("^Top [0-9]+ neighborhoods: inspections", names(f2), value = TRUE)[1])  # "Top 4 ..." in the figure 2 summary
+top4 <- sum(f2t$inspections[f2t$rank <= top_k])
 f4n  <- function(level, col) f4[[col]][f4$risk_level == level]
 nb   <- f6[f6$neighborhood != "(no neighborhood)", ]
 big6 <- nb[nb$inspections >= 30, ]; lo6 <- big6[which.min(big6$share_pct), ]; hi6 <- big6[which.max(big6$share_pct), ]
@@ -221,6 +229,24 @@ N <- list(
   NoNbhdN = n0(f2t$inspections[f2t$neighborhood == "(no neighborhood)"]),
   SnapshotDate = snapshot
 )
+
+# Numbers added for the full report structure
+min_n <- num_of(grep("fewer than [0-9]+ inspections", names(f2), value = TRUE)[1])
+corr_n <- as.matrix(tab("corr_rows_used.csv")[, -1])
+N <- c(N, list(
+  YearA = yrs[1], YearB = yrs[2], YearC = yrs[3], YearD = yrs[4], NextYear = max(yrs) + 1,
+  MinInspections = n0(min_n), Cutoff = mp_fit[["Cutoff for a predicted yes"]],
+  PerfectScore = n0(f1[["Maximum"]]), Inspections = n0(f1[["Inspections (n)"]]),
+  CorrRowsMin = n0(min(corr_n)), CorrRowsMax = n0(max(corr_n)),
+  TopCount = n0(top_k),
+  AllShare = n0(unique(at100$share_pct)), YearsWord = word(length(yrs)),
+  # neighborhood names quoted in the text, so they follow the data
+  TopNbhdName = esc(f2t$neighborhood[f2t$rank == 1]),
+  HighMedianName = esc(hi5$neighborhood), LowMedianName = esc(lo5$neighborhood),
+  LowShareName = esc(lo6$neighborhood), HighShareName = esc(hi6$neighborhood),
+  HighMixName = esc(hi7$neighborhood), LowMixName = esc(lo7$neighborhood)
+))
+
 nums <- c("% Written by scripts/16_report_static.R from output/tables. Do not edit by hand: rerun the script.",
           "% Every number quoted in the report text is one of these commands.",
           sprintf("\\newcommand{\\%s}{%s}", names(N), unlist(N)))
@@ -274,19 +300,158 @@ writeLines(c("% Written by scripts/16_report_static.R from output/tables/model_c
              paste0(esc(gsub("_", " ", case_rows)), " & ", apply(case_cells, 1, paste, collapse = " & "), " \\\\"),
              "\\bottomrule", "\\end{tabular}", "\\end{table}"), file.path(out_dir, "tables", "cases.tex"))
 
-# ---- 3. Appendices ------------------------------------------------------------------------------------
+
+# ---- 3. More tables: key variables, cleaning steps, model predictors, correlations ----------------------
+md_table_rows <- function(lines, header_pattern) {
+  # rows of the first markdown table whose header line matches header_pattern
+  h <- grep(header_pattern, lines)[1]
+  j <- h + 2; rows <- list()
+  while (j <= length(lines) && grepl("^\\|", lines[j])) {
+    rows[[length(rows) + 1]] <- trimws(strsplit(gsub("^\\||\\|$", "", lines[j]), "|", fixed = TRUE)[[1]])
+    j <- j + 1
+  }
+  list(header = trimws(strsplit(gsub("^\\||\\|$", "", lines[h]), "|", fixed = TRUE)[[1]]), rows = rows)
+}
+cb_lines <- readLines(file.path("documentation", "codebook.md"), warn = FALSE, encoding = "UTF-8")
+cb <- md_table_rows(cb_lines, "^\\| Name \\| Label")
+cb_df <- as.data.frame(do.call(rbind, lapply(cb$rows, function(r) r[seq_along(cb$header)])), stringsAsFactors = FALSE)
+names(cb_df) <- cb$header
+cb_df$var <- gsub("`", "", cb_df$Name)
+
+# Key variables: the variables the sub-questions and the models use (documentation/eda_plan.md,
+# documentation/model_plan.md), in codebook order.
+key_vars <- c("facility_id", "inspection_id", "score", "pass_no_p1", "n_priority1", "risk_level",
+              "neighborhood", "ward", "year", "month", "prev_score", "prev_pass_no_p1")
+kd <- cb_df[cb_df$var %in% key_vars, ]
+kcols <- intersect(c("Name", "Label", "Type", "Units", "Missing"), names(kd))
+writeLines(c("% Written by scripts/16_report_static.R from documentation/codebook.md",
+             longtable(kcols,
+                       matrix(md_inline(as.matrix(kd[, kcols])), ncol = length(kcols)),
+                       caption = "Key variables in the processed data (from the codebook, Appendix~\\ref{app:codebook}).",
+                       label = "tab:key-vars", size = "\\footnotesize")),
+           file.path(out_dir, "tables", "key_variables.tex"))
+
+# Cleaning steps that changed the number of rows, from every table in the wrangling log.
+wl_lines <- readLines(file.path("documentation", "wrangling_log.md"), warn = FALSE, encoding = "UTF-8")
+wl_rows <- lapply(grep("^\\| [0-9]+ \\|", wl_lines, value = TRUE),
+                  function(r) trimws(strsplit(gsub("^\\||\\|$", "", r), "|", fixed = TRUE)[[1]]))
+wl <- as.data.frame(do.call(rbind, wl_rows), stringsAsFactors = FALSE)
+names(wl) <- c("step", "script", "what", "why", "before", "after")
+wl$b <- as.numeric(gsub(",", "", wl$before)); wl$a <- as.numeric(gsub(",", "", wl$after))
+wl <- wl[wl$b != wl$a, ]
+wl <- wl[order(as.integer(wl$step)), ]
+writeLines(c("% Written by scripts/16_report_static.R from documentation/wrangling_log.md (steps whose row count changed)",
+             longtable(c("Step", "What changed", "Why", "Rows before", "Rows after"),
+                       cbind(wl$step, md_inline(wl$what), md_inline(wl$why), wl$before, wl$after),
+                       caption = "Cleaning steps that changed the number of rows (from the wrangling log, Appendix~\\ref{app:wrangling}).",
+                       label = "tab:cleaning", size = "\\footnotesize")),
+           file.path(out_dir, "tables", "cleaning_steps.tex"))
+
+# How the models code the predictors (codebook section).
+pc <- md_table_rows(cb_lines, "^\\| Variable \\| How it enters the models")
+pcm <- do.call(rbind, lapply(pc$rows, md_inline))
+writeLines(c("% Written by scripts/16_report_static.R from documentation/codebook.md (How the models code the predictors)",
+             "\\begin{table}[htbp]\\centering\\small",
+             "\\caption{Predictors used in both models and how each enters the models.}\\label{tab:predictors}",
+             "\\begin{tabular}{>{\\raggedright\\arraybackslash}p{0.22\\linewidth}>{\\raggedright\\arraybackslash}p{0.5\\linewidth}>{\\raggedright\\arraybackslash}p{0.18\\linewidth}}",
+             "\\toprule", paste0(paste(paste0("\\textbf{", md_inline(pc$header), "}"), collapse = " & "), " \\\\"), "\\midrule",
+             apply(pcm, 1, function(r) paste0(paste(r, collapse = " & "), " \\\\")),
+             "\\bottomrule", "\\end{tabular}", "\\end{table}"), file.path(out_dir, "tables", "predictors.tex"))
+
+# Correlation matrix (all processed rows; pairwise), numbered so it fits the page.
+cm <- tab("corr_matrix.csv")
+lab_to_var <- stats::setNames(cb_df$var, cb_df$Label)
+cm_names <- vapply(cm$Variable, function(l) {
+  l2 <- sub(" \\(no label yet\\)$", "", l)
+  if (!is.null(lab_to_var[l2]) && !is.na(lab_to_var[l2])) lab_to_var[[l2]] else l2 }, character(1))
+vals <- as.matrix(cm[, -1])
+cells <- matrix(d(vals, 2), nrow = nrow(vals)); diag(cells) <- "1"
+k <- seq_len(nrow(vals))
+writeLines(c("% Written by scripts/16_report_static.R from output/tables/corr_matrix.csv and corr_rows_used.csv",
+             "\\begin{table}[htbp]\\centering\\scriptsize\\setlength{\\tabcolsep}{2.5pt}",
+             "\\caption{Correlation matrix of the numeric variables in the processed data (Pearson; each pair uses the rows where both values are present, from \\CorrRowsMin{} to \\CorrRowsMax{} rows). Columns are numbered as the rows.}\\label{tab:corr}",
+             paste0("\\begin{tabular}{l", paste(rep("r", length(k)), collapse = ""), "}"), "\\toprule",
+             paste0("\\textbf{Variable} & ", paste(paste0("\\textbf{", k, "}"), collapse = " & "), " \\\\"), "\\midrule",
+             paste0(k, ". \\texttt{", esc(cm_names), "} & ", apply(cells, 1, paste, collapse = " & "), " \\\\"),
+             "\\bottomrule", "\\end{tabular}", "\\end{table}"), file.path(out_dir, "tables", "correlation_matrix.tex"))
+
+# ---- 4. Fitted equations, built from the estimate tables ---------------------------------------------------
+term_tex <- function(term) {
+  if (term == "prev_score") return("\\text{prev\\_score}")
+  if (term == "prev_pass_no_p1") return("\\text{prev\\_pass\\_no\\_p1}")
+  for (v in c("risk_level", "month", "ward")) if (startsWith(term, v)) {
+    lvl <- sub(paste0("^", v), "", term)
+    return(paste0("[\\text{", esc(v), "} = \\text{", esc(lvl), "}]"))
+  }
+  stop("Unknown term: ", term)
+}
+equation <- function(f, lhs, label, per_line = 3) {
+  e <- tab(f)
+  terms <- vapply(seq_len(nrow(e))[-1], function(i) {
+    b <- e$estimate[i]
+    paste0(if (b < 0) "- " else "+ ", sprintf("%.4f", abs(b)), "\\,", term_tex(e$term[i]))
+  }, character(1))
+  lines <- split(terms, ceiling(seq_along(terms) / per_line))
+  body <- vapply(seq_along(lines), function(j) paste0(if (j == 1) paste0(lhs, " &= ", sprintf("%.4f", e$estimate[1]), " ") else "&\\quad ",
+                                                       paste(lines[[j]], collapse = " ")), character(1))
+  c(paste0("% Written by scripts/16_report_static.R from output/tables/", f),
+    paste0("\\begin{equation}\\label{", label, "}"), "\\begin{split}",
+    paste0(body, c(rep(" \\\\", length(body) - 1), "")),
+    "\\end{split}", "\\end{equation}")
+}
+writeLines(equation("model_score_estimates.csv", "\\widehat{\\text{score}}", "eq:score"),
+           file.path(out_dir, "tables", "score_equation.tex"))
+writeLines(equation("model_pass_estimates.csv", "\\widehat{P}(\\text{pass\\_no\\_p1} = 1)", "eq:pass"),
+           file.path(out_dir, "tables", "pass_equation.tex"))
+
+# ---- 5. Title page details, sub-question headings, problem statements ---------------------------------------
+rd <- readLines("README.md", warn = FALSE, encoding = "UTF-8")
+field <- function(name) trimws(sub(paste0("^\\*\\*", name, ":\\*\\*"), "", grep(paste0("^\\*\\*", name, ":\\*\\*"), rd, value = TRUE)[1]))
+link <- function(pattern) {
+  r <- grep(pattern, rd, value = TRUE)[1]
+  cell <- trimws(tail(strsplit(gsub("^\\||\\|$", "", r), "|", fixed = TRUE)[[1]], 1))
+  u <- regmatches(cell, regexpr("https?://[^ )>]+", cell))
+  if (length(u)) paste0("\\url{", u, "}") else esc(cell)      # placeholder text kept as written
+}
+repo <- sub("\\.git$", "", system2("git", c("remote", "get-url", "origin"), stdout = TRUE))
+st <- md_table_rows(rd, "^\\| # \\| Type \\| Statement")
+eda <- readLines(file.path("documentation", "eda_plan.md"), warn = FALSE, encoding = "UTF-8")
+sq <- md_table_rows(eda, "^\\| # \\| Sub-question")
+nm <- c("One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten")
+writeLines(c("% Written by scripts/16_report_static.R from README.md and documentation/eda_plan.md. Do not edit by hand.",
+  paste0("\\newcommand{\\ProjectTitle}{", md_inline(sub("^# ", "", rd[1])), "}"),
+  paste0("\\newcommand{\\AuthorName}{", md_inline(field("Author")), "}"),
+  paste0("\\newcommand{\\CourseName}{", md_inline(field("Course")), "}"),
+  paste0("\\newcommand{\\RepoURL}{\\url{", repo, "}}"),
+  paste0("\\newcommand{\\InteractiveURL}{", link("^\\| Interactive report"), "}"),
+  paste0("\\newcommand{\\RecordingURL}{", link("^\\| Video recording"), "}"),
+  vapply(seq_along(st$rows), function(i) paste0("\\newcommand{\\Statement", nm[i], "}{", md_inline(st$rows[[i]][3]), "}"), character(1)),
+  vapply(seq_along(st$rows), function(i) paste0("\\newcommand{\\Statement", nm[i], "Type}{", md_inline(st$rows[[i]][2]), "}"), character(1)),
+  vapply(seq_along(sq$rows), function(i) paste0("\\newcommand{\\SubQ", nm[i], "}{", md_inline(sq$rows[[i]][2]), "}"), character(1))),
+  file.path(out_dir, "meta.tex"))
+
+# ---- 6. Appendices -------------------------------------------------------------------------------------------
 writeLines(c("% Written by scripts/16_report_static.R from documentation/codebook.md. Do not edit by hand.",
              md_file(file.path("documentation", "codebook.md"))), file.path(out_dir, "appendix", "codebook.tex"))
 writeLines(c("% Written by scripts/16_report_static.R from documentation/wrangling_log.md. Do not edit by hand.",
              md_file(file.path("documentation", "wrangling_log.md"))), file.path(out_dir, "appendix", "wrangling_log.tex"))
+ai_from <- grep("^## AI-use statement", rd) + 1
+ai_to <- c(grep("^## ", rd), length(rd) + 1); ai_to <- min(ai_to[ai_to > ai_from]) - 1
+writeLines(c("% Written by scripts/16_report_static.R from the AI-use statement in README.md. Do not edit by hand.",
+             md_file(lines = rd[ai_from:ai_to])), file.path(out_dir, "appendix", "ai_use.tex"))
 
-# ---- 4. Bibliography (data citation) ----------------------------------------------------------------------
+# ---- 7. Bibliography: data, data dictionary, R and the packages the scripts load ----------------------------------
 url_of <- function(label) sub("^.*\\| (https?://[^ |]+) \\|.*$", "\\1", grep(paste0("^\\| ", label, " \\|"), prov, value = TRUE)[1])
 yr <- format(accessed, "%Y")
-cb <- paste(readLines(file.path("documentation", "codebook.md"), warn = FALSE), collapse = " ")
-dict_updated <- regmatches(cb, regexpr("last updated [A-Z][a-z]+ [0-9]{4}", cb))   # e.g. "last updated September 2024"
+cbt <- paste(cb_lines, collapse = " ")
+dict_updated <- regmatches(cbt, regexpr("last updated [A-Z][a-z]+ [0-9]{4}", cbt))
 dict_year <- sub(".* ", "", dict_updated)
-writeLines(c("% Written by scripts/16_report_static.R from documentation/data_provenance.md.",
+pkgs <- c("curl", "digest", "dplyr", "ggplot2", "jsonlite", "lubridate", "readr", "tibble", "tidyr")
+bib_entry <- function(pkg, key) {
+  b <- utils::toBibtex(if (is.null(pkg)) utils::citation() else utils::citation(pkg, auto = TRUE)[1])
+  b <- as.character(b); b[1] <- sub("\\{,?$", paste0("{", key, ","), b[1]); b
+}
+writeLines(c("% Written by scripts/16_report_static.R from documentation/data_provenance.md, the codebook and R's citation().",
   "@misc{mpls_food_inspections,",
   "  author       = {{Minneapolis Health Department, Environmental Health}},",
   "  title        = {Food Inspections (Bulk Health Inspections Data)},",
@@ -302,18 +467,22 @@ writeLines(c("% Written by scripts/16_report_static.R from documentation/data_pr
   "  howpublished = {City of Minneapolis},",
   paste0("  url          = {", url_of("Data dictionary"), "},"),
   paste0("  note         = {Data dictionary for the food inspections data, ", dict_updated, ". Accessed ", format(accessed, "%Y-%m-%d"), "}"),
-  "}"), file.path(out_dir, "references.bib"))
+  "}", "",
+  bib_entry(NULL, "R"), "",
+  unlist(lapply(pkgs, function(p) c(bib_entry(p, paste0("pkg_", p)), "")))),
+  file.path(out_dir, "references.bib"))
 
-# ---- 5. Figures ---------------------------------------------------------------------------------------------
-figs <- c(sprintf("fig%02d_%s", 1:10, c("score_distribution", "inspections_per_neighborhood", "priority1_count", "risk_level",
+# ---- 8. Figures -------------------------------------------------------------------------------------------------------
+figs <- c(sprintf("fig%02d_%s.pdf", 1:10, c("score_distribution", "inspections_per_neighborhood", "priority1_count", "risk_level",
           "score_by_neighborhood", "priority1_share_by_neighborhood", "risk_level_by_neighborhood",
           "score_by_priority1_result", "neighborhood_by_year", "priority1_by_previous_result")),
-          "model_score_predicted_vs_actual", "model_score_errors_vs_predicted", "model_pass_predicted_by_actual")
-src <- file.path("output", "figures", paste0(figs, ".pdf"))
+          "model_score_predicted_vs_actual.pdf", "model_score_errors_vs_predicted.pdf", "model_pass_predicted_by_actual.pdf",
+          "corr_heatmap.png")
+src <- file.path("output", "figures", figs)
 if (any(!file.exists(src))) stop("Missing figure(s): ", paste(src[!file.exists(src)], collapse = ", "))
 dst <- file.path(out_dir, "figures", basename(src))
 same <- file.exists(dst) & tools::md5sum(src) == ifelse(file.exists(dst), tools::md5sum(dst), "")
 invisible(file.copy(src[!same], dst[!same], overwrite = TRUE))
 
-cat("Wrote", length(N), "numbers, 6 tables, 2 appendices, the bibliography and", length(figs),
+cat("Wrote", length(N), "numbers, 12 tables and equations, 3 appendices, the bibliography and", length(figs),
     "figures (", sum(!same), "copied) to report/static/\n")

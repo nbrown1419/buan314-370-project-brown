@@ -1,5 +1,5 @@
 Package versions used by this project
-Written by scripts/15_record_versions.R on 2026-12-14 22:14 PST.
+Written by scripts/15_record_versions.R on 2026-12-17 14:11 PST.
 Machine-readable copy: renv.lock (project root).
 
 R 4.6.1 (R version 4.6.1 (2026-06-24)), aarch64-apple-darwin23

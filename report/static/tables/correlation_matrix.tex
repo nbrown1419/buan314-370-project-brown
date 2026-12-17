@@ -1,0 +1,23 @@
+% Written by scripts/16_report_static.R from output/tables/corr_matrix.csv and corr_rows_used.csv
+\begin{table}[htbp]\centering\scriptsize\setlength{\tabcolsep}{2.5pt}
+\caption{Correlation matrix of the numeric variables in the processed data (Pearson; each pair uses the rows where both values are present, from \CorrRowsMin{} to \CorrRowsMax{} rows). Columns are numbered as the rows.}\label{tab:corr}
+\begin{tabular}{lrrrrrrrrrrrrr}
+\toprule
+\textbf{Variable} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{10} & \textbf{11} & \textbf{12} & \textbf{13} \\
+\midrule
+1. \texttt{year} & 1 & $-$0.06 & 0.06 & 0.05 & 0.05 & 0.02 & $-$0.08 & $-$0.04 & $-$0.07 & $-$0.07 & $-$0.02 & $-$0.03 & $-$0.05 \\
+2. \texttt{month} & $-$0.06 & 1 & $-$0.02 & $-$0.04 & $-$0.01 & $-$0.03 & 0.02 & 0.03 & 0.01 & 0.02 & $-$0.01 & $-$0.03 & $-$0.00 \\
+3. \texttt{score} & 0.06 & $-$0.02 & 1 & 0.60 & 0.44 & 0.26 & $-$0.79 & $-$0.86 & $-$0.76 & $-$0.44 & 0.00 & $-$0.24 & 0.03 \\
+4. \texttt{pass\_no\_p1} & 0.05 & $-$0.04 & 0.60 & 1 & 0.26 & 0.25 & $-$0.47 & $-$0.72 & $-$0.29 & $-$0.27 & 0.00 & 0.02 & 0.02 \\
+5. \texttt{prev\_score} & 0.05 & $-$0.01 & 0.44 & 0.26 & 1 & 0.59 & $-$0.41 & $-$0.33 & $-$0.35 & $-$0.31 & $-$0.01 & $-$0.21 & NA \\
+6. \texttt{prev\_pass\_no\_p1} & 0.02 & $-$0.03 & 0.26 & 0.25 & 0.59 & 1 & $-$0.27 & $-$0.26 & $-$0.21 & $-$0.19 & $-$0.00 & 0.03 & NA \\
+7. \texttt{n\_violations} & $-$0.08 & 0.02 & $-$0.79 & $-$0.47 & $-$0.41 & $-$0.27 & 1 & 0.68 & 0.76 & 0.87 & 0.00 & $-$0.01 & $-$0.01 \\
+8. \texttt{n\_priority1} & $-$0.04 & 0.03 & $-$0.86 & $-$0.72 & $-$0.33 & $-$0.26 & 0.68 & 1 & 0.45 & 0.39 & $-$0.01 & $-$0.00 & $-$0.03 \\
+9. \texttt{n\_priority2} & $-$0.07 & 0.01 & $-$0.76 & $-$0.29 & $-$0.35 & $-$0.21 & 0.76 & 0.45 & 1 & 0.43 & 0.01 & 0.02 & $-$0.01 \\
+10. \texttt{n\_priority3} & $-$0.07 & 0.02 & $-$0.44 & $-$0.27 & $-$0.31 & $-$0.19 & 0.87 & 0.39 & 0.43 & 1 & 0.00 & $-$0.03 & 0.01 \\
+11. \texttt{same\_day\_pair} & $-$0.02 & $-$0.01 & 0.00 & 0.00 & $-$0.01 & $-$0.00 & 0.00 & $-$0.01 & 0.01 & 0.00 & 1 & $-$0.01 & $-$0.00 \\
+12. \texttt{score\_mismatch} & $-$0.03 & $-$0.03 & $-$0.24 & 0.02 & $-$0.21 & 0.03 & $-$0.01 & $-$0.00 & 0.02 & $-$0.03 & $-$0.01 & 1 & $-$0.00 \\
+13. \texttt{low\_inspection\_id} & $-$0.05 & $-$0.00 & 0.03 & 0.02 & NA & NA & $-$0.01 & $-$0.03 & $-$0.01 & 0.01 & $-$0.00 & $-$0.00 & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}

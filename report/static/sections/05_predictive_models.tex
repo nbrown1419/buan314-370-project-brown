@@ -1,0 +1,75 @@
+\section{Predictive models}\label{sec:models}
+
+% NOTE FOR NYLA: your draft has no text on the targets, the predictors or why you chose them.
+% Table~\ref{tab:predictors} (how the models code each predictor) is ready but not referred to in
+% any text yet. Your reasons for each predictor are in documentation/model_plan.md.
+% NOTE FOR NYLA: so that each table, figure and equation is referred to in the text, I added a
+% parenthesis naming them to the lead sentence of each model and to "Cases". Nothing else in your
+% sentences was changed.
+
+\input{tables/predictors}
+
+\subsection{Regression problem: inspection score}\label{sec:score-model}
+
+\input{tables/score_equation}
+
+\textbf{Score model} (ordinary linear regression): $R^2$ \ScoreRsq, typical prediction error \ScoreRMSE{} points (Equation~\eqref{eq:score}; Tables~\ref{tab:score-fit} and~\ref{tab:score-est}; Figures~\ref{fig:score-pva} and~\ref{fig:score-err}).
+\begin{itemize}
+\item Holding the other predictors fixed, each extra point on the previous score goes with \ScorePrev{} more points now.
+\item Compared with Level 1, scores are \ScoreLevelTwo{} points higher at Level 2 and \ScoreLevelThree{} points higher at Level 3.
+\item Ward 4 averages \ScoreWardFour{} points below Ward 1.
+\item Month differences are small, about \MonthMin{} to \MonthMax{} points.
+\item The model explains about a quarter of the variation in scores.
+\end{itemize}
+% NOTE FOR NYLA: the bullets explain the slopes for previous score, risk level, Ward 4 and month.
+% The section brief asks what each slope means; prev_pass_no_p1 and the other wards have no
+% sentence yet.
+
+\input{tables/score_fit}
+\input{tables/score_estimates}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{model_score_predicted_vs_actual.pdf}
+\caption{Score model: predicted against actual inspection score.}\label{fig:score-pva}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{model_score_errors_vs_predicted.pdf}
+\caption{Score model: prediction errors against predicted score.}\label{fig:score-err}
+\end{figure}
+
+\subsection{Classification problem: no Priority 1 violation}\label{sec:pass-model}
+
+\input{tables/pass_equation}
+
+\textbf{Pass model} (linear probability model): $R^2$ \PassRsq{} (Equation~\eqref{eq:pass}; Tables~\ref{tab:pass-fit} and~\ref{tab:pass-est}; Figure~\ref{fig:pass-pred}). Holding the other predictors fixed:
+\begin{itemize}
+\item Each extra point on the previous score goes with a probability of passing that is \PassPrev{} percentage points higher.
+\item Passing last time goes with a probability \PassPrevPass{} percentage points higher.
+\item Level 2 is \PassLevelTwo{} percentage points higher than Level 1.
+\item Using a \Cutoff{} cutoff, the model classified \CorrectN{} of \ModelRows{} inspections correctly (\CorrectPct\%; Table~\ref{tab:pass-confusion}). Always guessing ``fail'' would get \NaiveN{} right (\NaivePct\%).
+\item \BelowZero{} predictions fall below 0, which no real probability can do.
+\end{itemize}
+% NOTE FOR NYLA: the section brief asks for the share of predictions outside 0 to 1. Your bullet
+% gives the count; the share is in Table~\ref{tab:pass-fit}.
+
+\input{tables/pass_fit}
+\input{tables/pass_estimates}
+\input{tables/pass_confusion}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{model_pass_predicted_by_actual.pdf}
+\caption{Pass model: predicted probabilities for inspections with and without a Priority 1 violation.}\label{fig:pass-pred}
+\end{figure}
+
+\subsection{Predictions for the decision-maker's cases}\label{sec:cases}
+
+\textbf{Cases} (Table~\ref{tab:cases})\textbf{:}
+\begin{itemize}
+\item A Ward 7 restaurant with a previous score of \CaseAPrev: predicted score \CaseAScore, pass probability \CaseAProb.
+\item A Ward 4 restaurant that failed last time with an \CaseBPrev: predicted score \CaseBScore, pass probability \CaseBProb. That's impossible as a probability; read it as ``very unlikely to pass''.
+\item A Level 3 restaurant with a previous \CaseCPrev: predicted score \CaseCScore, pass probability \CaseCProb. No inspection in the data has that combination.
+\end{itemize}
+% NOTE FOR NYLA: "that combination" is unclear. Table~\ref{tab:cases} shows that no 2026
+% inspection has Case 3's risk level, month and ward together; the bullet does not say which values.
+
+\input{tables/cases}

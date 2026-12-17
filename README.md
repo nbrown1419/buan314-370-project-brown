@@ -65,7 +65,7 @@ You need only R and RStudio installed.
 4. **Run the master script.** In the Console, run `source("scripts/00_run_all.R")`. It runs every numbered script in order, each in a fresh R session, and prints each step's time and the number of files it wrote. If something is missing, it stops with a message saying what (for example, a package to install). The data are included, so no download is needed.
 5. **Check the results.** The figures are in `output/figures/` and the tables in `output/tables/`. `output/run_summary.csv` lists each step with its time and status, and `output/run_files.csv` lists every file each step wrote.
 
-**Expected run time:** about 25 seconds on a 2026 Mac laptop when the raw files are already in `data/raw/` (25.4 seconds for the 16 scripts on 14 December 2026). If the 30 MB data file has to be downloaded, add the download time.
+**Expected run time:** about 25 seconds on a 2026 Mac laptop when the raw files are already in `data/raw/` (25.8 seconds for the 16 scripts on 17 December 2026). If the 30 MB data file has to be downloaded, add the download time.
 
 ## Folder map
 
@@ -83,7 +83,7 @@ You need only R and RStudio installed.
 | `output/figures/` | Every figure (PNG and PDF), used in the static report and the slides |
 | `output/run_summary.csv`, `run_files.csv`, `session_info.txt` | The record of the last full run |
 | `docs/` | The interactive report (`index.html`, one hand-written file) and the shared colors (`figure_colors.css`) |
-| `report/static/` | LaTeX source of the static report, compiled in Overleaf: `main.tex` and `sections/` (the author's text), plus `numbers.tex`, `tables/`, `appendix/`, `figures/` and `references.bib`, written by `16_report_static.R` |
+| `report/static/` | LaTeX source of the static report, compiled in Overleaf: `main.tex` and `sections/` (the author's text), plus `numbers.tex`, `meta.tex`, `tables/`, `appendix/`, `figures/` and `references.bib`, written by `16_report_static.R` |
 | `presentation/` | Slides and the link to the recording |
 | `scratch/` | Quick trials; ignored by Git and not part of the project |
 
@@ -109,7 +109,7 @@ Built from each script's own header and checked against the files each step wrot
 | `13_model_pass.R` | Linear probability model of `pass_no_p1` on the same predictors: range of predictions, the 0.5-cutoff two-by-two table and a figure | `model_training_2026.rds` | `output/tables/model_pass_*`, `output/figures/model_pass_*` |
 | `14_case_predictions.R` | Predictions from both models for the three decision-maker cases, with checks against the data range | `model_training_2026.rds`, the saved estimates | `output/tables/model_case_predictions.csv`, `model_case_worked_example.csv` |
 | `15_record_versions.R` | Finds every package the scripts load by reading them, and records the R version and the version of each package and of the packages they need. Stops if a loaded package is missing from the record | `scripts/*.R`, the installed packages | `renv.lock`, `documentation/package_versions.txt` |
-| `16_report_static.R` | Builds the generated parts of the LaTeX report: every number quoted in the text as a LaTeX command (so none is typed by hand), the model tables from `output/tables`, the codebook and wrangling log as appendices, the data citation, and copies of the figures. Never changes the author's text in `main.tex` and `sections/` | `output/tables/`, `output/figures/`, `documentation/codebook.md`, `wrangling_log.md`, `data_provenance.md` | `report/static/numbers.tex`, `tables/`, `appendix/`, `figures/`, `references.bib` |
+| `16_report_static.R` | Builds the generated parts of the LaTeX report: every number quoted in the text as a LaTeX command (so none is typed by hand), the title-page details, sub-question headings and problem statements, all tables and both fitted equations from `output/tables`, the codebook, wrangling log and AI-use statement as appendices, the bibliography (data, data dictionary, R and packages), and copies of the figures. Never changes the author's text in `main.tex` and `sections/` | `output/tables/`, `output/figures/`, `documentation/codebook.md`, `wrangling_log.md`, `data_provenance.md`, `eda_plan.md`, `README.md` | `report/static/numbers.tex`, `meta.tex`, `tables/`, `appendix/`, `figures/`, `references.bib` |
 | `figure_style.R` | Shared figure style and fixed category colors; loaded by the figure and model scripts. Not run on its own | nothing | nothing |
 | `data_input.R` | Chooses which data file scripts 01, 02, 03 and 05 read: the raw file if present, otherwise the shareable copy after checking its checksum. Not run on its own | `data/raw/`, the shareable copy and its record | nothing |
 
