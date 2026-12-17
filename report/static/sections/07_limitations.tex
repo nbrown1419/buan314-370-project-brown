@@ -1,23 +1,14 @@
-\section{Limitations}\label{sec:limitations}
-
-% NOTE FOR NYLA: the section brief also asks "who is missing". Your Coverage bullets name the
-% inspections left out of the models and those with no neighborhood; there is no sentence on
-% which restaurants or inspections the data do not cover at all (for example, non-routine
-% inspections and other facility types, removed at cleaning step 4).
+% Section 7: the analyst's text.
+\section{Limitations}\label{sec:limits}
 
 \begin{itemize}
-\item \textbf{The models are fitted on the same rows they are judged on.} With no held-out data, how well they predict new inspections is unknown and may be worse.
-\item \textbf{The models explain little.} $R^2$ is \ScoreRsqTwo{} and \PassRsqTwo, so most of the variation comes from things the data don't capture.
-\item \textbf{The data show associations only.} Nothing here shows that a neighborhood, ward or risk level causes better or worse results.
-\item \textbf{Linear probability model:} its predictions can fall outside 0--1 (\BelowZero{} did), and the \Cutoff{} cutoff is a choice, not something the data decided.
-\item \textbf{Small groups:} \SmallNbhdN{} neighborhoods have fewer than \MinInspections{} inspections, Level 3 has only \LevelThreeN{} inspections, and some combinations of predictors don't occur in the data at all.
-\item \textbf{Coverage:}
-  \begin{itemize}
-  \item The \YearD{} data run only to early December.
-  \item \NoPrevDropped{} inspections with no previous inspection were left out of the models.
-  \item \NoNbhdN{} inspections have no neighborhood.
-  \item The data are a \SnapshotDate{} snapshot of a file the city keeps updating.
-  \end{itemize}
-\item \textbf{Mixed-up factors:} a neighborhood's restaurant mix (Figure~\ref{fig:07}) and how much it gets inspected (Figure~\ref{fig:02}) overlap with its results, and neither model controls for neighborhood directly (they use ward).
-\item \textbf{Changing scoring:} the inspection score and the Priority 1 rules come from the city's own process, which may change between inspectors and over time.
+\item \textbf{Judged on their own rows.} Each model's $R^2$, error and accuracy come from the rows it was fitted to; on new inspections it may do worse.
+\item \textbf{Coverage.} A \DownloadDate{} snapshot of a file the city keeps updating; \YearLast{} runs only to \LastDayMonth, and the file holds only the current year and three before it.
+% NOTE FOR NYLA: "breweries, nursing homes and hospitals (inspected by the state)" has no source in
+% the project documentation; consider adding one.
+\item \textbf{Who is missing.} Closed businesses; breweries, nursing homes and hospitals (inspected by the state); grocery stores, institutions and follow-up inspections (removed at step 4); restaurants' first inspections in the models (\NNoPrev{} of \NTrainYear{} in \YearLast, \NoPrevPct\%); and the \NoNbhdN{} inspections with no neighborhood.
+\item \textbf{Measurement.} Scores and Priority 1 rules come from the city's process; the scoring method changed over the period, \MismatchN{} scores do not match their violation points, and inspectors may differ.
+\item \textbf{Weak, linear models.} $R^2$ of \SRsqTwo{} and \PRsqTwo{} leave most variation unexplained; the probability model can predict outside 0 to 1 (\OutN{} did), and the \Cutoff{} cutoff is a choice.
+\item \textbf{Small groups.} \SmallGroups{} neighborhood groups have fewer than \MinN{} inspections, Level 3 has \LevThreeN{} (\RiskThreeRows{} in the models), Ward 4 has \WardFourRows{} model rows, and some predictor combinations never occur.
+\item \textbf{Description is not explanation.} The data show associations only; nothing here shows that a neighborhood, ward, risk level or past result causes better or worse results.
 \end{itemize}

@@ -1,75 +1,62 @@
+% Section 5: the analyst's text. Equations and Tables 3-4 are built from output/tables.
 \section{Predictive models}\label{sec:models}
 
-% NOTE FOR NYLA: your draft has no text on the targets, the predictors or why you chose them.
-% Table~\ref{tab:predictors} (how the models code each predictor) is ready but not referred to in
-% any text yet. Your reasons for each predictor are in documentation/model_plan.md.
-% NOTE FOR NYLA: so that each table, figure and equation is referred to in the text, I added a
-% parenthesis naming them to the lead sentence of each model and to "Cases". Nothing else in your
-% sentences was changed.
+Statement~\ref{st:pred} asks for two estimates per routine inspection when it is scheduled: its score (regression) and whether it will find no Priority 1 violation (classification). Both are ordinary linear regressions fitted on all \NModel{} rows of the model file; the second is a linear probability model, whose fitted values are read as the probability of passing. Both use the same predictors, chosen by the analyst before fitting from what is known at scheduling:
 
-\input{tables/predictors}
-
-\subsection{Regression problem: inspection score}\label{sec:score-model}
-
-\input{tables/score_equation}
-
-\textbf{Score model} (ordinary linear regression): $R^2$ \ScoreRsq, typical prediction error \ScoreRMSE{} points (Equation~\eqref{eq:score}; Tables~\ref{tab:score-fit} and~\ref{tab:score-est}; Figures~\ref{fig:score-pva} and~\ref{fig:score-err}).
 \begin{itemize}
-\item Holding the other predictors fixed, each extra point on the previous score goes with \ScorePrev{} more points now.
-\item Compared with Level 1, scores are \ScoreLevelTwo{} points higher at Level 2 and \ScoreLevelThree{} points higher at Level 3.
-\item Ward 4 averages \ScoreWardFour{} points below Ward 1.
-\item Month differences are small, about \MonthMin{} to \MonthMax{} points.
-\item The model explains about a quarter of the variation in scores.
+\item \textbf{Previous score} (points) and \textbf{previous Priority 1 result} (0/1): a restaurant's kitchen, staff and habits change slowly, so past results were expected to line up with current ones (Section~\ref{subsec:prev}).
+\item \textbf{Risk level} (categories; Level 1 is the comparison group): the city sets it by how much food handling a restaurant does, and more handling gives more chances for a violation.
+\item \textbf{Month} (categories 1-\MonthMax, no December in \YearLast; January is the comparison): summer trade and heat could make temperature control harder; a small effect was expected.
+\item \textbf{Ward} (\NWards{} wards plus ``no ward'' for \NoWardRows{} rows; Ward 1 is the comparison): wards differ in the kind and density of restaurants.
 \end{itemize}
-% NOTE FOR NYLA: the bullets explain the slopes for previous score, risk level, Ward 4 and month.
-% The section brief asks what each slope means; prev_pass_no_p1 and the other wards have no
-% sentence yet.
 
-\input{tables/score_fit}
-\input{tables/score_estimates}
+Neighborhood was left out because it overlaps almost completely with ward (Cram\'er's V = \CramerV) and most of its groups are small; the violation counts were left out because they are not known until the inspection is done. Each equation below gives every estimated coefficient; standard errors and p values are in \texttt{output/tables/model\_score\_estimates.csv} and \texttt{model\_pass\_estimates.csv}.
 
-\begin{figure}[H]\centering
+\subsection{Regression problem: inspection score}\label{subsec:scoremodel}
+
+\textbf{Target:} score (points). Fitted equation (brackets are 1 when the condition holds, else 0):
+{\small\input{tables/score_equation}}
+
+\textbf{Slopes,} holding the others fixed: each extra point of previous score goes with \SPrev{} more points now (t = \SPrevT, the largest in the model). Passing last time adds only \SPrevPass{} points (p = \SPrevPassP) once the previous score is known. Levels 2 and 3 score \SRiskTwo{} and \SRiskThree{} points above Level 1 (\RiskTwoRows{} and \RiskThreeRows{} rows). Every month from February to November averages below January, by \SMonLow{} (\SMonLowName) to \SMonHigh{} points (\SMonHighName). Every ward averages below Ward 1, by \SWardLow{} (\SWardLowName) to \SWardHigh{} points (\SWardHighName, \WardFourRows{} rows). The intercept (\SIntercept) is the prediction for a previous score of 0, outside the data (\PrevMin--\PrevMax), so it has no meaning on its own.
+
+\textbf{Fit.} $R^2$ is \SRsq{} (adjusted \SAdjRsq): the model explains about a quarter of the variation in scores. The root mean squared error is \SRmse{} points. Figure~\ref{fig:scorefit} compares predicted and actual scores. All of these come from the same \NModel{} rows the model was fitted on.
+
+\begin{figure}[htbp]
+\centering
 \includegraphics[width=0.85\linewidth]{model_score_predicted_vs_actual.pdf}
-\caption{Score model: predicted against actual inspection score.}\label{fig:score-pva}
-\end{figure}
-\begin{figure}[H]\centering
-\includegraphics[width=0.85\linewidth]{model_score_errors_vs_predicted.pdf}
-\caption{Score model: prediction errors against predicted score.}\label{fig:score-err}
+\caption{Score model: predicted against actual score (\NModel{} inspections).}\label{fig:scorefit}
 \end{figure}
 
-\subsection{Classification problem: no Priority 1 violation}\label{sec:pass-model}
+\subsection{Classification problem: no Priority 1 violation}\label{subsec:passmodel}
 
-\input{tables/pass_equation}
+\textbf{Target:} pass\_no\_p1 (1 = no Priority 1 violation). Fitted linear probability model:
+{\small\input{tables/pass_equation}}
 
-\textbf{Pass model} (linear probability model): $R^2$ \PassRsq{} (Equation~\eqref{eq:pass}; Tables~\ref{tab:pass-fit} and~\ref{tab:pass-est}; Figure~\ref{fig:pass-pred}). Holding the other predictors fixed:
-\begin{itemize}
-\item Each extra point on the previous score goes with a probability of passing that is \PassPrev{} percentage points higher.
-\item Passing last time goes with a probability \PassPrevPass{} percentage points higher.
-\item Level 2 is \PassLevelTwo{} percentage points higher than Level 1.
-\item Using a \Cutoff{} cutoff, the model classified \CorrectN{} of \ModelRows{} inspections correctly (\CorrectPct\%; Table~\ref{tab:pass-confusion}). Always guessing ``fail'' would get \NaiveN{} right (\NaivePct\%).
-\item \BelowZero{} predictions fall below 0, which no real probability can do.
-\end{itemize}
-% NOTE FOR NYLA: the section brief asks for the share of predictions outside 0 to 1. Your bullet
-% gives the count; the share is in Table~\ref{tab:pass-fit}.
+% NOTE FOR NYLA: from "Level 2 is ... points above" on, "points" means percentage points (the
+% first slope in this paragraph says "percentage-point"); a reader may read it as score points.
+\textbf{Slopes:} each extra point of previous score goes with a \PPrevPP{} percentage-point higher probability of passing (t = \PPrevT, the largest), and passing last time with \PPrevPassPP{} points more. Level 2 is \PRiskTwoPP{} points above Level 1; Level 3 is \PRiskThreePP{} points above but rests on \RiskThreeRows{} rows (p = \PRiskThreeP). Months differ from January by \PMonLow{} (\PMonLowName) to \PMonHigh{} points (\PMonHighName), none with p below \SigLevel. Wards run from \PWardHigh{} (\PWardHighName) to \PWardLow{} points (\PWardLowName) against Ward 1. The intercept (\PIntercept) again lies outside the data.
 
-\input{tables/pass_fit}
-\input{tables/pass_estimates}
+\textbf{Fit.} $R^2$ is \PRsq. Calling a probability of \Cutoff{} or more a pass, the model classifies \CorrectN{} of \NModel{} inspections correctly (\CorrectPct\%, Table~\ref{tab:confusion}); always guessing ``fail'' would get \BaseN{} (\BasePct\%). It catches \TPn{} of the \PassN{} passes (\TPpct\%) and \TNn{} of the \FailN{} fails (\TNpct\%). Predictions run from \PMin{} to \PMax{} (average \PMean, equal to the actual share): \textbf{\OutN{} of \NModel{} (\OutPct\%) fall outside 0 to 1, all below 0}. Figure~\ref{fig:passfit} shows the predictions for each actual result.
+
+\begin{table}[htbp]
+\centering
+\caption{Pass model classification table (cutoff \Cutoff).}\label{tab:confusion}
 \input{tables/pass_confusion}
+\end{table}
 
-\begin{figure}[H]\centering
+\begin{figure}[htbp]
+\centering
 \includegraphics[width=0.85\linewidth]{model_pass_predicted_by_actual.pdf}
-\caption{Pass model: predicted probabilities for inspections with and without a Priority 1 violation.}\label{fig:pass-pred}
+\caption{Pass model: predicted probabilities for inspections with and without a Priority 1 violation.}\label{fig:passfit}
 \end{figure}
 
-\subsection{Predictions for the decision-maker's cases}\label{sec:cases}
+\subsection{Predictions for the decision-maker's cases}\label{subsec:cases}
 
-\textbf{Cases} (Table~\ref{tab:cases})\textbf{:}
-\begin{itemize}
-\item A Ward 7 restaurant with a previous score of \CaseAPrev: predicted score \CaseAScore, pass probability \CaseAProb.
-\item A Ward 4 restaurant that failed last time with an \CaseBPrev: predicted score \CaseBScore, pass probability \CaseBProb. That's impossible as a probability; read it as ``very unlikely to pass''.
-\item A Level 3 restaurant with a previous \CaseCPrev: predicted score \CaseCScore, pass probability \CaseCProb. No inspection in the data has that combination.
-\end{itemize}
-% NOTE FOR NYLA: "that combination" is unclear. Table~\ref{tab:cases} shows that no 2026
-% inspection has Case 3's risk level, month and ward together; the bullet does not say which values.
-
+\begin{table}[htbp]
+\centering
+\caption{Both models' predictions for three inspections the manager might schedule.}\label{tab:cases}
+\small
 \input{tables/cases}
+\end{table}
+
+Table~\ref{tab:cases} gives both models' predictions for the three cases. Case 2's probability of \CaseTwoProb{} is impossible as a probability; read it as ``very unlikely to pass''. No \YearLast{} inspection has Case 3's combination of Level 3, March and Ward 12, so its prediction combines estimates from different groups.

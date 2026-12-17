@@ -1,64 +1,40 @@
-% Written by scripts/16_report_static.R from documentation/wrangling_log.md. Do not edit by hand.
-
-\emph{Written by \texttt{scripts/03\_clean\_data.R}. One row per step of the approved cleaning plan (\texttt{documentation/cleaning\_plan.md}). Rows are raw-file rows up to step 4 and inspections from step 5 on.}
-
-{\scriptsize\setlength{\tabcolsep}{3pt}
-\begin{longtable}{>{\raggedright\arraybackslash}p{0.05\linewidth}>{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedright\arraybackslash}p{0.40\linewidth}>{\raggedright\arraybackslash}p{0.21\linewidth}>{\raggedright\arraybackslash}p{0.06\linewidth}>{\raggedright\arraybackslash}p{0.06\linewidth}}
+% Written by scripts/16_report_static.R from documentation/wrangling_log.md. Do not edit.
+\small
+\begin{longtable}{@{}r>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.38\linewidth}>{\raggedright\arraybackslash}p{0.24\linewidth}rr@{}}
+\caption{Wrangling log: one row per step, from \texttt{documentation/wrangling\_log.md}.}\label{tab:wrangling}\\
 \toprule
-\textbf{Step} & \textbf{Script} & \textbf{What changed} & \textbf{Why} & \textbf{Rows before} & \textbf{Rows after} \\
-\midrule\endhead
-\bottomrule\endfoot
-1 & \texttt{scripts/03\_clean\_data.R} & Left out the \texttt{InspectorComments} column (41,432 values); 38 to 37 columns. & Contains staff names and contact details (approved in CLAUDE.md). & 50,122 & 50,122 \\
-2 & \texttt{scripts/03\_clean\_data.R} & Removed rows that exactly repeat an earlier row (ignoring \texttt{OBJECTID}), keeping the first copy. & Repeats would double-count violations (approved in CLAUDE.md). & 50,122 & 47,305 \\
-3 & \texttt{scripts/03\_clean\_data.R} & Kept the 4 rows whose \texttt{FacilityCategory} is missing, with the category left missing (no change). & No category is given by the publisher; they fall outside the restaurant unit at step 4. & 47,305 & 47,305 \\
-4 & \texttt{scripts/03\_clean\_data.R} & Kept only rows with \texttt{FacilityCategory} = RESTAURANT and \texttt{InspectionType} = Routine (removed 11,978 non-restaurant rows, including the 4 with no category, and 7,157 restaurant follow-up or VerRec rows). & All three problem statements are about routine restaurant inspections. & 47,305 & 28,170 \\
-5 & \texttt{scripts/03\_clean\_data.R} & Rolled up to one row per \texttt{InspectionIDNumber}; added \texttt{n\_violations}, \texttt{n\_priority1}, \texttt{n\_priority2}, \texttt{n\_priority3}; did not carry over \texttt{FoodCodeText}, \texttt{FoodCodeItem}, \texttt{ViolationPriority}, \texttt{ViolationStatus}, \texttt{ViolationPoints}, \texttt{ViolationIDNumber}. & The unit is one inspection (roll-up approved in CLAUDE.md; counts approved in the plan). & 28,170 & 4,664 \\
-6 & \texttt{scripts/03\_clean\_data.R} & Counted each violation ID once within an inspection (16 repeated rows not counted). & The dictionary says the ID is unique per violation. & 4,664 & 4,664 \\
-7 & \texttt{scripts/03\_clean\_data.R} & Kept the 3,234 rows with \texttt{ViolationIDNumber} = -1 through the roll-up without counting them as violations. & Dropping them would lose inspections with no other row; meaning of -1 is undocumented. & 4,664 & 4,664 \\
-8 & \texttt{scripts/03\_clean\_data.R} & Added flag \texttt{same\_day\_pair} = 1 for the 16 inspections that share a restaurant and date with another inspection. & Nothing shows which record is wrong; both are kept. & 4,664 & 4,664 \\
-9 & \texttt{scripts/03\_clean\_data.R} & Added flag \texttt{score\_mismatch} = 1 for the 39 inspections whose score differs from 100 minus their violation points; kept the publisher's score. & The dictionary says scores were recalculated with the current method. & 4,664 & 4,664 \\
-10 & \texttt{scripts/03\_clean\_data.R} & Set the 6 coordinate columns to missing for the 92 inspections whose coordinates are 0. & 0 is not a location in Minneapolis. & 4,664 & 4,664 \\
-11 & \texttt{scripts/03\_clean\_data.R} & Used the first row's coordinates for the 29 inspections whose rows give different coordinates. & Simple and traceable; coordinates are not a main variable. & 4,664 & 4,664 \\
-12 & \texttt{scripts/03\_clean\_data.R} & Kept the 94 inspections whose \texttt{Neighborhood} and \texttt{Ward} are missing, left missing (no change). & Their scores still count in citywide figures. & 4,664 & 4,664 \\
-13 & \texttt{scripts/03\_clean\_data.R} & Dropped the inspection whose address (\texttt{FullAddress}, \texttt{City}, \texttt{State}, \texttt{County}) is missing. & Analyst's decision. & 4,664 & 4,663 \\
-14 & \texttt{scripts/03\_clean\_data.R} & Added flag \texttt{low\_inspection\_id} = 1 for the 11 inspections with an ID under 1,000,000. & Far below the others; nothing shows they are wrong. & 4,663 & 4,663 \\
-15 & \texttt{scripts/03\_clean\_data.R} & Renamed 31 columns to short lower-case names (old and new names in the codebook). & Clearer names in scripts and tables. & 4,663 & 4,663 \\
-16 & \texttt{scripts/03\_clean\_data.R} & Set types: \texttt{inspection\_datetime} to a date-time in Minneapolis time (from UTC); IDs, \texttt{zip\_code}, \texttt{ward} and \texttt{neighborhood} kept as text; \texttt{risk\_level} to an ordered category 1 \textless{} 2 \textless{} 3; \texttt{score}, \texttt{year} and coordinates to numbers. & Matches what each column means (audit section 4.12). & 4,663 & 4,663 \\
-17 & \texttt{scripts/03\_clean\_data.R} & Added \texttt{pass\_no\_p1} = 1 if no row of the inspection has \texttt{ViolationPriority} = Priority1, else 0. & Classification target for S2. & 4,663 & 4,663 \\
-18 & \texttt{scripts/03\_clean\_data.R} & Added \texttt{inspection\_date}, \texttt{month} (1-12) and \texttt{week} (the Monday that starts the inspection's week), from Minneapolis time. & Needed for S2 (month) and S3 (week). & 4,663 & 4,663 \\
-19 & \texttt{scripts/03\_clean\_data.R} & Added \texttt{prev\_score} and \texttt{prev\_pass\_no\_p1} from the same restaurant's most recent routine inspection on an earlier date (for 2026 rows, from 2023-2025 only); missing when there is none. & Drivers known before the inspection, for S2. & 4,663 & 4,663 \\
-20 & \texttt{scripts/03\_clean\_data.R} & Kept all years 2023-2026 in one file with the \texttt{year} column. & S2 filters to 2026 at the modeling step. & 4,663 & 4,663 \\
-21 & \texttt{scripts/03\_clean\_data.R} & Kept only the 21 columns the statements use; dropped 23: \texttt{x}, \texttt{y}, \texttt{objectid}, \texttt{facility\_category}, \texttt{business\_name}, \texttt{full\_address}, \texttt{addr\_num}, \texttt{addr\_num\_suffix}, \texttt{street\_name}, \texttt{street\_type}, \texttt{post\_dir}, \texttt{unit}, \texttt{city}, \texttt{state}, \texttt{county}, \texttt{zip\_code}, \texttt{inspection\_type}, \texttt{inspection\_result}, \texttt{apn}, \texttt{latitude}, \texttt{longitude}, \texttt{x\_webmercator}, \texttt{y\_webmercator}. & Analyst's decision. & 4,663 & 4,663 \\
-\end{longtable}}
-
-
-\subsection*{Shareable copy of the raw file (\texttt{scripts/01\_download\_data.R})}
-
-
-\emph{Made once from \texttt{data/raw/Food\_Inspections.csv} and kept on GitHub so the project reproduces without the raw file. The raw file is unchanged. Details: \texttt{documentation/data\_provenance.md}.}
-
-{\scriptsize\setlength{\tabcolsep}{3pt}
-\begin{longtable}{>{\raggedright\arraybackslash}p{0.04\linewidth}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.30\linewidth}>{\raggedright\arraybackslash}p{0.29\linewidth}>{\raggedright\arraybackslash}p{0.07\linewidth}>{\raggedright\arraybackslash}p{0.07\linewidth}}
+Step & Script & What changed & Why & Rows before & Rows after \\
+\midrule
+\endfirsthead
 \toprule
-\textbf{Step} & \textbf{Script} & \textbf{What changed} & \textbf{Why} & \textbf{Rows before} & \textbf{Rows after} \\
-\midrule\endhead
-\bottomrule\endfoot
-24 & \texttt{scripts/01\_download\_data.R} & Wrote \texttt{data/processed/Food\_Inspections\_no\_comments.csv.gz}: every row and every column of the raw file except \texttt{InspectorComments} (41,432 values left out), same order; 38 to 37 columns. & Lets the repository reproduce the results by itself: the raw file cannot go on GitHub because \texttt{InspectorComments} holds staff names and contact details (analyst's decision, 2026-12-14). & 50,122 & 50,122 \\
-\end{longtable}}
-
-
-\subsection*{Model training file (\texttt{scripts/11\_model\_data.R})}
-
-
-\emph{Written by \texttt{scripts/11\_model\_data.R}. Starts from the processed file (\texttt{data/processed/restaurant\_inspections.rds}) and writes \texttt{data/processed/model\_training\_2026.rds}; the processed file itself is unchanged.}
-
-{\scriptsize\setlength{\tabcolsep}{3pt}
-\begin{longtable}{>{\raggedright\arraybackslash}p{0.05\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.28\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.08\linewidth}>{\raggedright\arraybackslash}p{0.08\linewidth}}
-\toprule
-\textbf{Step} & \textbf{Script} & \textbf{What changed} & \textbf{Why} & \textbf{Rows before} & \textbf{Rows after} \\
-\midrule\endhead
-\bottomrule\endfoot
-22 & \texttt{scripts/11\_model\_data.R} & Kept the 2026 inspections only (removed 3,421 from 2023-2025). & Statement 2 names 2026 as the training history; earlier years only supply each restaurant's previous result (step 19). & 4,663 & 1,242 \\
-23 & \texttt{scripts/11\_model\_data.R} & Dropped the 155 inspections with no previous routine inspection (\texttt{prev\_score} and \texttt{prev\_pass\_no\_p1} missing). & Analyst's decision, 2026-12-13: both are model predictors (documentation/model\_plan.md). & 1,242 & 1,087 \\
-\end{longtable}}
-
+Step & Script & What changed & Why & Rows before & Rows after \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1 & 03\_\allowbreak{}clean\_\allowbreak{}data.R & Left out the \texttt{InspectorComments} column (41,432 values); 38 to 37 columns. & Contains staff names and contact details (approved in CLAUDE.md). & 50,122 & 50,122 \\
+2 & 03\_\allowbreak{}clean\_\allowbreak{}data.R & Removed rows that exactly repeat an earlier row (ignoring \texttt{OBJECTID}), keeping the first copy. & Repeats would double-count violations (approved in CLAUDE.md). & 50,122 & 47,305 \\
+3 & 03\_\allowbreak{}clean\_\allowbreak{}data.R & Kept the 4 rows whose \texttt{FacilityCategory} is missing, with the category left missing (no change). & No category is given by the publisher; they fall outside the restaurant unit at step 4. & 47,305 & 47,305 \\
+4 & 03\_\allowbreak{}clean\_\allowbreak{}data.R & Kept only rows with \texttt{FacilityCategory} = RESTAURANT and \texttt{InspectionType} = Routine (removed 11,978 non-restaurant rows, including the 4 with no category, and 7,157 restaurant follow-up or VerRec rows). & All three problem statements are about routine restaurant inspections. & 47,305 & 28,170 \\
+5 & 03\_\allowbreak{}clean\_\allowbreak{}data.R & Rolled up to one row per \texttt{InspectionIDNumber}; added \texttt{n\_\allowbreak{}violations}, \texttt{n\_\allowbreak{}priority1}, \texttt{n\_\allowbreak{}priority2}, \texttt{n\_\allowbreak{}priority3}; did not carry over \texttt{FoodCodeText}, \texttt{FoodCodeItem}, \texttt{ViolationPriority}, \texttt{ViolationStatus}, \texttt{ViolationPoints}, \texttt{ViolationIDNumber}. & The unit is one inspection (roll-up approved in CLAUDE.md; counts approved in the plan). & 28,170 & 4,664 \\
+6 & 03\_\allowbreak{}clean\_\allowbreak{}data.R & Counted each violation ID once within an inspection (16 repeated rows not counted). & The dictionary says the ID is unique per violation. & 4,664 & 4,664 \\
+7 & 03\_\allowbreak{}clean\_\allowbreak{}data.R & Kept the 3,234 rows with \texttt{ViolationIDNumber} = -1 through the roll-up without counting them as violations. & Dropping them would lose inspections with no other row; meaning of -1 is undocumented. & 4,664 & 4,664 \\
+8 & 03\_\allowbreak{}clean\_\allowbreak{}data.R & Added flag \texttt{same\_\allowbreak{}day\_\allowbreak{}pair} = 1 for the 16 inspections that share a restaurant and date with another inspection. & Nothing shows which record is wrong; both are kept. & 4,664 & 4,664 \\
+9 & 03\_\allowbreak{}clean\_\allowbreak{}data.R & Added flag \texttt{score\_\allowbreak{}mismatch} = 1 for the 39 inspections whose score differs from 100 minus their violation points; kept the publisher's score. & The dictionary says scores were recalculated with the current method. & 4,664 & 4,664 \\
+10 & 03\_\allowbreak{}clean\_\allowbreak{}data.R & Set the 6 coordinate columns to missing for the 92 inspections whose coordinates are 0. & 0 is not a location in Minneapolis. & 4,664 & 4,664 \\
+11 & 03\_\allowbreak{}clean\_\allowbreak{}data.R & Used the first row's coordinates for the 29 inspections whose rows give different coordinates. & Simple and traceable; coordinates are not a main variable. & 4,664 & 4,664 \\
+12 & 03\_\allowbreak{}clean\_\allowbreak{}data.R & Kept the 94 inspections whose \texttt{Neighborhood} and \texttt{Ward} are missing, left missing (no change). & Their scores still count in citywide figures. & 4,664 & 4,664 \\
+13 & 03\_\allowbreak{}clean\_\allowbreak{}data.R & Dropped the inspection whose address (\texttt{FullAddress}, \texttt{City}, \texttt{State}, \texttt{County}) is missing. & Analyst's decision. & 4,664 & 4,663 \\
+14 & 03\_\allowbreak{}clean\_\allowbreak{}data.R & Added flag \texttt{low\_\allowbreak{}inspection\_\allowbreak{}id} = 1 for the 11 inspections with an ID under 1,000,000. & Far below the others; nothing shows they are wrong. & 4,663 & 4,663 \\
+15 & 03\_\allowbreak{}clean\_\allowbreak{}data.R & Renamed 31 columns to short lower-case names (old and new names in the codebook). & Clearer names in scripts and tables. & 4,663 & 4,663 \\
+16 & 03\_\allowbreak{}clean\_\allowbreak{}data.R & Set types: \texttt{inspection\_\allowbreak{}datetime} to a date-time in Minneapolis time (from UTC); IDs, \texttt{zip\_\allowbreak{}code}, \texttt{ward} and \texttt{neighborhood} kept as text; \texttt{risk\_\allowbreak{}level} to an ordered category 1 < 2 < 3; \texttt{score}, \texttt{year} and coordinates to numbers. & Matches what each column means (audit section 4.12). & 4,663 & 4,663 \\
+17 & 03\_\allowbreak{}clean\_\allowbreak{}data.R & Added \texttt{pass\_\allowbreak{}no\_\allowbreak{}p1} = 1 if no row of the inspection has \texttt{ViolationPriority} = Priority1, else 0. & Classification target for S2. & 4,663 & 4,663 \\
+18 & 03\_\allowbreak{}clean\_\allowbreak{}data.R & Added \texttt{inspection\_\allowbreak{}date}, \texttt{month} (1-12) and \texttt{week} (the Monday that starts the inspection's week), from Minneapolis time. & Needed for S2 (month) and S3 (week). & 4,663 & 4,663 \\
+19 & 03\_\allowbreak{}clean\_\allowbreak{}data.R & Added \texttt{prev\_\allowbreak{}score} and \texttt{prev\_\allowbreak{}pass\_\allowbreak{}no\_\allowbreak{}p1} from the same restaurant's most recent routine inspection on an earlier date (for 2026 rows, from 2023-2025 only); missing when there is none. & Drivers known before the inspection, for S2. & 4,663 & 4,663 \\
+20 & 03\_\allowbreak{}clean\_\allowbreak{}data.R & Kept all years 2023-2026 in one file with the \texttt{year} column. & S2 filters to 2026 at the modeling step. & 4,663 & 4,663 \\
+21 & 03\_\allowbreak{}clean\_\allowbreak{}data.R & Kept only the 21 columns the statements use; dropped 23: \texttt{x}, \texttt{y}, \texttt{objectid}, \texttt{facility\_\allowbreak{}category}, \texttt{business\_\allowbreak{}name}, \texttt{full\_\allowbreak{}address}, \texttt{addr\_\allowbreak{}num}, \texttt{addr\_\allowbreak{}num\_\allowbreak{}suffix}, \texttt{street\_\allowbreak{}name}, \texttt{street\_\allowbreak{}type}, \texttt{post\_\allowbreak{}dir}, \texttt{unit}, \texttt{city}, \texttt{state}, \texttt{county}, \texttt{zip\_\allowbreak{}code}, \texttt{inspection\_\allowbreak{}type}, \texttt{inspection\_\allowbreak{}result}, \texttt{apn}, \texttt{latitude}, \texttt{longitude}, \texttt{x\_\allowbreak{}webmercator}, \texttt{y\_\allowbreak{}webmercator}. & Analyst's decision. & 4,663 & 4,663 \\
+22 & 11\_\allowbreak{}model\_\allowbreak{}data.R & Kept the 2026 inspections only (removed 3,421 from 2023-2025). & Statement 2 names 2026 as the training history; earlier years only supply each restaurant's previous result (step 19). & 4,663 & 1,242 \\
+23 & 11\_\allowbreak{}model\_\allowbreak{}data.R & Dropped the 155 inspections with no previous routine inspection (\texttt{prev\_\allowbreak{}score} and \texttt{prev\_\allowbreak{}pass\_\allowbreak{}no\_\allowbreak{}p1} missing). & Analyst's decision, 2026-12-13: both are model predictors (documentation/model\_plan.md). & 1,242 & 1,087 \\
+24 & 01\_\allowbreak{}download\_\allowbreak{}data.R & Wrote \texttt{data/processed/Food\_\allowbreak{}Inspections\_\allowbreak{}no\_\allowbreak{}comments.csv.gz}: every row and every column of the raw file except \texttt{InspectorComments} (41,432 values left out), same order; 38 to 37 columns. & Lets the repository reproduce the results by itself: the raw file cannot go on GitHub because \texttt{InspectorComments} holds staff names and contact details (analyst's decision, 2026-12-14). & 50,122 & 50,122 \\
+\end{longtable}
+\normalsize

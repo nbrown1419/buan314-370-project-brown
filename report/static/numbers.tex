@@ -1,5 +1,27 @@
-% Written by scripts/16_report_static.R from output/tables. Do not edit by hand: rerun the script.
-% Every number quoted in the report text is one of these commands.
+% Written by scripts/16_report_static.R from output/tables, data/processed and documentation.
+% Every number quoted in the report text is one of these commands. Do not edit by hand: rerun the script.
+\newcommand{\DownloadDate}{2 December 2026}
+\newcommand{\UpdateDate}{27 November 2026}
+\newcommand{\DictVersion}{September 2024}
+\newcommand{\RawRows}{50,122}
+\newcommand{\RawCols}{38}
+\newcommand{\RoutineFreq}{12, 18 or 24}
+\newcommand{\FirstDate}{3 January 2023}
+\newcommand{\LastDate}{18 November 2026}
+\newcommand{\LastDayMonth}{18 November}
+\newcommand{\YearFirst}{2023}
+\newcommand{\YearLast}{2026}
+\newcommand{\YearPrior}{2025}
+\newcommand{\YearNext}{2027}
+\newcommand{\YearA}{2023}
+\newcommand{\YearB}{2024}
+\newcommand{\YearC}{2025}
+\newcommand{\YearD}{2026}
+\newcommand{\NInsp}{4,663}
+\newcommand{\ProcCols}{21}
+\newcommand{\Restaurants}{1,555}
+\newcommand{\NWards}{13}
+\newcommand{\NNbhd}{84}
 \newcommand{\ScoreMedian}{94}
 \newcommand{\ScoreMean}{93.08}
 \newcommand{\ScoreQone}{90}
@@ -7,116 +29,174 @@
 \newcommand{\PerfectN}{992}
 \newcommand{\PerfectPct}{21.3}
 \newcommand{\ScoreMin}{32}
-\newcommand{\TopNbhdN}{748}
-\newcommand{\TopNbhdRest}{239}
-\newcommand{\TopFourN}{1,467}
-\newcommand{\TopFourPct}{31.5}
-\newcommand{\SmallNbhdN}{37}
-\newcommand{\NbhdRows}{85}
 \newcommand{\AnyPoneN}{2,751}
 \newcommand{\AnyPonePct}{59.0}
+\newcommand{\NoPoneN}{1,912}
 \newcommand{\TwoPoneN}{1,188}
 \newcommand{\TwoPonePct}{25.5}
-\newcommand{\LevelOneN}{3,848}
-\newcommand{\LevelOnePct}{82.5}
-\newcommand{\LevelTwoN}{707}
-\newcommand{\LevelTwoPct}{15.2}
-\newcommand{\LevelThreeN}{108}
-\newcommand{\LevelThreePct}{2.3}
+\newcommand{\LevOneN}{3,848}
+\newcommand{\LevOnePct}{82.5}
+\newcommand{\LevTwoN}{707}
+\newcommand{\LevTwoPct}{15.2}
+\newcommand{\LevThreeN}{108}
+\newcommand{\LevThreePct}{2.3}
+\newcommand{\TopNbhdName}{Downtown West}
+\newcommand{\TopNbhdN}{748}
+\newcommand{\TopNbhdRest}{239}
+\newcommand{\TopK}{4}
+\newcommand{\TopKN}{1,467}
+\newcommand{\TopKPct}{31.5}
+\newcommand{\SmallGroups}{37}
+\newcommand{\NbhdGroups}{85}
+\newcommand{\NoNbhdN}{93}
+\newcommand{\NoNbhdPct}{2.0}
+\newcommand{\MinN}{30}
+\newcommand{\BigNbhd}{47}
+\newcommand{\HighMedName}{Shingle Creek}
+\newcommand{\HighMedN}{1}
+\newcommand{\HighMed}{100}
+\newcommand{\LowMedName}{Folwell}
+\newcommand{\LowMedN}{8}
+\newcommand{\LowMed}{75}
 \newcommand{\CityMedian}{94}
-\newcommand{\HighMedian}{100}
-\newcommand{\HighMedianN}{1}
-\newcommand{\LowMedian}{75}
-\newcommand{\LowMedianN}{8}
-\newcommand{\BigNbhdN}{47}
-\newcommand{\LowShare}{19.4}
-\newcommand{\LowShareWith}{7}
-\newcommand{\LowShareN}{36}
+\newcommand{\HighShareName}{South Uptown}
+\newcommand{\HighShareA}{38}
+\newcommand{\HighShareB}{44}
 \newcommand{\HighShare}{86.4}
-\newcommand{\HighShareWith}{38}
-\newcommand{\HighShareN}{44}
+\newcommand{\LowShareName}{Northeast Park}
+\newcommand{\LowShareA}{7}
+\newcommand{\LowShareB}{36}
+\newcommand{\LowShare}{19.4}
+\newcommand{\ShareGap}{67}
 \newcommand{\AllPoneMaxN}{12}
-\newcommand{\HighMix}{43.2}
-\newcommand{\HighMixWith}{19}
-\newcommand{\HighMixN}{44}
-\newcommand{\LowMix}{0}
-\newcommand{\LowMixWith}{0}
-\newcommand{\LowMixN}{38}
-\newcommand{\MedianNoPone}{100}
-\newcommand{\MedianPone}{92}
+\newcommand{\MixHighName}{South Uptown}
+\newcommand{\MixHighPct}{43.2}
+\newcommand{\MixHighA}{19}
+\newcommand{\MixHighB}{44}
+\newcommand{\MixLowName}{Elliot Park}
+\newcommand{\MixLowPct}{0}
+\newcommand{\MixLowA}{0}
+\newcommand{\MixLowB}{38}
+\newcommand{\MedNoPone}{100}
+\newcommand{\MedPone}{92}
 \newcommand{\OverlapN}{404}
 \newcommand{\OverlapPct}{21.1}
-\newcommand{\ShareYearA}{61.5}
-\newcommand{\WithYearA}{624}
+\newcommand{\ShareA}{61.5}
+\newcommand{\WithA}{624}
+\newcommand{\ShareB}{61.0}
+\newcommand{\ShareC}{59.2}
+\newcommand{\ShareD}{54.9}
+\newcommand{\WithD}{682}
+\newcommand{\ND}{1,242}
+\newcommand{\MedC}{94}
+\newcommand{\MedD}{96}
+\newcommand{\AboveAllWord}{nine}
+\newcommand{\BelowAllWord}{eight}
 \newcommand{\NYearA}{1,015}
-\newcommand{\ShareYearB}{61.0}
-\newcommand{\ShareYearC}{59.2}
-\newcommand{\ShareYearD}{54.9}
-\newcommand{\WithYearD}{682}
-\newcommand{\NYearD}{1,242}
-\newcommand{\MedianYearC}{94}
-\newcommand{\MedianYearD}{96}
-\newcommand{\AboveAllYears}{Nine}
-\newcommand{\BelowAllYears}{eight}
 \newcommand{\AfterPonePct}{67.8}
-\newcommand{\AfterPoneWith}{1,283}
-\newcommand{\AfterPoneN}{1,891}
+\newcommand{\AfterPoneA}{1,283}
+\newcommand{\AfterPoneB}{1,891}
 \newcommand{\AfterNonePct}{42.1}
-\newcommand{\AfterNoneWith}{512}
-\newcommand{\AfterNoneN}{1,217}
-\newcommand{\PatternNbhd}{27}
+\newcommand{\AfterNoneA}{512}
+\newcommand{\AfterNoneB}{1,217}
+\newcommand{\PatternHolds}{27}
 \newcommand{\PatternOf}{29}
-\newcommand{\ScoreRsq}{0.252}
-\newcommand{\ScoreRsqTwo}{0.25}
-\newcommand{\ScoreRMSE}{5.6}
-\newcommand{\ScorePrev}{0.39}
-\newcommand{\ScoreLevelTwo}{2.1}
-\newcommand{\ScoreLevelThree}{2.6}
-\newcommand{\ScoreWardFour}{7.4}
-\newcommand{\MonthMin}{0}
-\newcommand{\MonthMax}{2}
-\newcommand{\PassRsq}{0.152}
-\newcommand{\PassRsqTwo}{0.15}
-\newcommand{\PassPrev}{1.6}
-\newcommand{\PassPrevPass}{13.2}
-\newcommand{\PassLevelTwo}{11.8}
-\newcommand{\CorrectN}{720}
-\newcommand{\ModelRows}{1,087}
-\newcommand{\CorrectPct}{66.2}
-\newcommand{\NaiveN}{585}
-\newcommand{\NaivePct}{53.8}
-\newcommand{\BeatsNaive}{12}
-\newcommand{\BelowZero}{12}
-\newcommand{\CaseAPrev}{94}
-\newcommand{\CaseAScore}{93.2}
-\newcommand{\CaseAProb}{0.58}
-\newcommand{\CaseBPrev}{80}
-\newcommand{\CaseBScore}{82.2}
-\newcommand{\CaseBProb}{$-$0.05}
-\newcommand{\CaseCPrev}{100}
-\newcommand{\CaseCScore}{99.6}
-\newcommand{\CaseCProb}{0.80}
-\newcommand{\NoPrevDropped}{155}
-\newcommand{\NoNbhdN}{93}
-\newcommand{\SnapshotDate}{2 December 2026}
-\newcommand{\YearA}{2023}
-\newcommand{\YearB}{2024}
-\newcommand{\YearC}{2025}
-\newcommand{\YearD}{2026}
-\newcommand{\NextYear}{2027}
-\newcommand{\MinInspections}{30}
-\newcommand{\Cutoff}{0.5}
-\newcommand{\PerfectScore}{100}
-\newcommand{\Inspections}{4,663}
+\newcommand{\SubQWord}{ten}
 \newcommand{\CorrRowsMin}{3,108}
 \newcommand{\CorrRowsMax}{4,663}
-\newcommand{\TopCount}{4}
-\newcommand{\AllShare}{100}
-\newcommand{\YearsWord}{four}
-\newcommand{\TopNbhdName}{Downtown West}
-\newcommand{\HighMedianName}{Shingle Creek}
-\newcommand{\LowMedianName}{Folwell}
-\newcommand{\LowShareName}{Northeast Park}
-\newcommand{\HighShareName}{South Uptown}
-\newcommand{\HighMixName}{South Uptown}
-\newcommand{\LowMixName}{Elliot Park}
+\newcommand{\rScorePone}{$-$0.86}
+\newcommand{\rScoreViol}{$-$0.79}
+\newcommand{\rScorePass}{0.60}
+\newcommand{\rPrevScore}{0.44}
+\newcommand{\rPrevPass}{0.26}
+\newcommand{\rPrevPassScore}{0.26}
+\newcommand{\rPrevPassPass}{0.25}
+\newcommand{\rYearMonthMax}{0.08}
+\newcommand{\NModel}{1,087}
+\newcommand{\NTrainYear}{1,242}
+\newcommand{\NNoPrev}{155}
+\newcommand{\NoPrevPct}{12.5}
+\newcommand{\MonthMax}{11}
+\newcommand{\NoWardRows}{19}
+\newcommand{\CramerV}{0.958}
+\newcommand{\RiskTwoRows}{167}
+\newcommand{\RiskThreeRows}{24}
+\newcommand{\WardFourRows}{22}
+\newcommand{\SIntercept}{60.2}
+\newcommand{\SPrev}{0.39}
+\newcommand{\SPrevT}{11.49}
+\newcommand{\SPrevPass}{0.05}
+\newcommand{\SPrevPassP}{0.92}
+\newcommand{\SRiskTwo}{2.1}
+\newcommand{\SRiskThree}{2.6}
+\newcommand{\SMonLowName}{June}
+\newcommand{\SMonLow}{0.1}
+\newcommand{\SMonHighName}{July}
+\newcommand{\SMonHigh}{1.9}
+\newcommand{\SWardLowName}{Ward 5}
+\newcommand{\SWardLow}{0.4}
+\newcommand{\SWardHighName}{Ward 4}
+\newcommand{\SWardHigh}{7.4}
+\newcommand{\PrevMin}{56}
+\newcommand{\PrevMax}{100}
+\newcommand{\SRsq}{0.252}
+\newcommand{\SAdjRsq}{0.233}
+\newcommand{\SRsqTwo}{0.25}
+\newcommand{\SRsqPct}{25}
+\newcommand{\SRmse}{5.58}
+\newcommand{\SRmseOne}{5.6}
+\newcommand{\PIntercept}{$-$0.99}
+\newcommand{\PPrevPP}{1.6}
+\newcommand{\PPrevT}{5.62}
+\newcommand{\PPrevPassPP}{13.2}
+\newcommand{\PRiskTwoPP}{11.8}
+\newcommand{\PRiskThreePP}{16.0}
+\newcommand{\PRiskThreeP}{0.10}
+\newcommand{\PMonLowName}{November}
+\newcommand{\PMonLow}{$-$3.3}
+\newcommand{\PMonHighName}{April}
+\newcommand{\PMonHigh}{+10.0}
+\newcommand{\SigLevel}{0.05}
+\newcommand{\PWardHighName}{Ward 5}
+\newcommand{\PWardHigh}{+11.0}
+\newcommand{\PWardLowName}{Ward 4}
+\newcommand{\PWardLow}{$-$28.0}
+\newcommand{\PWardFourPP}{28}
+\newcommand{\SWardFour}{7.4}
+\newcommand{\PRsq}{0.152}
+\newcommand{\PRsqTwo}{0.15}
+\newcommand{\Cutoff}{0.5}
+\newcommand{\CorrectN}{720}
+\newcommand{\CorrectPct}{66.2}
+\newcommand{\BaseN}{585}
+\newcommand{\BasePct}{53.8}
+\newcommand{\BeatPP}{12}
+\newcommand{\TPn}{305}
+\newcommand{\PassN}{502}
+\newcommand{\TPpct}{60.8}
+\newcommand{\TNn}{415}
+\newcommand{\FailN}{585}
+\newcommand{\TNpct}{70.9}
+\newcommand{\PMin}{$-$0.33}
+\newcommand{\PMax}{0.96}
+\newcommand{\PMean}{0.46}
+\newcommand{\OutN}{12}
+\newcommand{\OutPct}{1.1}
+\newcommand{\CaseTwoProb}{$-$0.05}
+\newcommand{\StepTwoBefore}{50,122}
+\newcommand{\StepTwoAfter}{47,305}
+\newcommand{\NonRestRows}{11,978}
+\newcommand{\FollowRows}{7,157}
+\newcommand{\StepFourAfter}{28,170}
+\newcommand{\StepFiveAfter}{4,664}
+\newcommand{\StepThirteenAfter}{4,663}
+\newcommand{\StepTwentyTwoAfter}{1,242}
+\newcommand{\StepTwentyThreeAfter}{1,087}
+\newcommand{\MismatchN}{39}
+\newcommand{\SameDayN}{16}
+\newcommand{\StepsClean}{1--21}
+\newcommand{\StepsModel}{22--23}
+\newcommand{\StepsShare}{24}
+\newcommand{\PrevMissN}{1,555}
+\newcommand{\PrevMissPct}{33.3}
+\newcommand{\AllowedNbhd}{84}

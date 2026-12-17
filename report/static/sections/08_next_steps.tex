@@ -1,10 +1,13 @@
+% Section 8: the analyst's text.
 \section{Next steps}\label{sec:next}
 
-% NOTE FOR NYLA: your draft has no text for this section: how the predictions could be tested
-% and improved in BUAN 381, and what further data the prescriptive statement would need. The
-% prescriptive statement is repeated below from README.md, as you wrote it; it names the
-% decision, the objective and the constraints.
+\textbf{Testing and improving the predictions in BUAN 381.} Score \YearNext{} inspections (or hold back the last months of \YearLast) and compare the error and accuracy with those above; use cross-validation to compare the full models with simpler ones; try logistic regression, which keeps probabilities between 0 and 1; set the cutoff by the cost of a missed violation against an unneeded visit; add information known at scheduling, such as time since the last inspection and the trend in past scores; and build a separate rule for first inspections.
 
-\begin{quote}
-\textbf{\StatementThreeType.} \StatementThree
-\end{quote}
+\textbf{The prescriptive statement.} Each week of next year, the county environmental health operations manager decides how many routine Minneapolis restaurant inspections to schedule in each neighborhood, using the predicted failure probabilities (1 minus the predicted pass probability) from Statement~\ref{st:pred}. The objective is to maximize the expected number of routine inspections per week that find a Priority 1 violation (the sum of predicted failure probabilities over scheduled inspections). This is subject to a weekly inspection cap, a minimum inspection frequency for each risk level, and a revisit-lag limit for follow-ups, so that limited inspector time goes to the neighborhoods where violations are most likely.
+
+\begin{itemize}
+\item \textbf{Decision:} how many routine inspections to schedule in each neighborhood each week of \YearNext.
+\item \textbf{Objective:} maximize the expected number of inspections per week that find a Priority 1 violation (the sum of 1 minus the predicted pass probability).
+\item \textbf{Constraints:} a weekly inspection cap, a minimum frequency for each risk level (every \RoutineFreq{} months), and a revisit-lag limit for follow-ups.
+\item \textbf{Further data needed:} active restaurants with their last inspection date and next due date; inspector numbers and weekly capacity; the city's frequency and follow-up rules; travel times or inspector areas; and \YearNext{} predictions, capped at 0 and 1 and tested on held-out inspections.
+\end{itemize}

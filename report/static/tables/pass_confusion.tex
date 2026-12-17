@@ -1,13 +1,11 @@
-% Written by scripts/16_report_static.R from output/tables/model_pass_confusion.csv
-\begin{table}[htbp]\centering\small
-\caption{Pass model: predicted against actual result, calling a predicted probability of 0.5 or more a yes.}\label{tab:pass-confusion}
-\begin{tabular}{lrrr}
+% Written by scripts/16_report_static.R from output/tables/model_pass_confusion.csv. Do not edit.
+\begin{tabular}{@{}lrrr@{}}
 \toprule
-\textbf{Predicted} & \textbf{Actual yes} & \textbf{Actual no} & \textbf{Total} \\
+Predicted & Actual pass (no P1) & Actual fail (P1 found) & Total \\
 \midrule
-Yes (1): probability 0.5 or more & 305 & 170 & 475 \\
-No (0): probability below 0.5 & 197 & 415 & 612 \\
+Pass: probability 0.5 or more & 305 & 170 & 475 \\
+Fail: probability below 0.5 & 197 & 415 & 612 \\
+\midrule
 Total & 502 & 585 & 1,087 \\
 \bottomrule
 \end{tabular}
-\end{table}

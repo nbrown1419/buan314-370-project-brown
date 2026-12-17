@@ -1,0 +1,30 @@
+% Appendices: the analyst's text around tables built from documentation/codebook.md and
+% documentation/wrangling_log.md by scripts/16_report_static.R.
+\section{Codebook}\label{app:codebook}
+
+Processed file \texttt{data/processed/restaurant\_inspections.rds}: \NInsp{} rows, \ProcCols{} columns. Definitions are quoted from the city's data dictionary (\DictVersion); variables the dictionary does not define are marked UNDOCUMENTED. Step numbers refer to the wrangling log (Appendix~\ref{app:wrangling}). Written by \texttt{scripts/04\_write\_codebook.R}.
+
+\input{appendix/codebook}
+
+\textbf{How the 0 and 1 variables are coded.} pass\_no\_p1 = 1 when no violation of the inspection is Priority 1, 0 when at least one is. prev\_pass\_no\_p1 is the same for the restaurant's previous routine inspection, missing when there is none. same\_day\_pair, score\_mismatch and low\_inspection\_id are data-quality flags (1 = flagged). The \AllowedNbhd{} allowed neighborhood names and the columns dropped during cleaning are listed in \texttt{documentation/codebook.md}.
+
+\clearpage
+\section{Wrangling log}\label{app:wrangling}
+
+Rows are raw-file rows up to step 4 and inspections from step 5 on. Steps \StepsClean{} are in \texttt{scripts/03\_clean\_data.R}; steps \StepsModel{} build the model file in \texttt{scripts/11\_model\_data.R}; step \StepsShare{} made the shareable copy of the raw file in \texttt{scripts/01\_download\_data.R}. Source: \texttt{documentation/wrangling\_log.md}.
+
+\input{appendix/wrangling_log}
+
+\clearpage
+\section{AI-use statement}\label{app:ai}
+
+I used Claude Code (Anthropic's AI coding assistant) throughout this project.
+
+\begin{itemize}
+% NOTE FOR NYLA: this says Claude "assembled this draft paper"; for this LaTeX version it also
+% laid out the report from your draft text. Left as written.
+\item \textbf{What Claude did:} it wrote and ran the R scripts, drafted the documentation files, built the figures and the HTML report from my instructions, and assembled this draft paper from the repository's results and my draft text.
+\item \textbf{What I did:} I am the analyst and decision-maker. I wrote the problem statements, approved every cleaning step, chose the exploration questions, the chart forms and the model predictors, decided how missing values were handled, and decided the interpretation of the results. Claude drafted some of the wording, which I checked against the estimates and revised.
+\item \textbf{How it is recorded:} the standing rules I gave the assistant are in \texttt{CLAUDE.md}, and every prompt I gave, with what came back and the files changed, is in \texttt{documentation/prompt\_log.md}.
+\item \textbf{How it was checked:} each step was checked against printed summary tables, with counts shown beside every average and share. The whole analysis reruns from the raw data with one script.
+\end{itemize}

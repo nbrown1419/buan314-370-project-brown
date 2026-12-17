@@ -1,14 +1,8 @@
-% Written by scripts/16_report_static.R from output/tables/model_pass_estimates.csv
-\begin{equation}\label{eq:pass}
-\begin{split}
-\widehat{P}(\text{pass\_no\_p1} = 1) &= -0.9868 + 0.0155\,\text{prev\_score} + 0.1322\,\text{prev\_pass\_no\_p1} + 0.1179\,[\text{risk\_level} = \text{2}] \\
-&\quad + 0.1601\,[\text{risk\_level} = \text{3}] + 0.0019\,[\text{month} = \text{2}] + 0.0013\,[\text{month} = \text{3}] \\
-&\quad + 0.1001\,[\text{month} = \text{4}] + 0.0077\,[\text{month} = \text{5}] + 0.0633\,[\text{month} = \text{6}] \\
-&\quad + 0.0367\,[\text{month} = \text{7}] - 0.0209\,[\text{month} = \text{8}] + 0.0641\,[\text{month} = \text{9}] \\
-&\quad - 0.0230\,[\text{month} = \text{10}] - 0.0333\,[\text{month} = \text{11}] - 0.1264\,[\text{ward} = \text{2}] \\
-&\quad - 0.1638\,[\text{ward} = \text{3}] - 0.2796\,[\text{ward} = \text{4}] + 0.1099\,[\text{ward} = \text{5}] \\
-&\quad - 0.0527\,[\text{ward} = \text{6}] - 0.0599\,[\text{ward} = \text{7}] - 0.1739\,[\text{ward} = \text{8}] \\
-&\quad - 0.0217\,[\text{ward} = \text{9}] - 0.1577\,[\text{ward} = \text{10}] - 0.1615\,[\text{ward} = \text{11}] \\
-&\quad - 0.0575\,[\text{ward} = \text{12}] - 0.0005\,[\text{ward} = \text{13}] - 0.2137\,[\text{ward} = \text{(no ward)}]
-\end{split}
-\end{equation}
+% Written by scripts/16_report_static.R from output/tables/model_pass_estimates.csv. Do not edit.
+\begin{align*}
+\widehat{P}(\text{pass}) &= -0.987 + 0.0155\,\text{prev\_score} + 0.132\,\text{prev\_pass\_no\_p1} + 0.118\,[\text{risk 2}] + 0.160\,[\text{risk 3}] \\
+&\quad + 0.002\,[\text{Feb}] + 0.001\,[\text{Mar}] + 0.100\,[\text{Apr}] + 0.008\,[\text{May}] + 0.063\,[\text{Jun}] + 0.037\,[\text{Jul}] - 0.021\,[\text{Aug}] \\
+&\quad + 0.064\,[\text{Sep}] - 0.023\,[\text{Oct}] - 0.033\,[\text{Nov}] - 0.126\,[\text{w2}] - 0.164\,[\text{w3}] - 0.280\,[\text{w4}] + 0.110\,[\text{w5}] \\
+&\quad - 0.053\,[\text{w6}] - 0.060\,[\text{w7}] - 0.174\,[\text{w8}] - 0.022\,[\text{w9}] - 0.158\,[\text{w10}] - 0.162\,[\text{w11}] - 0.058\,[\text{w12}] \\
+&\quad - 0.001\,[\text{w13}] - 0.214\,[\text{no ward}]
+\end{align*}

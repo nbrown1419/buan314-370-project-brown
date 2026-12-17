@@ -1,25 +1,14 @@
-% Written by scripts/16_report_static.R from output/tables/model_case_predictions.csv
-\begin{table}[htbp]\centering\footnotesize
-\caption{Predictions from both models for the three cases.}\label{tab:cases}
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}}
+% Written by scripts/16_report_static.R from output/tables/model_case_predictions.csv. Do not edit.
+\begin{tabular}{@{}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}@{}}
 \toprule
-\textbf{Item} & \textbf{Case 1} & \textbf{Case 2} & \textbf{Case 3} \\
+% NOTE FOR NYLA: the three column headings are your wording from the draft; the case descriptions in output/tables/model_case_predictions.csv are worded slightly differently.
+ & Case 1: typical full-service & Case 2: problems last time & Case 3: low-risk, perfect last time \\
 \midrule
-description & Typical full-service restaurant & Restaurant that had problems last time & Low-risk restaurant with a perfect last inspection \\
-prev score & 94 & 80 & 100 \\
-prev pass no p1 & 1 & 0 & 1 \\
-risk level & 1 & 1 & 3 \\
-month & 7 & 8 & 3 \\
-ward & 7 & 4 & 12 \\
-predicted score points & 93.2218 & 82.1922 & 99.5736 \\
-predicted probability no p1 & 0.5815 & $-$0.0454 & 0.8017 \\
-predicted yes at 0.5 & Yes & No & Yes \\
-outside data & None: every value is inside the data & None: every value is inside the data & None: every value is inside the data \\
-rows same ward & 214 & 22 & 61 \\
-rows same risk level & 896 & 896 & 24 \\
-rows same month & 127 & 104 & 102 \\
-rows same risk month ward & 22 & 5 & 0 \\
-prev score range in data & 56 to 100 & 56 to 100 & 56 to 100 \\
+Previous score / passed last time & 94 / yes & 80 / no & 100 / yes \\
+Risk level, month, ward & 1, July, 7 & 1, August, 4 & 3, March, 12 \\
+Predicted score & 93.2 & 82.2 & 99.6 \\
+Predicted probability of passing & 0.58 (pass) & $-$0.05 (fail) & 0.80 (pass) \\
+Model rows with same ward / risk / month & 214 / 896 / 127 & 22 / 896 / 104 & 61 / 24 / 102 \\
+Rows with all three together & 22 & 5 & 0 \\
 \bottomrule
 \end{tabular}
-\end{table}

@@ -1,7 +1,9 @@
-% main.tex -- static report, compiled in Overleaf (pdfLaTeX, BibTeX).
-% The analyst's text is in sections/*.tex. Everything in numbers.tex, meta.tex, tables/,
-% appendix/, figures/ and references.bib is written by scripts/16_report_static.R from
-% output/ and documentation/: rerun that script rather than editing those files.
+% main.tex -- static report, compiled in Overleaf (pdfLaTeX, then BibTeX, then pdfLaTeX twice;
+% Overleaf does this by itself).
+% The analyst's text is in sections/*.tex: her draft sentences as written, with every number
+% replaced by a command from numbers.tex. numbers.tex, tables/, appendix/, figures/ and
+% references.bib are written by scripts/16_report_static.R from output/ and documentation/:
+% rerun that script rather than editing them.
 % Comments starting with "% NOTE FOR NYLA:" mark points for the analyst to decide.
 \documentclass[11pt]{article}
 \usepackage[utf8]{inputenc}
@@ -16,43 +18,46 @@
 \usepackage{pdflscape}
 \usepackage{caption}
 \usepackage{float}
-\usepackage[numbers]{natbib}
+\usepackage{enumitem}
+\usepackage{natbib}
 \usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
 \captionsetup{font=small,labelfont=bf}
 \graphicspath{{figures/}}
 \setlength{\parskip}{0.4em}
+\setlength{\parindent}{0pt}
 
 \input{numbers}
-\input{meta}
 
 \begin{document}
 
-% ---- Title page ----------------------------------------------------------------------
+% ---- Title page ------------------------------------------------------------------------
 \begin{titlepage}
 \centering
 \vspace*{3cm}
-% NOTE FOR NYLA: the title is the project title from README.md. Change it in README.md
-% (first line) if you want a different report title; the script copies it here.
-{\LARGE\bfseries \ProjectTitle\par}
+{\LARGE\bfseries Routine Restaurant Inspections in Minneapolis\par}
+\vspace{0.8cm}
+{\large\itshape Neighborhood differences in scores and Priority 1 violations, and two linear models to predict them\par}
 \vspace{1.5cm}
-{\large \AuthorName\par}
-\vspace{0.5cm}
-{\large \CourseName\par}
-\vspace{0.5cm}
+{\large Nyla Brown\par}
+\vspace{0.4cm}
+{\large BUAN 314-370\par}
+\vspace{0.4cm}
+% NOTE FOR NYLA: your draft has a typed date; \today prints the date Overleaf compiles the report.
 {\large \today\par}
+\vspace{0.8cm}
+{\large\bfseries DRAFT\par}
 \vfill
-\begin{tabular}{>{\raggedleft\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.65\linewidth}}
-Repository: & \RepoURL \\[0.4em]
-% NOTE FOR NYLA: the two addresses below are still the placeholders in README.md. Put the real
-% addresses in the README's "Reports and recording" table and rerun scripts/16_report_static.R.
-Interactive report: & \InteractiveURL \\[0.4em]
-Recording: & \RecordingURL \\
+\begin{tabular}{rl}
+Repository: & \url{https://github.com/nbrown1419/buan314-370-project-brown} \\[0.4em]
+% NOTE FOR NYLA: the interactive report address is still the placeholder from your draft.
+Interactive report: & [LINK TO INTERACTIVE REPORT] \\
 \end{tabular}
 \vspace{2cm}
 \end{titlepage}
 
 \input{sections/00_executive_summary}
+\clearpage
 \tableofcontents
 \clearpage
 \input{sections/01_business_problem}
@@ -64,22 +69,19 @@ Recording: & \RecordingURL \\
 \input{sections/07_limitations}
 \input{sections/08_next_steps}
 
+% ---- References ------------------------------------------------------------------------
+% NOTE FOR NYLA: your draft lists these three sources but does not cite them in the text, so
+% \nocite{*} prints all three. If you want in-text citations, add \citep{mpls_food_inspections}
+% (data, Section 2), \citep{mpls_data_dictionary} (dictionary, Section 2 and Appendix A) and
+% \citep{mpls_inspection_reports} (the 12, 18 or 24 months in Section 1).
 \clearpage
-% NOTE FOR NYLA: the draft cites nothing in its text, so every entry is listed with \nocite{*}:
-% the data, the data dictionary, R and the nine packages the scripts load.
 \nocite{*}
-\bibliographystyle{plainnat}
+\bibliographystyle{apalike}
 \bibliography{references}
 
+% ---- Appendices --------------------------------------------------------------------------
 \clearpage
 \appendix
-\section{Codebook}\label{app:codebook}
-\input{appendix/codebook}
-\clearpage
-\section{Wrangling log}\label{app:wrangling}
-\input{appendix/wrangling_log}
-\clearpage
-\section{AI-use statement}\label{app:ai}
-\input{appendix/ai_use}
+\input{sections/09_appendices}
 
 \end{document}

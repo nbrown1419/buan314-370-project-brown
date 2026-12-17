@@ -1,8 +1,13 @@
+% Section 2: the analyst's text.
 \section{Data}\label{sec:data}
 
-% NOTE FOR NYLA: your draft has no text for this section (source and provenance, what one row is,
-% size and coverage). The data citation is \citet{mpls_food_inspections}; the dictionary is
-% \citet{mpls_data_dictionary}. Table~\ref{tab:key-vars} is ready; it is not referred to in any
-% text yet. Its variables are my choice: the ones the sub-questions and the models use.
+The data are the \emph{Food Inspections} (bulk health inspection) data published by the Minneapolis Health Department, Environmental Health, on the City of Minneapolis open data portal under a CC0 1.0 public-domain dedication. The file (\RawRows{} rows, \RawCols{} columns) and the city's data dictionary were downloaded by script on \DownloadDate; the publisher last updated the data on \UpdateDate{} and refreshes it weekly. It covers routine and follow-up inspections at currently active food businesses for the current year and the three before it. The \texttt{InspectorComments} column, which holds staff names and contact details, is left out of everything published.
 
+In the raw file \textbf{one row is one violation}, so an inspection with several violations has several rows. After cleaning, \textbf{one row is one routine restaurant inspection}: \NInsp{} inspections of \Restaurants{} restaurants, dated \FirstDate{} to \LastDate, in \NNbhd{} neighborhoods and \NWards{} wards (\NoNbhdN{} inspections, \NoNbhdPct\%, have no neighborhood or ward). The model file holds the \NModel{} inspections from \YearLast{} that have a previous routine inspection. Table~\ref{tab:keyvars} lists the key variables; the full codebook is Appendix~\ref{app:codebook}.
+
+\begin{table}[htbp]
+\centering
+\caption{Key variables (from the codebook, Appendix~\ref{app:codebook}). Missing counts are out of \NInsp{} inspections.}\label{tab:keyvars}
+\small
 \input{tables/key_variables}
+\end{table}

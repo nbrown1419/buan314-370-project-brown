@@ -1,488 +1,416 @@
 # 16_report_static.R
 # Builds the generated parts of the LaTeX report in report/static/ (compiled in
 # Overleaf). The analyst's text is in report/static/main.tex and
-# report/static/sections/*.tex, which are written by hand (the analyst's draft
-# sentences, with each number replaced by a command from numbers.tex) and are
-# never touched by this script. No number in the report is typed by hand.
+# report/static/sections/*.tex: her draft sentences as written, with every number
+# replaced by a command defined in numbers.tex. Those files are written by hand
+# and never touched here, so no number in the report is typed by hand.
 #
-# Reads:  output/tables/*.csv and *.txt     (numbers and tables)
-#         output/figures/*.pdf, corr_heatmap.png (figures)
-#         documentation/codebook.md, documentation/wrangling_log.md (appendices, key-variable
-#                                           and cleaning tables)
-#         documentation/eda_plan.md         (sub-question wording, used as headings)
-#         documentation/data_provenance.md  (data citation: addresses, access date)
-#         README.md                         (title, author, course, problem statements,
-#                                           report links, AI-use statement)
-# Writes: report/static/numbers.tex         every number quoted in the text, as a command
-#         report/static/meta.tex            title page details, sub-question headings and the
-#                                           three problem statements, as commands
-#         report/static/tables/*.tex        the tables and the two fitted equations
-#         report/static/appendix/*.tex      codebook, wrangling log, AI-use statement
-#         report/static/references.bib      data citation, data dictionary, R and packages
-#         report/static/figures/*           copies of the figures the report uses
-# Stops:  if a figure or table the report needs is missing.
+# Reads:  output/tables/*.csv              numbers in the text, and every table
+#         output/figures/*.pdf             the five figures the draft uses (copied)
+#         data/processed/*.rds             date range, restaurant, ward and column counts
+#         documentation/codebook.md        Appendix A and Table 1's definitions
+#         documentation/wrangling_log.md   Appendix B and the cleaning counts
+#         documentation/data_provenance.md data citation, dates, raw-file shape,
+#                                          the city's inspection-frequency quote
+# Writes: report/static/numbers.tex        every number quoted in the text, as a command
+#         report/static/tables/*.tex       Tables 1-4 and the two fitted equations
+#         report/static/appendix/*.tex     codebook and wrangling log
+#         report/static/references.bib     data citation, data dictionary, city page
+#         report/static/figures/*.pdf      copies of the figures the report uses
+# Stops:  if a file it needs is missing, or a table does not have the expected shape.
 
 out_dir <- file.path("report", "static")
 for (d in c("tables", "appendix", "figures")) dir.create(file.path(out_dir, d), showWarnings = FALSE, recursive = TRUE)
-tab <- function(f) utils::read.csv(file.path("output", "tables", f), stringsAsFactors = FALSE, check.names = FALSE)
-kv  <- function(f) { d <- tab(f); stats::setNames(as.list(d$value), d$measure) }
+need <- function(p) { if (!file.exists(p)) stop("Missing: ", p, call. = FALSE); p }
+tab  <- function(f) utils::read.csv(need(file.path("output", "tables", f)), stringsAsFactors = FALSE, check.names = FALSE)
+kv   <- function(f) { d <- tab(f); stats::setNames(as.list(d$value), d$measure) }
+num  <- function(x) as.numeric(gsub("[^0-9.eE+-]", "", x))
 
-# ---- LaTeX helpers ------------------------------------------------------------------
-uni <- c("≤" = "$\\leq$", "≥" = "$\\geq$", "–" = "--", "—" = "---",
-         "−" = "$-$", "²" = "\\textsuperscript{2}", "…" = "\\ldots{}",
-         "‘" = "`", "’" = "'", "“" = "``", "”" = "''", "×" = "$\\times$",
-         "→" = "$\\rightarrow$", "é" = "\\'{e}", " " = "~")
-esc <- function(x) {
+# ---- Formatting -------------------------------------------------------------------------
+cm  <- function(x) format(round(as.numeric(x)), big.mark = ",", trim = TRUE)           # 4,663
+neg <- function(s) sub("^-", "$-$", s)                                                  # true minus sign
+f1  <- function(x) neg(sprintf("%.1f", as.numeric(x)))                                  # 59.0
+f2  <- function(x) neg(sprintf("%.2f", as.numeric(x)))
+f3  <- function(x) neg(sprintf("%.3f", as.numeric(x)))
+sg  <- function(x) ifelse(as.numeric(x) > 0, paste0("+", f1(x)), f1(x))                 # +10.0
+pc0 <- function(x) { x <- as.numeric(x); if (x == 0) "0" else f1(x) }                  # 0% stays "0"
+words <- c("one","two","three","four","five","six","seven","eight","nine","ten",
+           "eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen","twenty")
+date_long <- function(d) paste(as.integer(format(d, "%d")), format(d, "%B %Y"))         # 2 December 2026
+of <- function(s) {   # "Name: 7 of 36 (19.4%)" -> list(name, a, b, pct)
+  m <- regmatches(s, regexec("^(.*):\\s+([0-9][0-9,]*) of ([0-9,]+) \\(([0-9.]+)%\\)", s))[[1]]
+  if (length(m) != 5) stop("Cannot read: ", s, call. = FALSE)
+  list(name = trimws(m[2]), a = num(m[3]), b = num(m[4]), pct = num(m[5]))
+}
+esc <- function(x) {   # plain text -> LaTeX
   x <- as.character(x); x[is.na(x)] <- ""
   x <- gsub("\\", "\001", x, fixed = TRUE)
   for (ch in c("&", "%", "$", "#", "_", "{", "}")) x <- gsub(ch, paste0("\\", ch), x, fixed = TRUE)
   x <- gsub("~", "\\textasciitilde{}", x, fixed = TRUE)
-  x <- gsub("^", "\\textasciicircum{}", x, fixed = TRUE)
   x <- gsub("\001", "\\textbackslash{}", x, fixed = TRUE)
-  x <- gsub("<", "\\textless{}", gsub(">", "\\textgreater{}", x, fixed = TRUE), fixed = TRUE)
-  for (u in names(uni)) x <- gsub(u, uni[[u]], x, fixed = TRUE)
+  x <- gsub("`([^`]*)`", "\\\\texttt{\\1}", x)
+  rep <- c("\u2264" = "$\\leq$", "\u2265" = "$\\geq$", "\u2013" = "--", "\u2014" = "---", "\u2212" = "$-$",
+           "\u2018" = "`", "\u2019" = "'", "\u201c" = "``", "\u201d" = "''", "\u00d7" = "$\\times$",
+           "\u2192" = "$\\rightarrow$", "\u2026" = "\\ldots{}", "\u00e9" = "\\'{e}", "\u00a0" = "~")
+  for (k in names(rep)) x <- gsub(k, rep[[k]], x, fixed = TRUE)
+  x <- gsub('"([^"]*)"', "``\\1''", x)
   x
 }
-# Markdown inline text -> LaTeX: `code`, **bold**, _italic_ / *italic*, [text](link).
-md_inline <- function(x) {
-  vapply(x, function(s) {
-    if (grepl("^_.+_$", s)) return(paste0("\\emph{", md_inline(sub("^_(.+)_$", "\\1", s)), "}"))  # whole line in italics
-    s <- gsub("\\[([^]]+)\\]\\([^)]+\\)", "\\1", s)              # keep link text only
-    parts <- strsplit(s, "`", fixed = TRUE)[[1]]
-    if (substr(s, nchar(s), nchar(s)) == "`") parts <- c(parts, "")
-    out <- vapply(seq_along(parts), function(i) {
-      p <- parts[i]
-      if (i %% 2 == 0) return(paste0("\\texttt{", esc(p), "}"))
-      p <- esc(p)
-      p <- gsub("\\*\\*([^*]+)\\*\\*", "\\\\textbf{\\1}", p)
-      p <- gsub("(^|[ (])\\\\_([^_]+?)\\\\_($|[ .,;:)])", "\\1\\\\emph{\\2}\\3", p, perl = TRUE)
-      p <- gsub("(^|[ (])\\*([^*]+)\\*($|[ .,;:)])", "\\1\\\\emph{\\2}\\3", p)
-      p
-    }, character(1))
-    paste(out, collapse = "")
-  }, character(1), USE.NAMES = FALSE)
-}
-# Column widths for a long table: proportional to typical cell length.
-col_spec <- function(cells, total) {
-  w <- apply(cells, 2, function(col) sqrt(max(4, stats::quantile(nchar(col), 0.9))))
-  w <- w / sum(w) * total
-  paste0(">{\\raggedright\\arraybackslash}p{", sprintf("%.2f", w), "\\linewidth}", collapse = "")
-}
-longtable <- function(header, cells, caption = NULL, label = NULL, size = "\\scriptsize", total = 0.98) {
-  ncol <- length(header)
-  total <- total - 0.012 * ncol                       # leave room for column gaps
-  c(paste0("{", size, "\\setlength{\\tabcolsep}{3pt}"),
-    paste0("\\begin{longtable}{", col_spec(rbind(header, cells), total), "}"),
-    if (!is.null(caption)) paste0("\\caption{", caption, "}", if (!is.null(label)) paste0("\\label{", label, "}"), "\\\\"),
-    "\\toprule", paste0(paste(paste0("\\textbf{", header, "}"), collapse = " & "), " \\\\"), "\\midrule\\endhead",
-    "\\bottomrule\\endfoot",
-    apply(cells, 1, function(r) paste0(paste(r, collapse = " & "), " \\\\")),
-    "\\end{longtable}}")
-}
-# A whole markdown file -> LaTeX (headings, paragraphs, bullet lists, tables).
-md_file <- function(path, drop_title = TRUE, lines = NULL) {
-  L <- if (is.null(lines)) readLines(path, warn = FALSE, encoding = "UTF-8") else lines
-  out <- character(0); i <- 1
-  while (i <= length(L)) {
-    l <- L[i]
-    if (grepl("^\\|", l)) {                                    # table block
-      j <- i; while (j <= length(L) && grepl("^\\|", L[j])) j <- j + 1
-      rows <- lapply(L[i:(j - 1)], function(r) trimws(strsplit(gsub("^\\||\\|$", "", r), "|", fixed = TRUE)[[1]]))
-      rows <- rows[!vapply(rows, function(r) all(grepl("^:?-+:?$", r)), logical(1))]
-      n <- length(rows[[1]])
-      cells <- do.call(rbind, lapply(rows[-1], function(r) md_inline(c(r, rep("", n))[1:n])))
-      if (is.null(dim(cells))) cells <- matrix(cells, nrow = 1)
-      wide <- n >= 7
-      tbl <- longtable(md_inline(rows[[1]]), cells, size = if (wide) "\\tiny" else "\\scriptsize")
-      out <- c(out, if (wide) "\\begin{landscape}" else NULL, tbl, if (wide) "\\end{landscape}" else NULL, "")
-      i <- j; next
-    }
-    if (grepl("^# ", l)) { if (!drop_title) out <- c(out, paste0("\\section*{", md_inline(sub("^# ", "", l)), "}")); i <- i + 1; next }
-    if (grepl("^## ", l)) { out <- c(out, paste0("\\subsection*{", md_inline(sub("^## ", "", l)), "}"), ""); i <- i + 1; next }
-    if (grepl("^### ", l)) { out <- c(out, paste0("\\subsubsection*{", md_inline(sub("^### ", "", l)), "}"), ""); i <- i + 1; next }
-    if (grepl("^\\s*[-*] ", l)) {                              # bullet list
-      j <- i; items <- character(0)
-      while (j <= length(L) && grepl("^\\s*[-*] ", L[j])) { items <- c(items, sub("^\\s*[-*] ", "", L[j])); j <- j + 1 }
-      out <- c(out, "\\begin{itemize}", paste0("\\item ", md_inline(items)), "\\end{itemize}", "")
-      i <- j; next
-    }
-    if (grepl("^<!--", l) || trimws(l) == "") { out <- c(out, ""); i <- i + 1; next }
-    out <- c(out, md_inline(l)); i <- i + 1
-  }
-  out
-}
+breakable <- function(x) gsub("\\\\_", "\\\\_\\\\allowbreak{}", x)   # long variable names may wrap
 
-# ---- Number formats ---------------------------------------------------------------------
-n0  <- function(x) format(as.numeric(x), big.mark = ",", scientific = FALSE, trim = TRUE)
-d   <- function(x, k) { v <- sprintf(paste0("%.", k, "f"), as.numeric(x)); sub("^-", "$-$", v) }
-words <- c("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
-           "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty")
-word <- function(x, cap = FALSE) { w <- words[as.integer(x) + 1]; if (cap) paste0(toupper(substr(w, 1, 1)), substring(w, 2)) else w }
-num_of <- function(s) as.numeric(gsub(",", "", regmatches(s, gregexpr("[0-9][0-9,.]*", s))[[1]]))
+M <- list()   # macro name -> LaTeX text
+add <- function(...) { a <- list(...); for (k in names(a)) M[[k]] <<- as.character(a[[k]]) }
 
-# ---- 1. Numbers quoted in the text ---------------------------------------------------------
-f1 <- kv("fig01_score_distribution_summary.csv")
-f2 <- kv("fig02_inspections_per_neighborhood_summary.csv"); f2t <- tab("fig02_inspections_per_neighborhood.csv")
-f3 <- kv("fig03_priority1_count_summary.csv")
-f4 <- tab("fig04_risk_level.csv")
-f5 <- tab("fig05_score_by_neighborhood.csv"); f5s <- kv("fig05_score_by_neighborhood_summary.csv")
+# ---- Data files ---------------------------------------------------------------------------
+proc  <- readRDS(need(file.path("data", "processed", "restaurant_inspections.rds")))
+model <- readRDS(need(file.path("data", "processed", "model_training_2026.rds")))
+prov  <- readLines(need(file.path("documentation", "data_provenance.md")), warn = FALSE)
+pv <- function(pattern) { m <- regmatches(prov, regexpr(pattern, prov, perl = TRUE)); if (!length(m)) stop("Not in data_provenance.md: ", pattern, call. = FALSE); m[1] }
+
+# ---- Data and dates ------------------------------------------------------------------------
+dl_date  <- as.Date(sub(".*download on ", "", pv("download on [0-9-]{10}")))
+upd_date <- as.Date(sub(".*publisher: ", "", pv("publisher: [0-9-]{10}")))
+dict_ver <- sub(".*Data dictionary version: ", "", pv("Data dictionary version: [A-Za-z]+ [0-9]{4}"))
+freq     <- sub(".*inspection every ", "", sub(" months.*", "", pv("routine inspection every [0-9, or]+ months")))
+raw_rows <- num(sub(".*\\| ", "", pv("Rows in `Food_Inspections.csv`[^|]*\\| [0-9,]+")))
+raw_cols <- num(sub(".*\\| ([0-9,]+)$", "\\1", pv("Columns in `Food_Inspections.csv` \\| [0-9,]+")))
+dates <- as.Date(proc$inspection_date)
+yrs   <- sort(unique(proc$year))
+add(DownloadDate = date_long(dl_date), UpdateDate = date_long(upd_date), DictVersion = dict_ver,
+    RawRows = cm(raw_rows), RawCols = cm(raw_cols), RoutineFreq = freq,
+    FirstDate = date_long(min(dates)), LastDate = date_long(max(dates)),
+    LastDayMonth = paste(as.integer(format(max(dates), "%d")), format(max(dates), "%B")),
+    YearFirst = min(yrs), YearLast = max(yrs), YearPrior = max(yrs) - 1, YearNext = max(yrs) + 1,
+    YearA = yrs[1], YearB = yrs[2], YearC = yrs[3], YearD = yrs[4],
+    NInsp = cm(nrow(proc)), ProcCols = ncol(proc), Restaurants = cm(length(unique(proc$facility_id))),
+    NWards = length(unique(na.omit(proc$ward))), NNbhd = length(unique(na.omit(proc$neighborhood))))
+
+# ---- Section 4: figure summaries -----------------------------------------------------------
+s1 <- kv("fig01_score_distribution_summary.csv")
+add(ScoreMedian = s1[["Median score"]], ScoreMean = sprintf("%.2f", num(s1[["Mean score"]])),
+    ScoreQone = s1[["First quartile"]], ScoreQthree = s1[["Third quartile"]],
+    PerfectN = cm(s1[["Scoring 100 (n)"]]), PerfectPct = f1(s1[["Scoring 100 (% of n)"]]),
+    ScoreMin = s1[["Minimum"]])
+s3 <- kv("fig03_priority1_count_summary.csv")
+add(AnyPoneN = cm(num(s3[["At least one Priority 1 violation (n_priority1 >= 1, pass_no_p1 = 0): n"]])),
+    AnyPonePct = f1(s3[["At least one Priority 1 violation: % of all"]]),
+    NoPoneN = cm(num(s3[["No Priority 1 violation (n_priority1 = 0, pass_no_p1 = 1): n"]])),
+    TwoPoneN = cm(num(s3[["2 or more: n"]])), TwoPonePct = f1(s3[["2 or more: % of all"]]))
+s4 <- kv("fig04_risk_level_summary.csv")
+add(LevOneN = cm(num(s4[["Risk Level 1: n"]])), LevOnePct = f1(s4[["Risk Level 1: % of all"]]),
+    LevTwoN = cm(num(s4[["Risk Level 2: n"]])), LevTwoPct = f1(s4[["Risk Level 2: % of all"]]),
+    LevThreeN = cm(num(s4[["Risk Level 3: n"]])), LevThreePct = f1(s4[["Risk Level 3: % of all"]]))
+s2 <- kv("fig02_inspections_per_neighborhood_summary.csv")
+topk <- names(s2)[grepl("^Top [0-9]+ neighborhoods: inspections", names(s2))]
+add(TopNbhdName = s2[["Most inspections: neighborhood"]], TopNbhdN = cm(num(s2[["Most inspections (n)"]])), TopNbhdRest = cm(num(s2[["Most inspections: distinct restaurants (n)"]])),
+    TopK = num(sub("^Top ([0-9]+).*", "\\1", topk)), TopKN = cm(num(s2[[topk]])),
+    TopKPct = f1(s2[[sub("inspections \\(n\\)", "% of all", topk)]]),
+    SmallGroups = cm(num(s2[["Neighborhoods with fewer than 30 inspections (n)"]])),
+    NbhdGroups = cm(num(s2[["Neighborhoods drawn (incl. no neighborhood)"]])),
+    NoNbhdN = cm(num(s2[["Inspections with no neighborhood"]])),
+    NoNbhdPct = f1(100 * num(s2[["Inspections with no neighborhood"]]) / nrow(proc)))
+# The threshold for a "small" neighborhood, read from the figure tables' own labels.
 f6 <- tab("fig06_priority1_share_by_neighborhood.csv")
-f7 <- tab("fig07_risk_level_by_neighborhood.csv")
-f8 <- tab("fig08_score_by_priority1_result.csv"); f8s <- kv("fig08_score_by_priority1_result_summary.csv")
-f9 <- tab("fig09_neighborhood_by_year.csv")
-f10 <- tab("fig10_priority1_by_previous_result.csv")
-ms_fit <- kv("model_score_fit.csv"); ms <- tab("model_score_estimates.csv")
-mp_fit <- kv("model_pass_fit.csv");  mp <- tab("model_pass_estimates.csv")
-conf <- tab("model_pass_confusion.csv"); cases <- tab("model_case_predictions.csv")
-est <- function(m, term) m$estimate[m$term == term]
+min_n <- num(sub("^([0-9]+) or more.*", "\\1", grep("or more", f6$panel, value = TRUE)[1]))
+big  <- f6[grepl("or more", f6$panel), ]
+add(MinN = min_n, BigNbhd = num(sub(" /.*", "", kv("fig06_priority1_share_by_neighborhood_summary.csv")[["Neighborhoods: 30 or more inspections / fewer than 30"]])))
+s5 <- kv("fig05_score_by_neighborhood_summary.csv")
+hi <- regmatches(s5[["Highest median: neighborhood (n)"]], regexec("^(.*) \\(([0-9]+)\\)$", s5[["Highest median: neighborhood (n)"]]))[[1]]
+lo <- regmatches(s5[["Lowest median: neighborhood (n)"]], regexec("^(.*) \\(([0-9]+)\\)$", s5[["Lowest median: neighborhood (n)"]]))[[1]]
+add(HighMedName = hi[2], HighMedN = hi[3], HighMed = s5[["Highest median"]],
+    LowMedName = lo[2], LowMedN = lo[3], LowMed = s5[["Lowest median"]],
+    CityMedian = s5[["Median score, all inspections"]])
+s6 <- kv("fig06_priority1_share_by_neighborhood_summary.csv")
+hs <- of(s6[["Highest share among neighborhoods with 30 or more"]]); ls <- of(s6[["Lowest share among neighborhoods with 30 or more"]])
+add(HighShareName = hs$name, HighShareA = hs$a, HighShareB = hs$b, HighShare = f1(hs$pct),
+    LowShareName = ls$name, LowShareA = ls$a, LowShareB = ls$b, LowShare = f1(ls$pct),
+    ShareGap = round(hs$pct - ls$pct), AllPoneMaxN = max(f6$inspections[f6$share_pct == 100]))
+f7 <- tab("fig07_risk_level_by_neighborhood.csv"); b7 <- f7[grepl("or more", f7$panel), ]
+r_hi <- b7[which.max(b7$level23_pct), ]; r_lo <- b7[which.min(b7$level23_pct), ]
+add(MixHighName = r_hi$neighborhood, MixHighPct = f1(r_hi$level23_pct), MixHighA = r_hi$level23, MixHighB = r_hi$inspections,
+    MixLowName = r_lo$neighborhood, MixLowPct = pc0(r_lo$level23_pct), MixLowA = r_lo$level23, MixLowB = r_lo$inspections)
+s8 <- kv("fig08_score_by_priority1_result_summary.csv")
+med8 <- trimws(strsplit(s8[["Median score: no / at least one"]], "/")[[1]])
+ov <- regmatches(s8[[grep("^No-violation inspections scoring within", names(s8), value = TRUE)]],
+                 regexec("^([0-9,]+) \\(([0-9.]+)%\\)", s8[[grep("^No-violation inspections scoring within", names(s8), value = TRUE)]]))[[1]]
+add(MedNoPone = med8[1], MedPone = med8[2], OverlapN = cm(num(ov[2])), OverlapPct = f1(ov[3]))
+s9 <- kv("fig09_neighborhood_by_year_summary.csv")
+yr_row <- function(y) { v <- strsplit(s9[[paste0("City ", y, ": inspections, median score, with a Priority 1 violation")]], ", ")[[1]]
+  m <- regmatches(v[3], regexec("^([0-9,]+) \\(([0-9.]+)%\\)", v[3]))[[1]]
+  list(n = num(v[1]), med = v[2], with = num(m[2]), pct = num(m[3])) }
+ya <- yr_row(yrs[1]); yb <- yr_row(yrs[2]); yc <- yr_row(yrs[3]); yd <- yr_row(yrs[4])
+n_above <- num(sub(":.*", "", s9[["Above the city's share in all 4 years"]]))
+n_below <- num(sub(":.*", "", s9[["Below the city's share in all 4 years"]]))
+add(ShareA = f1(ya$pct), WithA = cm(ya$with), NA_ = cm(ya$n), ShareB = f1(yb$pct), ShareC = f1(yc$pct),
+    ShareD = f1(yd$pct), WithD = cm(yd$with), ND = cm(yd$n), MedC = yc$med, MedD = yd$med,
+    AboveAllWord = words[n_above], BelowAllWord = words[n_below])
+M[["NA_"]] <- NULL; add(NYearA = cm(ya$n))
+s10 <- kv("fig10_priority1_by_previous_result_summary.csv")
+ap <- of(paste("x:", s10[["After a Priority 1 violation: with one again (%)"]]))
+an <- of(paste("x:", s10[["After no Priority 1 violation: with one (%)"]]))
+same30 <- num(strsplit(s10[["Same, 30 or more only"]], "/")[[1]])
+add(AfterPonePct = f1(ap$pct), AfterPoneA = cm(ap$a), AfterPoneB = cm(ap$b),
+    AfterNonePct = f1(an$pct), AfterNoneA = cm(an$a), AfterNoneB = cm(an$b),
+    PatternHolds = same30[1], PatternOf = sum(same30))
+n_sub <- length(list.files(file.path("output", "tables"), pattern = "^q[0-9]{2}.*\\.csv$"))
+add(SubQWord = words[length(unique(substr(list.files(file.path("output", "tables"), pattern = "^q[0-9]{2}"), 1, 3)))])
 
-top_k <- num_of(grep("^Top [0-9]+ neighborhoods: inspections", names(f2), value = TRUE)[1])  # "Top 4 ..." in the figure 2 summary
-top4 <- sum(f2t$inspections[f2t$rank <= top_k])
-f4n  <- function(level, col) f4[[col]][f4$risk_level == level]
-nb   <- f6[f6$neighborhood != "(no neighborhood)", ]
-big6 <- nb[nb$inspections >= 30, ]; lo6 <- big6[which.min(big6$share_pct), ]; hi6 <- big6[which.max(big6$share_pct), ]
-at100 <- nb[nb$share_pct == 100, ]
-big7 <- f7[f7$inspections >= 30 & f7$neighborhood != "(no neighborhood)", ]
-hi7 <- big7[which.max(big7$level23_pct), ]; lo7 <- big7[which.min(big7$level23_pct), ]
-f5n  <- f5[f5$neighborhood != "(no neighborhood)", ]
-hi5 <- f5n[which.max(f5n$median), ][1, ]; lo5 <- f5n[which.min(f5n$median), ][1, ]
-drawn <- f9[f9$drawn == "yes", ]   # the neighborhoods drawn in figure 9 (30 or more inspections)
-yrs <- sort(unique(f9$year))
-above_all <- sum(tapply(drawn$diff_from_city_pp > 0, drawn$neighborhood, function(v) length(v) == length(yrs) && all(v)))
-below_all <- sum(tapply(drawn$diff_from_city_pp < 0, drawn$neighborhood, function(v) length(v) == length(yrs) && all(v)))
-city <- function(y, what) {
-  # city figures by year come from the figure 9 summary table
-  s <- kv("fig09_neighborhood_by_year_summary.csv")[[paste0("City ", y, ": inspections, median score, with a Priority 1 violation")]]
-  v <- num_of(s); switch(what, n = v[1], median = v[2], with = v[3], pct = v[4]) }
-p10 <- kv("fig10_priority1_by_previous_result_summary.csv")
-after_p1 <- num_of(p10[["After a Priority 1 violation: with one again (%)"]])
-after_no <- num_of(p10[["After no Priority 1 violation: with one (%)"]])
-big10 <- num_of(p10[["Same, 30 or more only"]]); n10 <- num_of(p10[["Neighborhoods: 30 or more with a previous result / fewer than 30"]])[1]
-months <- abs(ms$estimate[grepl("^month", ms$term)])
-correct <- num_of(mp_fit[["Classified correctly (cutoff 0.5)"]]); naive <- num_of(mp_fit[["Correct by always guessing the more common category"]])
-below0 <- num_of(mp_fit[["Predictions below 0"]])[1]
-case <- function(k, col) cases[[col]][cases$case == k]
-city_2026 <- city(max(yrs), "n")
-prov <- readLines(file.path("documentation", "data_provenance.md"), warn = FALSE)
-accessed <- as.Date(sub(".*\\| ([0-9]{4}-[0-9]{2}-[0-9]{2}) [0-9:]+ [A-Z]+ \\|$", "\\1", grep("^\\| Data file \\|", prov, value = TRUE)))
-snapshot <- paste(as.integer(format(accessed, "%d")), format(accessed, "%B %Y"))
+# ---- Correlations (Section 4.6, Table 2) ------------------------------------------------------
+cmx <- tab("corr_matrix.csv"); cru <- tab("corr_rows_used.csv")
+cvars <- c("year", "month", "score", "pass_no_p1", "prev_score", "prev_pass_no_p1", "n_violations",
+           "n_priority1", "n_priority2", "n_priority3", "same_day_pair", "score_mismatch", "low_inspection_id")
+if (nrow(cmx) != length(cvars)) stop("corr_matrix.csv does not have ", length(cvars), " variables.", call. = FALSE)
+R <- as.matrix(cmx[, -1]); dimnames(R) <- list(cvars, cvars)
+U <- as.matrix(cru[, -1])
+yrmo <- abs(R[c("year", "month"), ]); yrmo[cbind(1:2, 1:2)] <- NA
+add(CorrRowsMin = cm(min(U)), CorrRowsMax = cm(max(U)),
+    rScorePone = f2(R["score", "n_priority1"]), rScoreViol = f2(R["score", "n_violations"]),
+    rScorePass = f2(R["score", "pass_no_p1"]), rPrevScore = f2(R["prev_score", "score"]),
+    rPrevPass = f2(R["prev_score", "pass_no_p1"]), rPrevPassScore = f2(R["prev_pass_no_p1", "score"]),
+    rPrevPassPass = f2(R["prev_pass_no_p1", "pass_no_p1"]), rYearMonthMax = f2(max(yrmo, na.rm = TRUE)))
+cell <- function(v) ifelse(is.na(v), "NA", ifelse(v == 1, "1", neg(sprintf("%.2f", v))))
+t2 <- c("\\begin{tabular}{@{}l*{13}{r}@{}}", "\\toprule",
+        paste0("Variable & ", paste(seq_along(cvars), collapse = " & "), " \\\\"), "\\midrule",
+        vapply(seq_along(cvars), function(i) paste0(i, ". ", breakable(esc(cvars[i])), " & ",
+               paste(cell(R[i, ]), collapse = " & "), " \\\\"), character(1)),
+        "\\bottomrule", "\\end{tabular}")
+writeLines(c("% Written by scripts/16_report_static.R from output/tables/corr_matrix.csv. Do not edit.", t2),
+           file.path(out_dir, "tables", "correlation_matrix.tex"))
 
-N <- list(
-  # Figure 1
-  ScoreMedian = n0(f1[["Median score"]]), ScoreMean = d(f1[["Mean score"]], 2),
-  ScoreQone = n0(f1[["First quartile"]]), ScoreQthree = n0(f1[["Third quartile"]]),
-  PerfectN = n0(f1[["Scoring 100 (n)"]]), PerfectPct = d(f1[["Scoring 100 (% of n)"]], 1),
-  ScoreMin = n0(f1[["Minimum"]]),
-  # Figure 2
-  TopNbhdN = n0(f2t$inspections[f2t$rank == 1]), TopNbhdRest = n0(f2t$restaurants[f2t$rank == 1]),
-  TopFourN = n0(top4), TopFourPct = d(100 * top4 / sum(f2t$inspections), 1),
-  SmallNbhdN = n0(sum(f2t$inspections < 30 & f2t$neighborhood != "(no neighborhood)")), NbhdRows = n0(nrow(f2t)),
-  # Figure 3
-  AnyPoneN = n0(sum(tab("fig03_priority1_count.csv")$inspections[tab("fig03_priority1_count.csv")$n_priority1 >= 1])),
-  AnyPonePct = d(num_of(f3[["At least one Priority 1 violation: % of all"]]), 1),
-  TwoPoneN = n0(num_of(f3[["2 or more: n"]])), TwoPonePct = d(num_of(f3[["2 or more: % of all"]]), 1),
-  # Figure 4
-  LevelOneN = n0(f4n(1, "inspections")), LevelOnePct = d(f4n(1, "share_pct"), 1),
-  LevelTwoN = n0(f4n(2, "inspections")), LevelTwoPct = d(f4n(2, "share_pct"), 1),
-  LevelThreeN = n0(f4n(3, "inspections")), LevelThreePct = d(f4n(3, "share_pct"), 1),
-  # Figure 5
-  CityMedian = n0(f5s[["Median score, all inspections"]]),
-  HighMedian = n0(hi5$median), HighMedianN = n0(hi5$inspections), LowMedian = n0(lo5$median), LowMedianN = n0(lo5$inspections),
-  # Figure 6
-  BigNbhdN = n0(nrow(big6)), LowShare = d(lo6$share_pct, 1), LowShareWith = n0(lo6$with_p1), LowShareN = n0(lo6$inspections),
-  HighShare = d(hi6$share_pct, 1), HighShareWith = n0(hi6$with_p1), HighShareN = n0(hi6$inspections),
-  AllPoneMaxN = n0(max(at100$inspections)),
-  # Figure 7
-  HighMix = d(hi7$level23_pct, 1), HighMixWith = n0(hi7$level23), HighMixN = n0(hi7$inspections),
-  LowMix = sub("\\.0$", "", d(lo7$level23_pct, 1)), LowMixWith = n0(lo7$level23), LowMixN = n0(lo7$inspections),
-  # Figure 8
-  MedianNoPone = n0(f8$median[f8$pass_no_p1 == 1]), MedianPone = n0(f8$median[f8$pass_no_p1 == 0]),
-  OverlapN = n0(num_of(f8s[["No-violation inspections scoring within the other group's range (32 to 96): n (%)"]])[1]),
-  OverlapPct = d(num_of(f8s[["No-violation inspections scoring within the other group's range (32 to 96): n (%)"]])[2], 1),
-  # Figure 9
-  ShareYearA = d(city(yrs[1], "pct"), 1), WithYearA = n0(city(yrs[1], "with")), NYearA = n0(city(yrs[1], "n")),
-  ShareYearB = d(city(yrs[2], "pct"), 1), ShareYearC = d(city(yrs[3], "pct"), 1),
-  ShareYearD = d(city(yrs[4], "pct"), 1), WithYearD = n0(city(yrs[4], "with")), NYearD = n0(city(yrs[4], "n")),
-  MedianYearC = n0(city(yrs[3], "median")), MedianYearD = n0(city(yrs[4], "median")),
-  AboveAllYears = word(above_all, cap = TRUE), BelowAllYears = word(below_all),
-  # Figure 10
-  AfterPonePct = d(after_p1[3], 1), AfterPoneWith = n0(after_p1[1]), AfterPoneN = n0(after_p1[2]),
-  AfterNonePct = d(after_no[3], 1), AfterNoneWith = n0(after_no[1]), AfterNoneN = n0(after_no[2]),
-  PatternNbhd = n0(big10[1]), PatternOf = n0(n10),
-  # Score model
-  ScoreRsq = d(ms_fit[["R-squared"]], 3), ScoreRsqTwo = d(ms_fit[["R-squared"]], 2), ScoreRMSE = d(ms_fit[["Root mean squared error (points)"]], 1),
-  ScorePrev = d(est(ms, "prev_score"), 2), ScoreLevelTwo = d(est(ms, "risk_level2"), 1), ScoreLevelThree = d(est(ms, "risk_level3"), 1),
-  ScoreWardFour = d(abs(est(ms, "ward4")), 1), MonthMin = d(min(months), 0), MonthMax = d(max(months), 0),
-  # Pass model
-  PassRsq = d(mp_fit[["R-squared"]], 3), PassRsqTwo = d(mp_fit[["R-squared"]], 2),
-  PassPrev = d(100 * est(mp, "prev_score"), 1), PassPrevPass = d(100 * est(mp, "prev_pass_no_p1"), 1),
-  PassLevelTwo = d(100 * est(mp, "risk_level2"), 1),
-  CorrectN = n0(correct[1]), ModelRows = n0(correct[2]), CorrectPct = d(correct[3], 1),
-  NaiveN = n0(naive[1]), NaivePct = d(naive[3], 1), BeatsNaive = d(correct[3] - naive[3], 0),
-  BelowZero = n0(below0),
-  # Cases
-  CaseAPrev = n0(case(1, "prev_score")), CaseAScore = d(case(1, "predicted_score_points"), 1), CaseAProb = d(case(1, "predicted_probability_no_p1"), 2),
-  CaseBPrev = n0(case(2, "prev_score")), CaseBScore = d(case(2, "predicted_score_points"), 1), CaseBProb = d(case(2, "predicted_probability_no_p1"), 2),
-  CaseCPrev = n0(case(3, "prev_score")), CaseCScore = d(case(3, "predicted_score_points"), 1), CaseCProb = d(case(3, "predicted_probability_no_p1"), 2),
-  # Limitations
-  NoPrevDropped = n0(city_2026 - as.numeric(ms_fit[["Rows in the model file"]])),
-  NoNbhdN = n0(f2t$inspections[f2t$neighborhood == "(no neighborhood)"]),
-  SnapshotDate = snapshot
-)
+# ---- Model file and predictors (Section 5) ---------------------------------------------------
+pairs <- tab("predictor_candidates_pairs.csv")
+cv <- pairs$value[(pairs$candidate_1 == "neighborhood" & pairs$candidate_2 == "ward") |
+                  (pairs$candidate_1 == "ward" & pairs$candidate_2 == "neighborhood")]
+est_s <- tab("model_score_estimates.csv"); est_p <- tab("model_pass_estimates.csv")
+fit_s <- kv("model_score_fit.csv"); fit_p <- kv("model_pass_fit.csv")
+e <- function(d, t, col = "estimate") d[[col]][d$term == t]
+mon_terms <- grep("^month", est_s$term, value = TRUE); ward_terms <- grep("^ward", est_s$term, value = TRUE)
+add(NModel = cm(fit_s[["Rows used"]]), NTrainYear = cm(sum(proc$year == max(yrs))),
+    NNoPrev = cm(sum(proc$year == max(yrs)) - nrow(model)),
+    NoPrevPct = f1(100 * (sum(proc$year == max(yrs)) - nrow(model)) / sum(proc$year == max(yrs))),
+    MonthMax = max(as.integer(sub("month", "", mon_terms))), NoWardRows = e(est_s, "ward(no ward)", "rows_in_group"),
+    CramerV = sprintf("%.3f", cv), RiskTwoRows = e(est_s, "risk_level2", "rows_in_group"),
+    RiskThreeRows = e(est_s, "risk_level3", "rows_in_group"), WardFourRows = e(est_s, "ward4", "rows_in_group"))
+mname <- function(t) month.name[as.integer(sub("month", "", t))]
+wname <- function(t) paste("Ward", sub("ward", "", t))
+# Score model, Section 5.1
+ms <- est_s[est_s$term %in% mon_terms, ]; ws <- est_s[est_s$term %in% setdiff(ward_terms, "ward(no ward)"), ]
+# Checks on sentences in the draft (Section 5): stop if the estimates no longer support them.
+if (any(ms$estimate >= 0)) stop("Draft says every month averages below January; not so.", call. = FALSE)
+if (any(est_s$estimate[est_s$term %in% ward_terms] >= 0)) stop("Draft says every ward averages below Ward 1; not so.", call. = FALSE)
+nt <- function(d) d$term[d$term != "(Intercept)"][which.max(abs(d$t_value[d$term != "(Intercept)"]))]
+if (nt(est_s) != "prev_score" || nt(est_p) != "prev_score") stop("Draft says prev_score has the largest t; not so.", call. = FALSE)
+prange <- strsplit(tab("model_case_predictions.csv")$prev_score_range_in_data[1], " to ")[[1]]
+add(SIntercept = f1(e(est_s, "(Intercept)")), SPrev = f2(e(est_s, "prev_score")), SPrevT = f2(e(est_s, "prev_score", "t_value")),
+    SPrevPass = f2(e(est_s, "prev_pass_no_p1")), SPrevPassP = f2(e(est_s, "prev_pass_no_p1", "p_value")),
+    SRiskTwo = f1(e(est_s, "risk_level2")), SRiskThree = f1(e(est_s, "risk_level3")),
+    SMonLowName = mname(ms$term[which.min(abs(ms$estimate))]), SMonLow = f1(min(abs(ms$estimate))),
+    SMonHighName = mname(ms$term[which.max(abs(ms$estimate))]), SMonHigh = f1(max(abs(ms$estimate))),
+    SWardLowName = wname(ws$term[which.min(abs(ws$estimate))]), SWardLow = f1(min(abs(ws$estimate))),
+    SWardHighName = wname(ws$term[which.max(abs(ws$estimate))]), SWardHigh = f1(max(abs(ws$estimate))),
+    PrevMin = prange[1], PrevMax = prange[2],
+    SRsq = sprintf("%.3f", num(fit_s[["R-squared"]])), SAdjRsq = sprintf("%.3f", num(fit_s[["Adjusted R-squared"]])),
+    SRsqTwo = sprintf("%.2f", num(fit_s[["R-squared"]])), SRsqPct = round(100 * num(fit_s[["R-squared"]])),
+    SRmse = sprintf("%.2f", num(fit_s[["Root mean squared error (points)"]])),
+    SRmseOne = sprintf("%.1f", num(fit_s[["Root mean squared error (points)"]])))
+# Pass model, Section 5.2 (slopes as percentage points)
+sig_level <- 0.05   # conventional significance level, used only to check the draft's sentence on months
+mp <- est_p[est_p$term %in% mon_terms, ]; if (any(est_p$p_value[est_p$term %in% mon_terms] < sig_level)) stop("A month term has p below ", sig_level, "; the draft says none does.", call. = FALSE); wp <- est_p[est_p$term %in% ward_terms & est_p$term != "ward(no ward)", ]
+conf <- tab("model_pass_confusion.csv")
+TP <- conf$actual_yes[1]; FP <- conf$actual_no[1]; FN <- conf$actual_yes[2]; TN <- conf$actual_no[2]
+n_all <- TP + FP + FN + TN
+low <- of(paste("x:", fit_p[["Predictions below 0"]]))
+corr <- of(paste("x:", fit_p[["Classified correctly (cutoff 0.5)"]])); base <- of(paste("x:", fit_p[["Correct by always guessing the more common category"]]))
+add(PIntercept = f2(e(est_p, "(Intercept)")), PPrevPP = f1(100 * e(est_p, "prev_score")), PPrevT = f2(e(est_p, "prev_score", "t_value")),
+    PPrevPassPP = f1(100 * e(est_p, "prev_pass_no_p1")), PRiskTwoPP = f1(100 * e(est_p, "risk_level2")),
+    PRiskThreePP = f1(100 * e(est_p, "risk_level3")), PRiskThreeP = f2(e(est_p, "risk_level3", "p_value")),
+    PMonLowName = mname(mp$term[which.min(mp$estimate)]), PMonLow = sg(100 * min(mp$estimate)),
+    PMonHighName = mname(mp$term[which.max(mp$estimate)]), PMonHigh = sg(100 * max(mp$estimate)),
+    SigLevel = sig_level,
+    PWardHighName = wname(wp$term[which.max(wp$estimate)]), PWardHigh = sg(100 * max(wp$estimate)),
+    PWardLowName = wname(wp$term[which.min(wp$estimate)]), PWardLow = sg(100 * min(wp$estimate)),
+    PWardFourPP = round(abs(100 * e(est_p, "ward4"))), SWardFour = f1(abs(e(est_s, "ward4"))),
+    PRsq = sprintf("%.3f", num(fit_p[["R-squared"]])), PRsqTwo = sprintf("%.2f", num(fit_p[["R-squared"]])),
+    Cutoff = fit_p[["Cutoff for a predicted yes"]],
+    CorrectN = cm(corr$a), CorrectPct = f1(corr$pct), BaseN = cm(base$a), BasePct = f1(base$pct),
+    BeatPP = round(corr$pct - base$pct),
+    TPn = cm(TP), PassN = cm(TP + FN), TPpct = f1(100 * TP / (TP + FN)),
+    TNn = cm(TN), FailN = cm(TN + FP), TNpct = f1(100 * TN / (TN + FP)),
+    PMin = f2(num(fit_p[["Smallest predicted probability"]])), PMax = f2(num(fit_p[["Largest predicted probability"]])),
+    PMean = f2(num(fit_p[["Average predicted probability"]])), OutN = cm(low$a), OutPct = f1(low$pct))
 
-# Numbers added for the full report structure
-min_n <- num_of(grep("fewer than [0-9]+ inspections", names(f2), value = TRUE)[1])
-corr_n <- as.matrix(tab("corr_rows_used.csv")[, -1])
-N <- c(N, list(
-  YearA = yrs[1], YearB = yrs[2], YearC = yrs[3], YearD = yrs[4], NextYear = max(yrs) + 1,
-  MinInspections = n0(min_n), Cutoff = mp_fit[["Cutoff for a predicted yes"]],
-  PerfectScore = n0(f1[["Maximum"]]), Inspections = n0(f1[["Inspections (n)"]]),
-  CorrRowsMin = n0(min(corr_n)), CorrRowsMax = n0(max(corr_n)),
-  TopCount = n0(top_k),
-  AllShare = n0(unique(at100$share_pct)), YearsWord = word(length(yrs)),
-  # neighborhood names quoted in the text, so they follow the data
-  TopNbhdName = esc(f2t$neighborhood[f2t$rank == 1]),
-  HighMedianName = esc(hi5$neighborhood), LowMedianName = esc(lo5$neighborhood),
-  LowShareName = esc(lo6$neighborhood), HighShareName = esc(hi6$neighborhood),
-  HighMixName = esc(hi7$neighborhood), LowMixName = esc(lo7$neighborhood)
-))
-
-nums <- c("% Written by scripts/16_report_static.R from output/tables. Do not edit by hand: rerun the script.",
-          "% Every number quoted in the report text is one of these commands.",
-          sprintf("\\newcommand{\\%s}{%s}", names(N), unlist(N)))
-writeLines(nums, file.path(out_dir, "numbers.tex"))
-
-# ---- 2. Tables from output/tables -----------------------------------------------------------------
-p_fmt <- function(p) vapply(p, function(v) {
-  if (is.na(v)) return("")
-  if (v < 0.001) { e <- floor(log10(v)); m <- v / 10^e; return(sprintf("$%.1f\\times10^{%d}$", m, e)) }
-  sprintf("%.3f", v) }, character(1))
-kv_table <- function(f, caption, label, file) {
-  dd <- tab(f)
-  writeLines(c("% Written by scripts/16_report_static.R from output/tables/", paste0("% ", f),
-               "\\begin{table}[htbp]\\centering\\small", paste0("\\caption{", caption, "}\\label{", label, "}"),
-               "\\begin{tabular}{p{0.55\\linewidth}p{0.35\\linewidth}}", "\\toprule",
-               "\\textbf{Measure} & \\textbf{Value} \\\\", "\\midrule",
-               paste0(esc(dd$measure), " & ", esc(n0_if(dd$value)), " \\\\"),
-               "\\bottomrule", "\\end{tabular}", "\\end{table}"), file.path(out_dir, "tables", file))
+# ---- Fitted equations (Sections 5.1, 5.2) ---------------------------------------------------------
+eq_term <- function(t) {
+  if (t == "prev_score") return("\\,\\text{prev\\_score}")
+  if (t == "prev_pass_no_p1") return("\\,\\text{prev\\_pass\\_no\\_p1}")
+  if (grepl("^risk_level", t)) return(paste0("\\,[\\text{risk ", sub("risk_level", "", t), "}]"))
+  if (grepl("^month", t)) return(paste0("\\,[\\text{", month.abb[as.integer(sub("month", "", t))], "}]"))
+  if (t == "ward(no ward)") return("\\,[\\text{no ward}]")
+  paste0("\\,[\\text{w", sub("ward", "", t), "}]")
 }
-n0_if <- function(v) { v <- as.character(v); k <- grepl("^[0-9]{4,}$", v); v[k] <- n0(v[k]); v }
-est_table <- function(f, caption, label, file, unit) {
-  dd <- tab(f)
-  cells <- cbind(esc(dd$label), d(dd$estimate, 4), d(dd$std_error, 4), d(dd$t_value, 2), p_fmt(dd$p_value),
-                 ifelse(is.na(dd$rows_in_group), "", n0(dd$rows_in_group)))
-  writeLines(c("% Written by scripts/16_report_static.R from output/tables/", paste0("% ", f),
-               longtable(c("Term", paste0("Estimate (", unit, ")"), "Std. error", "t", "p", "Rows in group"), cells,
-                         caption = caption, label = label, size = "\\footnotesize")),
-             file.path(out_dir, "tables", file))
+equation <- function(d, lhs, digits, per_line = c(4, 7, 7, 7, 2)) {   # line breaks as in the draft
+  b0 <- e(d, "(Intercept)")
+  d <- d[d$term != "(Intercept)", ]
+  if (sum(per_line) != nrow(d)) stop("Equation layout does not cover all ", nrow(d), " terms.", call. = FALSE)
+  fmt <- function(t, v) sprintf(paste0("%.", if (t %in% names(digits)) digits[[t]] else digits[["other"]], "f"), abs(v))
+  terms <- vapply(seq_len(nrow(d)), function(i) paste0(if (d$estimate[i] < 0) "- " else "+ ", fmt(d$term[i], d$estimate[i]), eq_term(d$term[i])), character(1))
+  first <- paste0(lhs, " &= ", (sprintf(paste0("%.", digits[["(Intercept)"]], "f"), b0)), " ")
+  idx <- cumsum(per_line); starts <- c(1, head(idx, -1) + 1)
+  lines <- vapply(seq_along(per_line), function(k) paste(terms[starts[k]:idx[k]], collapse = " "), character(1))
+  c("\\begin{align*}", paste0(first, lines[1], " \\\\"),
+    paste0("&\\quad ", lines[-c(1, length(lines))], " \\\\"), paste0("&\\quad ", lines[length(lines)]), "\\end{align*}")
 }
-kv_table("model_score_fit.csv", "Score model: fit and rows used.", "tab:score-fit", "score_fit.tex")
-est_table("model_score_estimates.csv", "Score model: estimated coefficients. Each category is compared with the comparison group named in Table~\\ref{tab:score-fit}.",
-          "tab:score-est", "score_estimates.tex", "points")
-kv_table("model_pass_fit.csv", "Pass model (linear probability model): fit, predicted probabilities and classification.", "tab:pass-fit", "pass_fit.tex")
-est_table("model_pass_estimates.csv", "Pass model: estimated coefficients. Each category is compared with the comparison group named in Table~\\ref{tab:pass-fit}.",
-          "tab:pass-est", "pass_estimates.tex", "probability")
-writeLines(c("% Written by scripts/16_report_static.R from output/tables/model_pass_confusion.csv",
-             "\\begin{table}[htbp]\\centering\\small",
-             "\\caption{Pass model: predicted against actual result, calling a predicted probability of 0.5 or more a yes.}\\label{tab:pass-confusion}",
-             "\\begin{tabular}{lrrr}", "\\toprule",
-             "\\textbf{Predicted} & \\textbf{Actual yes} & \\textbf{Actual no} & \\textbf{Total} \\\\", "\\midrule",
-             paste0(esc(conf$predicted), " & ", n0(conf$actual_yes), " & ", n0(conf$actual_no), " & ", n0(conf$total), " \\\\"),
-             "\\bottomrule", "\\end{tabular}", "\\end{table}"), file.path(out_dir, "tables", "pass_confusion.tex"))
-case_rows <- setdiff(names(cases), "case")
-case_cells <- t(vapply(case_rows, function(col) sub("^-([0-9])", "$-$\\1", esc(n0_if(as.character(cases[[col]])))), character(nrow(cases))))
-writeLines(c("% Written by scripts/16_report_static.R from output/tables/model_case_predictions.csv",
-             "\\begin{table}[htbp]\\centering\\footnotesize",
-             "\\caption{Predictions from both models for the three cases.}\\label{tab:cases}",
-             paste0("\\begin{tabular}{>{\\raggedright\\arraybackslash}p{0.24\\linewidth}",
-                    paste(rep(">{\\raggedright\\arraybackslash}p{0.22\\linewidth}", nrow(cases)), collapse = ""), "}"),
-             "\\toprule", paste0("\\textbf{Item} & ", paste(paste0("\\textbf{Case ", cases$case, "}"), collapse = " & "), " \\\\"), "\\midrule",
-             paste0(esc(gsub("_", " ", case_rows)), " & ", apply(case_cells, 1, paste, collapse = " & "), " \\\\"),
-             "\\bottomrule", "\\end{tabular}", "\\end{table}"), file.path(out_dir, "tables", "cases.tex"))
-
-
-# ---- 3. More tables: key variables, cleaning steps, model predictors, correlations ----------------------
-md_table_rows <- function(lines, header_pattern) {
-  # rows of the first markdown table whose header line matches header_pattern
-  h <- grep(header_pattern, lines)[1]
-  j <- h + 2; rows <- list()
-  while (j <= length(lines) && grepl("^\\|", lines[j])) {
-    rows[[length(rows) + 1]] <- trimws(strsplit(gsub("^\\||\\|$", "", lines[j]), "|", fixed = TRUE)[[1]])
-    j <- j + 1
-  }
-  list(header = trimws(strsplit(gsub("^\\||\\|$", "", lines[h]), "|", fixed = TRUE)[[1]]), rows = rows)
-}
-cb_lines <- readLines(file.path("documentation", "codebook.md"), warn = FALSE, encoding = "UTF-8")
-cb <- md_table_rows(cb_lines, "^\\| Name \\| Label")
-cb_df <- as.data.frame(do.call(rbind, lapply(cb$rows, function(r) r[seq_along(cb$header)])), stringsAsFactors = FALSE)
-names(cb_df) <- cb$header
-cb_df$var <- gsub("`", "", cb_df$Name)
-
-# Key variables: the variables the sub-questions and the models use (documentation/eda_plan.md,
-# documentation/model_plan.md), in codebook order.
-key_vars <- c("facility_id", "inspection_id", "score", "pass_no_p1", "n_priority1", "risk_level",
-              "neighborhood", "ward", "year", "month", "prev_score", "prev_pass_no_p1")
-kd <- cb_df[cb_df$var %in% key_vars, ]
-kcols <- intersect(c("Name", "Label", "Type", "Units", "Missing"), names(kd))
-writeLines(c("% Written by scripts/16_report_static.R from documentation/codebook.md",
-             longtable(kcols,
-                       matrix(md_inline(as.matrix(kd[, kcols])), ncol = length(kcols)),
-                       caption = "Key variables in the processed data (from the codebook, Appendix~\\ref{app:codebook}).",
-                       label = "tab:key-vars", size = "\\footnotesize")),
-           file.path(out_dir, "tables", "key_variables.tex"))
-
-# Cleaning steps that changed the number of rows, from every table in the wrangling log.
-wl_lines <- readLines(file.path("documentation", "wrangling_log.md"), warn = FALSE, encoding = "UTF-8")
-wl_rows <- lapply(grep("^\\| [0-9]+ \\|", wl_lines, value = TRUE),
-                  function(r) trimws(strsplit(gsub("^\\||\\|$", "", r), "|", fixed = TRUE)[[1]]))
-wl <- as.data.frame(do.call(rbind, wl_rows), stringsAsFactors = FALSE)
-names(wl) <- c("step", "script", "what", "why", "before", "after")
-wl$b <- as.numeric(gsub(",", "", wl$before)); wl$a <- as.numeric(gsub(",", "", wl$after))
-wl <- wl[wl$b != wl$a, ]
-wl <- wl[order(as.integer(wl$step)), ]
-writeLines(c("% Written by scripts/16_report_static.R from documentation/wrangling_log.md (steps whose row count changed)",
-             longtable(c("Step", "What changed", "Why", "Rows before", "Rows after"),
-                       cbind(wl$step, md_inline(wl$what), md_inline(wl$why), wl$before, wl$after),
-                       caption = "Cleaning steps that changed the number of rows (from the wrangling log, Appendix~\\ref{app:wrangling}).",
-                       label = "tab:cleaning", size = "\\footnotesize")),
-           file.path(out_dir, "tables", "cleaning_steps.tex"))
-
-# How the models code the predictors (codebook section).
-pc <- md_table_rows(cb_lines, "^\\| Variable \\| How it enters the models")
-pcm <- do.call(rbind, lapply(pc$rows, md_inline))
-writeLines(c("% Written by scripts/16_report_static.R from documentation/codebook.md (How the models code the predictors)",
-             "\\begin{table}[htbp]\\centering\\small",
-             "\\caption{Predictors used in both models and how each enters the models.}\\label{tab:predictors}",
-             "\\begin{tabular}{>{\\raggedright\\arraybackslash}p{0.22\\linewidth}>{\\raggedright\\arraybackslash}p{0.5\\linewidth}>{\\raggedright\\arraybackslash}p{0.18\\linewidth}}",
-             "\\toprule", paste0(paste(paste0("\\textbf{", md_inline(pc$header), "}"), collapse = " & "), " \\\\"), "\\midrule",
-             apply(pcm, 1, function(r) paste0(paste(r, collapse = " & "), " \\\\")),
-             "\\bottomrule", "\\end{tabular}", "\\end{table}"), file.path(out_dir, "tables", "predictors.tex"))
-
-# Correlation matrix (all processed rows; pairwise), numbered so it fits the page.
-cm <- tab("corr_matrix.csv")
-lab_to_var <- stats::setNames(cb_df$var, cb_df$Label)
-cm_names <- vapply(cm$Variable, function(l) {
-  l2 <- sub(" \\(no label yet\\)$", "", l)
-  if (!is.null(lab_to_var[l2]) && !is.na(lab_to_var[l2])) lab_to_var[[l2]] else l2 }, character(1))
-vals <- as.matrix(cm[, -1])
-cells <- matrix(d(vals, 2), nrow = nrow(vals)); diag(cells) <- "1"
-k <- seq_len(nrow(vals))
-writeLines(c("% Written by scripts/16_report_static.R from output/tables/corr_matrix.csv and corr_rows_used.csv",
-             "\\begin{table}[htbp]\\centering\\scriptsize\\setlength{\\tabcolsep}{2.5pt}",
-             "\\caption{Correlation matrix of the numeric variables in the processed data (Pearson; each pair uses the rows where both values are present, from \\CorrRowsMin{} to \\CorrRowsMax{} rows). Columns are numbered as the rows.}\\label{tab:corr}",
-             paste0("\\begin{tabular}{l", paste(rep("r", length(k)), collapse = ""), "}"), "\\toprule",
-             paste0("\\textbf{Variable} & ", paste(paste0("\\textbf{", k, "}"), collapse = " & "), " \\\\"), "\\midrule",
-             paste0(k, ". \\texttt{", esc(cm_names), "} & ", apply(cells, 1, paste, collapse = " & "), " \\\\"),
-             "\\bottomrule", "\\end{tabular}", "\\end{table}"), file.path(out_dir, "tables", "correlation_matrix.tex"))
-
-# ---- 4. Fitted equations, built from the estimate tables ---------------------------------------------------
-term_tex <- function(term) {
-  if (term == "prev_score") return("\\text{prev\\_score}")
-  if (term == "prev_pass_no_p1") return("\\text{prev\\_pass\\_no\\_p1}")
-  for (v in c("risk_level", "month", "ward")) if (startsWith(term, v)) {
-    lvl <- sub(paste0("^", v), "", term)
-    return(paste0("[\\text{", esc(v), "} = \\text{", esc(lvl), "}]"))
-  }
-  stop("Unknown term: ", term)
-}
-equation <- function(f, lhs, label, per_line = 3) {
-  e <- tab(f)
-  terms <- vapply(seq_len(nrow(e))[-1], function(i) {
-    b <- e$estimate[i]
-    paste0(if (b < 0) "- " else "+ ", sprintf("%.4f", abs(b)), "\\,", term_tex(e$term[i]))
-  }, character(1))
-  lines <- split(terms, ceiling(seq_along(terms) / per_line))
-  body <- vapply(seq_along(lines), function(j) paste0(if (j == 1) paste0(lhs, " &= ", sprintf("%.4f", e$estimate[1]), " ") else "&\\quad ",
-                                                       paste(lines[[j]], collapse = " ")), character(1))
-  c(paste0("% Written by scripts/16_report_static.R from output/tables/", f),
-    paste0("\\begin{equation}\\label{", label, "}"), "\\begin{split}",
-    paste0(body, c(rep(" \\\\", length(body) - 1), "")),
-    "\\end{split}", "\\end{equation}")
-}
-writeLines(equation("model_score_estimates.csv", "\\widehat{\\text{score}}", "eq:score"),
+writeLines(c("% Written by scripts/16_report_static.R from output/tables/model_score_estimates.csv. Do not edit.",
+             equation(est_s, "\\widehat{\\text{score}}", list("(Intercept)" = 2, prev_score = 3, prev_pass_no_p1 = 3, other = 2))),
            file.path(out_dir, "tables", "score_equation.tex"))
-writeLines(equation("model_pass_estimates.csv", "\\widehat{P}(\\text{pass\\_no\\_p1} = 1)", "eq:pass"),
+writeLines(c("% Written by scripts/16_report_static.R from output/tables/model_pass_estimates.csv. Do not edit.",
+             equation(est_p, "\\widehat{P}(\\text{pass})", list("(Intercept)" = 3, prev_score = 4, other = 3))),
            file.path(out_dir, "tables", "pass_equation.tex"))
 
-# ---- 5. Title page details, sub-question headings, problem statements ---------------------------------------
-rd <- readLines("README.md", warn = FALSE, encoding = "UTF-8")
-field <- function(name) trimws(sub(paste0("^\\*\\*", name, ":\\*\\*"), "", grep(paste0("^\\*\\*", name, ":\\*\\*"), rd, value = TRUE)[1]))
-link <- function(pattern) {
-  r <- grep(pattern, rd, value = TRUE)[1]
-  cell <- trimws(tail(strsplit(gsub("^\\||\\|$", "", r), "|", fixed = TRUE)[[1]], 1))
-  u <- regmatches(cell, regexpr("https?://[^ )>]+", cell))
-  if (length(u)) paste0("\\url{", u, "}") else esc(cell)      # placeholder text kept as written
-}
-repo <- sub("\\.git$", "", system2("git", c("remote", "get-url", "origin"), stdout = TRUE))
-st <- md_table_rows(rd, "^\\| # \\| Type \\| Statement")
-eda <- readLines(file.path("documentation", "eda_plan.md"), warn = FALSE, encoding = "UTF-8")
-sq <- md_table_rows(eda, "^\\| # \\| Sub-question")
-nm <- c("One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten")
-writeLines(c("% Written by scripts/16_report_static.R from README.md and documentation/eda_plan.md. Do not edit by hand.",
-  paste0("\\newcommand{\\ProjectTitle}{", md_inline(sub("^# ", "", rd[1])), "}"),
-  paste0("\\newcommand{\\AuthorName}{", md_inline(field("Author")), "}"),
-  paste0("\\newcommand{\\CourseName}{", md_inline(field("Course")), "}"),
-  paste0("\\newcommand{\\RepoURL}{\\url{", repo, "}}"),
-  paste0("\\newcommand{\\InteractiveURL}{", link("^\\| Interactive report"), "}"),
-  paste0("\\newcommand{\\RecordingURL}{", link("^\\| Video recording"), "}"),
-  vapply(seq_along(st$rows), function(i) paste0("\\newcommand{\\Statement", nm[i], "}{", md_inline(st$rows[[i]][3]), "}"), character(1)),
-  vapply(seq_along(st$rows), function(i) paste0("\\newcommand{\\Statement", nm[i], "Type}{", md_inline(st$rows[[i]][2]), "}"), character(1)),
-  vapply(seq_along(sq$rows), function(i) paste0("\\newcommand{\\SubQ", nm[i], "}{", md_inline(sq$rows[[i]][2]), "}"), character(1))),
-  file.path(out_dir, "meta.tex"))
+# ---- Table 3: classification table ------------------------------------------------------------------
+t3 <- c("\\begin{tabular}{@{}lrrr@{}}", "\\toprule",
+        "Predicted & Actual pass (no P1) & Actual fail (P1 found) & Total \\\\", "\\midrule",
+        sprintf("Pass: probability %s or more & %s & %s & %s \\\\", M$Cutoff, cm(TP), cm(FP), cm(TP + FP)),
+        sprintf("Fail: probability below %s & %s & %s & %s \\\\", M$Cutoff, cm(FN), cm(TN), cm(FN + TN)),
+        "\\midrule", sprintf("Total & %s & %s & %s \\\\", cm(TP + FN), cm(FP + TN), cm(n_all)),
+        "\\bottomrule", "\\end{tabular}")
+writeLines(c("% Written by scripts/16_report_static.R from output/tables/model_pass_confusion.csv. Do not edit.", t3),
+           file.path(out_dir, "tables", "pass_confusion.tex"))
 
-# ---- 6. Appendices -------------------------------------------------------------------------------------------
-writeLines(c("% Written by scripts/16_report_static.R from documentation/codebook.md. Do not edit by hand.",
-             md_file(file.path("documentation", "codebook.md"))), file.path(out_dir, "appendix", "codebook.tex"))
-writeLines(c("% Written by scripts/16_report_static.R from documentation/wrangling_log.md. Do not edit by hand.",
-             md_file(file.path("documentation", "wrangling_log.md"))), file.path(out_dir, "appendix", "wrangling_log.tex"))
-ai_from <- grep("^## AI-use statement", rd) + 1
-ai_to <- c(grep("^## ", rd), length(rd) + 1); ai_to <- min(ai_to[ai_to > ai_from]) - 1
-writeLines(c("% Written by scripts/16_report_static.R from the AI-use statement in README.md. Do not edit by hand.",
-             md_file(lines = rd[ai_from:ai_to])), file.path(out_dir, "appendix", "ai_use.tex"))
+# ---- Table 4: the decision-maker's cases ------------------------------------------------------------
+cs <- tab("model_case_predictions.csv")
+if (nrow(cs) != 3) stop("model_case_predictions.csv should have 3 cases.", call. = FALSE)
+yn <- function(x) ifelse(x == 1, "yes", "no")
+pf <- function(p, y) paste0(f2(p), " (", ifelse(y == "Yes", "pass", "fail"), ")")
+row <- function(label, v) paste0(label, " & ", paste(v, collapse = " & "), " \\\\")
+t4 <- c("\\begin{tabular}{@{}p{0.27\\linewidth}>{\\raggedright\\arraybackslash}p{0.2\\linewidth}>{\\raggedright\\arraybackslash}p{0.2\\linewidth}>{\\raggedright\\arraybackslash}p{0.2\\linewidth}@{}}",
+        "\\toprule",
+        "% NOTE FOR NYLA: the three column headings are your wording from the draft; the case descriptions in output/tables/model_case_predictions.csv are worded slightly differently.",
+        paste0(" & Case ", cs$case[1], ": typical full-service & Case ", cs$case[2], ": problems last time & Case ", cs$case[3], ": low-risk, perfect last time \\\\"),
+        "\\midrule",
+        row("Previous score / passed last time", paste0(cs$prev_score, " / ", yn(cs$prev_pass_no_p1))),
+        row("Risk level, month, ward", paste0(cs$risk_level, ", ", month.name[cs$month], ", ", cs$ward)),
+        row("Predicted score", f1(cs$predicted_score_points)),
+        row("Predicted probability of passing", pf(cs$predicted_probability_no_p1, cs$`predicted_yes_at_0.5`)),
+        row("Model rows with same ward / risk / month", paste(cs$rows_same_ward, cs$rows_same_risk_level, cs$rows_same_month, sep = " / ")),
+        row("Rows with all three together", cs$rows_same_risk_month_ward),
+        "\\bottomrule", "\\end{tabular}")
+writeLines(c("% Written by scripts/16_report_static.R from output/tables/model_case_predictions.csv. Do not edit.", t4),
+           file.path(out_dir, "tables", "cases.tex"))
+add(CaseTwoProb = f2(cs$predicted_probability_no_p1[2]))
 
-# ---- 7. Bibliography: data, data dictionary, R and the packages the scripts load ----------------------------------
-url_of <- function(label) sub("^.*\\| (https?://[^ |]+) \\|.*$", "\\1", grep(paste0("^\\| ", label, " \\|"), prov, value = TRUE)[1])
-yr <- format(accessed, "%Y")
-cbt <- paste(cb_lines, collapse = " ")
-dict_updated <- regmatches(cbt, regexpr("last updated [A-Z][a-z]+ [0-9]{4}", cbt))
-dict_year <- sub(".* ", "", dict_updated)
-pkgs <- c("curl", "digest", "dplyr", "ggplot2", "jsonlite", "lubridate", "readr", "tibble", "tidyr")
-bib_entry <- function(pkg, key) {
-  b <- utils::toBibtex(if (is.null(pkg)) utils::citation() else utils::citation(pkg, auto = TRUE)[1])
-  b <- as.character(b); b[1] <- sub("\\{,?$", paste0("{", key, ","), b[1]); b
-}
-writeLines(c("% Written by scripts/16_report_static.R from documentation/data_provenance.md, the codebook and R's citation().",
+# ---- Cleaning steps (Section 3, Appendix B) -----------------------------------------------------------
+wl <- readLines(need(file.path("documentation", "wrangling_log.md")), warn = FALSE)
+cells <- function(r) trimws(strsplit(sub("^\\|", "", sub("\\|\\s*$", "", r)), " \\| ")[[1]])
+log_rows <- grep("^\\| [0-9]+ \\|", wl, value = TRUE)
+steps <- do.call(rbind, lapply(log_rows, function(r) { c <- cells(r); k <- length(c)
+  data.frame(step = as.integer(c[1]), script = gsub("`|scripts/", "", c[2]), what = paste(c[3:(k - 3)], collapse = " | "),
+             why = c[k - 2], before = num(c[k - 1]), after = num(c[k]), stringsAsFactors = FALSE) }))
+steps <- steps[order(steps$step), ]
+st <- function(i, col) steps[[col]][steps$step == i]
+removed4 <- num(regmatches(st(4, "what"), gregexpr("[0-9][0-9,]+", st(4, "what")))[[1]])
+add(StepTwoBefore = cm(st(2, "before")), StepTwoAfter = cm(st(2, "after")),
+    NonRestRows = cm(removed4[1]), FollowRows = cm(removed4[length(removed4)]),
+    StepFourAfter = cm(st(4, "after")), StepFiveAfter = cm(st(5, "after")), StepThirteenAfter = cm(st(13, "after")),
+    StepTwentyTwoAfter = cm(st(22, "after")), StepTwentyThreeAfter = cm(st(23, "after")),
+    MismatchN = cm(num(sub(".* the ([0-9,]+) inspections.*", "\\1", st(9, "what")))),
+    SameDayN = cm(num(sub(".* the ([0-9,]+) inspections.*", "\\1", st(8, "what")))))
+by_script <- split(steps$step, steps$script)
+rng <- function(s) { v <- range(by_script[[s]]); if (v[1] == v[2]) v[1] else paste0(v[1], "--", v[2]) }
+add(StepsClean = rng("03_clean_data.R"), StepsModel = rng("11_model_data.R"), StepsShare = rng("01_download_data.R"))
+apx_b <- c("% Written by scripts/16_report_static.R from documentation/wrangling_log.md. Do not edit.",
+  "\\small",
+  "\\begin{longtable}{@{}r>{\\raggedright\\arraybackslash}p{0.13\\linewidth}>{\\raggedright\\arraybackslash}p{0.38\\linewidth}>{\\raggedright\\arraybackslash}p{0.24\\linewidth}rr@{}}",
+  "\\caption{Wrangling log: one row per step, from \\texttt{documentation/wrangling\\_log.md}.}\\label{tab:wrangling}\\\\",
+  "\\toprule", "Step & Script & What changed & Why & Rows before & Rows after \\\\", "\\midrule", "\\endfirsthead",
+  "\\toprule", "Step & Script & What changed & Why & Rows before & Rows after \\\\", "\\midrule", "\\endhead",
+  "\\bottomrule", "\\endlastfoot",
+  sprintf("%d & %s & %s & %s & %s & %s \\\\", steps$step, breakable(esc(steps$script)), breakable(esc(steps$what)),
+          esc(steps$why), cm(steps$before), cm(steps$after)),
+  "\\end{longtable}", "\\normalsize")
+writeLines(apx_b, file.path(out_dir, "appendix", "wrangling_log.tex"))
+
+# ---- Codebook (Table 1, Appendix A) ----------------------------------------------------------------------
+cb <- readLines(need(file.path("documentation", "codebook.md")), warn = FALSE)
+h <- which(grepl("^\\| Name \\| Label \\|", cb))[1]
+cb_rows <- cb[(h + 2):length(cb)]; cb_rows <- cb_rows[seq_len(which(!grepl("^\\|", cb_rows))[1] - 1)]
+cbd <- do.call(rbind, lapply(cb_rows, function(r) { c <- cells(r); c[c == ""] <- NA
+  as.data.frame(t(c), stringsAsFactors = FALSE) }))
+names(cbd) <- cells(cb[h])
+cbd$Name <- gsub("`", "", cbd$Name)
+miss <- function(v) { n <- sum(is.na(proc[[v]])); if (n == 0) "0" else sprintf("%s (%s\\%%)", cm(n), f1(100 * n / nrow(proc))) }
+add(PrevMissN = cm(sum(is.na(proc$prev_score))), PrevMissPct = f1(100 * mean(is.na(proc$prev_score))))
+apx_a <- c("% Written by scripts/16_report_static.R from documentation/codebook.md. Do not edit.",
+  "\\begin{landscape}", "\\scriptsize",
+  "\\begin{longtable}{@{}>{\\raggedright\\arraybackslash}p{0.12\\linewidth}>{\\raggedright\\arraybackslash}p{0.13\\linewidth}>{\\raggedright\\arraybackslash}p{0.2\\linewidth}>{\\raggedright\\arraybackslash}p{0.2\\linewidth}>{\\raggedright\\arraybackslash}p{0.3\\linewidth}@{}}",
+  "\\caption{Codebook of the processed file, from \\texttt{documentation/codebook.md}.}\\label{tab:codebook}\\\\",
+  "\\toprule", "Name & Label; type; units & Allowed values; missing & Source and transformation & Definition and notes \\\\", "\\midrule", "\\endfirsthead",
+  "\\toprule", "Name & Label; type; units & Allowed values; missing & Source and transformation & Definition and notes \\\\", "\\midrule", "\\endhead",
+  "\\bottomrule", "\\endlastfoot",
+  sprintf("%s & %s; %s; units: %s & %s. Missing: %s & From %s. %s & %s \\\\",
+          breakable(esc(paste0("`", cbd$Name, "`"))), esc(ifelse(is.na(cbd$Label), "(no label)", cbd$Label)), esc(cbd$Type), esc(cbd$Units),
+          breakable(esc(cbd$`Allowed values`)), esc(cbd$Missing), breakable(esc(cbd$From)), breakable(esc(cbd$Transformation)), breakable(esc(cbd$Notes))),
+  "\\end{longtable}", "\\normalsize", "\\end{landscape}")
+writeLines(apx_a, file.path(out_dir, "appendix", "codebook.tex"))
+add(AllowedNbhd = length(unique(na.omit(proc$neighborhood))))
+
+# Table 1: the analyst's descriptions (her wording, in the draft) with the missing counts computed here.
+key <- list(
+  c("score", "Inspection score: 100 minus the violation points", "Whole number (points)", miss("score")),
+  c("pass_no_p1", "1 = no Priority 1 violation, 0 = at least one (UNDOCUMENTED; built by the project)", "0/1", miss("pass_no_p1")),
+  c("n_priority1", "Number of Priority 1 violations found (UNDOCUMENTED)", "Whole number", miss("n_priority1")),
+  c("risk_level", "Facility risk level (1 = full-service, 3 = very limited food handling)", "Ordered category", miss("risk_level")),
+  c("neighborhood, ward", "Neighborhood and city ward where the restaurant is located", "Category", miss("neighborhood")),
+  c("year, month", "Year and month of the inspection (month UNDOCUMENTED; built from the date)", "Whole number", miss("month")),
+  c("prev_score", "Score at the restaurant's previous routine inspection (UNDOCUMENTED)", "Whole number (points)", miss("prev_score")),
+  c("prev_pass_no_p1", "pass_no_p1 at that previous inspection (UNDOCUMENTED)", "0/1", miss("prev_pass_no_p1")))
+if (sum(is.na(proc$neighborhood)) != sum(is.na(proc$ward)) || sum(is.na(proc$year)) != sum(is.na(proc$month)))
+  stop("Table 1 combines two variables whose missing counts differ.", call. = FALSE)
+t1 <- c("\\begin{tabular}{@{}>{\\raggedright\\arraybackslash}p{0.2\\linewidth}>{\\raggedright\\arraybackslash}p{0.42\\linewidth}>{\\raggedright\\arraybackslash}p{0.17\\linewidth}r@{}}",
+        "\\toprule", "Name & Meaning & Type & Missing \\\\", "\\midrule",
+        vapply(key, function(k) paste0(breakable(esc(paste0("`", gsub(", ", "`, `", k[1]), "`"))), " & ", breakable(esc(k[2])), " & ", esc(k[3]), " & ", k[4], " \\\\"), character(1)),
+        "\\bottomrule", "\\end{tabular}")
+writeLines(c("% Written by scripts/16_report_static.R: descriptions are the analyst's (draft Table 1);",
+             "% missing counts are computed from data/processed/restaurant_inspections.rds. Do not edit.", t1),
+           file.path(out_dir, "tables", "key_variables.tex"))
+
+# ---- References --------------------------------------------------------------------------------------
+url_data <- sub(".*(https://opendata[^ )]+food-inspections).*", "\\1", pv("https://opendata[^ )]+food-inspections"))
+url_dict <- sub(".*(https://www[^ )|]+Bulk-data-field-descriptions\\.pdf).*", "\\1", pv("https://www[^ )|]+Bulk-data-field-descriptions\\.pdf"))
+url_page <- sub(".*(https://www[^ )|]+health-inspection-reports/)(\\s|$).*", "\\1", pv("https://www[^ )|]+health-inspection-reports/(\\s|$)"))
+bib <- c("% Written by scripts/16_report_static.R from documentation/data_provenance.md. Do not edit.",
   "@misc{mpls_food_inspections,",
-  "  author       = {{Minneapolis Health Department, Environmental Health}},",
-  "  title        = {Food Inspections (Bulk Health Inspections Data)},",
-  paste0("  year         = {", yr, "},"),
-  "  howpublished = {City of Minneapolis Open Data portal},",
-  paste0("  url          = {", url_of("Open data page"), "},"),
-  paste0("  note         = {CSV file \\texttt{Food\\_Inspections.csv}, downloaded ", format(accessed, "%Y-%m-%d"), ". License: CC0 1.0}"),
-  "}", "",
+  "  author = {{Minneapolis Health Department, Environmental Health}},",
+  "  title = {Food Inspections (bulk health inspection data) [Data set]},",
+  sprintf("  year = {%s},", format(upd_date, "%Y")),
+  sprintf("  howpublished = {City of Minneapolis open data portal. \\url{%s}},", url_data),
+  sprintf("  note = {Last updated %s; downloaded %s. License: CC0 1.0}", date_long(upd_date), date_long(dl_date)), "}",
   "@misc{mpls_data_dictionary,",
-  "  author       = {{Minneapolis Health Department, Environmental Health}},",
-  "  title        = {Bulk Data Field Descriptions},",
-  paste0("  year         = {", dict_year, "},"),
-  "  howpublished = {City of Minneapolis},",
-  paste0("  url          = {", url_of("Data dictionary"), "},"),
-  paste0("  note         = {Data dictionary for the food inspections data, ", dict_updated, ". Accessed ", format(accessed, "%Y-%m-%d"), "}"),
-  "}", "",
-  bib_entry(NULL, "R"), "",
-  unlist(lapply(pkgs, function(p) c(bib_entry(p, paste0("pkg_", p)), "")))),
-  file.path(out_dir, "references.bib"))
+  "  author = {{Minneapolis Health Department, Environmental Health}},",
+  sprintf("  title = {Bulk data field descriptions [Data dictionary, last updated %s]},", dict_ver),
+  sprintf("  year = {%s},", sub(".* ", "", dict_ver)),
+  sprintf("  howpublished = {\\url{%s}}", url_dict), "}",
+  "@misc{mpls_inspection_reports,",
+  "  author = {{City of Minneapolis}},",
+  "  title = {Health inspection reports},",
+  sprintf("  year = {%s},", format(dl_date, "%Y")),
+  sprintf("  howpublished = {\\url{%s}},", url_page),
+  sprintf("  note = {Retrieved %s}", date_long(dl_date)), "}")
+writeLines(bib, file.path(out_dir, "references.bib"))
 
-# ---- 8. Figures -------------------------------------------------------------------------------------------------------
-figs <- c(sprintf("fig%02d_%s.pdf", 1:10, c("score_distribution", "inspections_per_neighborhood", "priority1_count", "risk_level",
-          "score_by_neighborhood", "priority1_share_by_neighborhood", "risk_level_by_neighborhood",
-          "score_by_priority1_result", "neighborhood_by_year", "priority1_by_previous_result")),
-          "model_score_predicted_vs_actual.pdf", "model_score_errors_vs_predicted.pdf", "model_pass_predicted_by_actual.pdf",
-          "corr_heatmap.png")
-src <- file.path("output", "figures", figs)
-if (any(!file.exists(src))) stop("Missing figure(s): ", paste(src[!file.exists(src)], collapse = ", "))
-dst <- file.path(out_dir, "figures", basename(src))
-same <- file.exists(dst) & tools::md5sum(src) == ifelse(file.exists(dst), tools::md5sum(dst), "")
-invisible(file.copy(src[!same], dst[!same], overwrite = TRUE))
+# ---- Figures the draft uses (copied) ----------------------------------------------------------------
+figs <- c("fig01_score_distribution", "fig05_score_by_neighborhood", "fig06_priority1_share_by_neighborhood",
+          "model_score_predicted_vs_actual", "model_pass_predicted_by_actual")
+for (f in figs) file.copy(need(file.path("output", "figures", paste0(f, ".pdf"))), file.path(out_dir, "figures", paste0(f, ".pdf")), overwrite = TRUE)
 
-cat("Wrote", length(N), "numbers, 12 tables and equations, 3 appendices, the bibliography and", length(figs),
-    "figures (", sum(!same), "copied) to report/static/\n")
+# ---- numbers.tex ---------------------------------------------------------------------------------------
+bad <- names(M)[!grepl("^[A-Za-z]+$", names(M))]
+if (length(bad)) stop("Macro names must be letters only: ", paste(bad, collapse = ", "), call. = FALSE)
+empty <- names(M)[vapply(M, function(v) length(v) != 1 || is.na(v) || v == "" || grepl("NA", v, fixed = TRUE) || grepl("Inf", v, fixed = TRUE), logical(1))]
+if (length(empty)) stop("Empty values for: ", paste(empty, collapse = ", "), call. = FALSE)
+writeLines(c("% Written by scripts/16_report_static.R from output/tables, data/processed and documentation.",
+             "% Every number quoted in the report text is one of these commands. Do not edit by hand: rerun the script.",
+             sprintf("\\newcommand{\\%s}{%s}", names(M), unlist(M))),
+           file.path(out_dir, "numbers.tex"))
+cat("Wrote report/static: numbers.tex (", length(M), " numbers), 6 tables, 2 appendices, references.bib, ",
+    length(figs), " figures.\n", sep = "")

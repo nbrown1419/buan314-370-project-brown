@@ -1,9 +1,11 @@
-% Executive summary (at most 250 words): the problem, the data, the three main findings with
-% numbers, what the models can and cannot predict, and the recommendation.
+% Executive summary: the analyst's text. Numbers are commands from numbers.tex.
 \section*{Executive summary}
 \addcontentsline{toc}{section}{Executive summary}
 
-% NOTE FOR NYLA: your draft has no executive summary, so this section is empty. Numbers you
-% quote here should use the commands in numbers.tex (for example \AnyPonePct\%), not typed digits.
+A Minneapolis Health Department environmental health operations manager wants to know whether some neighborhoods pose a higher health risk, and which upcoming routine restaurant inspections are likely to find a serious (Priority 1) violation. The data are the city's public inspection records, cleaned to \NInsp{} routine restaurant inspections (\YearFirst--\YearLast) in \NNbhd{} neighborhoods.
 
-\clearpage
+Three findings stand out. First, scores are high (median \ScoreMedian) yet \AnyPonePct\% of inspections (\AnyPoneN{} of \NInsp) found at least one Priority 1 violation. Second, neighborhoods differ more clearly in that share than in score: among the \BigNbhd{} neighborhoods with \MinN{} or more inspections it ranges from \LowShare\% (\LowShareA{} of \LowShareB) to \HighShare\% (\HighShareA{} of \HighShareB). Third, past results line up with current ones: \AfterPonePct\% of inspections that followed a Priority 1 violation found another (\AfterPoneA{} of \AfterPoneB), against \AfterNonePct\% (\AfterNoneA{} of \AfterNoneB) after one without.
+
+Two linear regressions, fitted on \NModel{} inspections from \YearLast, use the previous score and result, risk level, month and ward. The score model explains \SRsqPct\% of score variation (typical error \SRmseOne{} points). The pass model classifies \CorrectPct\% of inspections correctly, against \BasePct\% by always guessing a violation, and \OutN{} of its predictions (\OutPct\%) fall below 0. Neither was tested on unseen inspections, and neither covers a restaurant's first inspection.
+
+Recommendation: rank inspections by the previous result and score, watch the neighborhoods that are above the city share every year, judge risk by the Priority 1 result rather than the score, and test both models on \YearNext{} inspections before scheduling with them.

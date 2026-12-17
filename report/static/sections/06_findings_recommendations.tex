@@ -1,25 +1,17 @@
+% Section 6: the analyst's text.
 \section{Findings and recommendations}\label{sec:findings}
 
-% NOTE FOR NYLA: the section brief asks for the answer to the descriptive statement, what the
-% models add to it, and what the decision-maker should do next. Your findings and
-% recommendations are below as written; there is no sentence that answers Statement 1 directly.
+\textbf{Answer to Statement~\ref{st:desc}.} Routine inspection scores vary only modestly across neighborhoods: most medians sit near the city's \CityMedian, and the extremes have few inspections. Differences are clearer in the share of inspections finding a Priority 1 violation (\LowShare\% to \HighShare\% among neighborhoods with \MinN{} or more), and \AboveAllWord{} neighborhoods were above the city share in all four years. These differences overlap with each neighborhood's restaurant mix and number of inspections, so the data describe where violations were found, not why.
 
-\subsection{Findings}
+\textbf{Findings.} A typical inspection scores well but still finds a Priority 1 violation (\AnyPonePct\%). Past performance lines up most consistently with current performance, within \PatternHolds{} of \PatternOf{} neighborhoods and in both models, where the previous score has the largest t value. The Priority 1 share has fallen each year since \YearA{} (\ShareA\% to \ShareD\%).
+
+\textbf{What the models add.} They turn the picture into a number for each upcoming inspection. The previous result carries most of the signal; risk level and ward add to it (Ward 4 is lower in both models, by \SWardFour{} points and \PWardFourPP{} percentage points, on \WardFourRows{} rows); month adds little. With $R^2$ of \SRsqTwo{} and \PRsqTwo{} they can rank inspections roughly but cannot say what any one inspection will find.
+
+\textbf{Recommendations for the operations manager:}
 \begin{itemize}
-\item A typical routine inspection scores well but still finds a Priority 1 violation (\AnyPonePct\%).
-\item Past performance is the strongest single signal of current performance, in both the figures and the models.
-% NOTE FOR NYLA: "strongest" is unclear: by what measure? In the score model the Ward 4 slope
-% (Table~\ref{tab:score-est}) is larger in points than one point of previous score, but previous
-% score has the largest t value in both models.
-\item Neighborhood differences show up more in the Priority 1 share than in scores, and they are partly mixed up with the type of restaurant and with small numbers of inspections.
-\item The share of inspections finding a Priority 1 violation has gone down each year since \YearA.
+\item \textbf{Rank inspections by the previous result and score,} the signal that is consistent in both models and in \PatternHolds{} of \PatternOf{} neighborhoods; the pass model beats always guessing by \BeatPP{} percentage points.
+\item \textbf{Watch the neighborhoods above the city share every year} (South Uptown, Lyndale, Downtown East and the others), and Ward 4.
+\item \textbf{Judge risk by the Priority 1 result, not the score alone:} \OverlapPct\% of inspections with no Priority 1 violation scored in the same range as those with one.
+\item \textbf{Treat neighborhoods with fewer than \MinN{} inspections as uncertain;} pool them or wait for more data.
+\item \textbf{Before scheduling with the predictions (Statement~\ref{st:presc}), cap probabilities between 0 and 1} and test the models on \YearNext{} inspections.
 \end{itemize}
-
-\subsection{Recommendations (for the operations manager)}
-\begin{enumerate}
-\item \textbf{Rank inspections by the previous result and score,} since that signal is consistent in both models and in \PatternNbhd{} of the \PatternOf{} neighborhoods checked. The pass model beats always guessing by \BeatsNaive{} percentage points (\CorrectPct\% against \NaivePct\%).
-\item \textbf{Watch the neighborhoods above the city share every year} (South Uptown, Lyndale, Downtown East and the others in Figure~\ref{fig:09}), and Ward 4, which is lower in both models.
-\item \textbf{Use the Priority 1 result, not the score alone,} to judge risk: \OverlapPct\% of inspections with no Priority 1 violation scored in the same range as inspections with one.
-\item \textbf{Treat neighborhoods with fewer than \MinInspections{} inspections as uncertain.} Pool them, or wait for more data, before acting on their rankings.
-\item \textbf{Before using the predictions to schedule inspections (Statement 3), cap the probabilities between 0 and 1.} Also check the models on \NextYear{} inspections, which they haven't seen.
-\end{enumerate}

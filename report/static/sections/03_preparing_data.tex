@@ -1,8 +1,14 @@
-\section{Preparing the data}\label{sec:preparing}
+% Section 3: the analyst's text.
+\section{Preparing the data}\label{sec:prep}
 
-% NOTE FOR NYLA: your draft has no text for this section. Table~\ref{tab:cleaning} lists every
-% cleaning step that changed the number of rows, with the reason recorded in the wrangling log
-% (Appendix~\ref{app:wrangling}). It is not referred to in any text yet. Decide which decisions
-% matter enough to describe here.
+All cleaning is done by numbered R scripts run in order by \texttt{scripts/00\_run\_all.R}; every step was approved by the analyst and is listed in the wrangling log (Appendix~\ref{app:wrangling}). The steps that change the row count are:
 
-\input{tables/cleaning_steps}
+\begin{itemize}
+\item \textbf{Exact duplicate rows removed (step 2),} because they would double-count violations: \StepTwoBefore{} $\rightarrow$ \StepTwoAfter.
+\item \textbf{Only routine restaurant inspections kept (step 4),} because all three statements are about them: \NonRestRows{} non-restaurant rows and \FollowRows{} follow-up or verification rows removed, \StepTwoAfter{} $\rightarrow$ \StepFourAfter.
+\item \textbf{Rolled up to one row per inspection (step 5),} with counts of all and of Priority 1, 2 and 3 violations: \StepFourAfter{} $\rightarrow$ \StepFiveAfter.
+\item \textbf{The one inspection with no address dropped (step 13),} the analyst's decision: \StepFiveAfter{} $\rightarrow$ \StepThirteenAfter.
+\item \textbf{Model file: \YearLast{} only (step 22),} the training history Statement~\ref{st:pred} names: \StepThirteenAfter{} $\rightarrow$ \StepTwentyTwoAfter; then \textbf{inspections with no previous inspection dropped (step 23),} since both previous-result variables are predictors: \StepTwentyTwoAfter{} $\rightarrow$ \StepTwentyThreeAfter.
+\end{itemize}
+
+Other steps change no rows: the previous score and result come from the restaurant's most recent earlier routine inspection (step 19); missing neighborhoods stay missing (step 12); and \MismatchN{} scores that differ from 100 minus their violation points, and \SameDayN{} same-day pairs, are flagged and kept (steps 8--9).
