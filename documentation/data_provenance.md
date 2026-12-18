@@ -41,9 +41,9 @@ File read for the counts below: `data/raw/Food_Inspections.csv`.
 
 | Item | Value | Where it comes from | Checked |
 |---|---|---|---|
-| Rows in `Food_Inspections.csv` (not counting the header) | 50,122 | `data/raw/Food_Inspections.csv` | 2026-12-18 14:00:26 CST |
-| Columns in `Food_Inspections.csv` | 38 | `data/raw/Food_Inspections.csv` | 2026-12-18 14:00:26 CST |
-| Record count reported by the publisher's data service | 48,522 | https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Food_Inspections/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json | 2026-12-18 14:00:26 CST |
+| Rows in `Food_Inspections.csv` (not counting the header) | 50,122 | `data/raw/Food_Inspections.csv` | 2026-12-18 14:26:04 CST |
+| Columns in `Food_Inspections.csv` | 38 | `data/raw/Food_Inspections.csv` | 2026-12-18 14:26:04 CST |
+| Record count reported by the publisher's data service | 48,522 | https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Food_Inspections/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json | 2026-12-18 14:26:04 CST |
 
 ## Row structure of the data file (checked by this script)
 

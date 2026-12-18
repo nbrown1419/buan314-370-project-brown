@@ -20,6 +20,7 @@
 #
 # Reads:  data/processed/model_training_2026.rds (1,087 rows)
 # Writes: output/tables/model_score_estimates.csv
+#         output/tables/model_score_predictions.csv (actual, predicted and error per inspection)
 #         output/tables/model_score_fit.csv
 #         output/tables/model_score_equation.txt
 #         output/tables/model_score_worked_examples.csv
@@ -132,6 +133,8 @@ write.csv(worked, file.path("output", "tables", "model_score_worked_examples.csv
 # ---- figures -----------------------------------------------------------------------------
 suppressPackageStartupMessages(library(ggplot2))
 pd <- tibble(actual = md$score, predicted = fitted(fit), error = residuals(fit))
+# The same numbers as a table (one row per inspection, no IDs), for the interactive report.
+write.csv(as.data.frame(pd), file.path("output", "tables", "model_score_predictions.csv"), row.names = FALSE)
 fmt_n <- format(n_used, big.mark = ",")
 cap <- paste0("Source: City of Minneapolis, Food Inspections (downloaded 2 December 2026).\n",
               "Ordinary linear regression on ", fmt_n, " routine restaurant inspections in 2026 ",
