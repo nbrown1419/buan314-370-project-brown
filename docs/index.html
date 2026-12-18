@@ -95,6 +95,20 @@ figcaption, .caption { font-size: 0.92rem; color: var(--ink-text-muted); margin-
 figcaption b, .caption b { color: var(--ink-text); }
 .explorer { border-color: var(--ink-single); }
 
+/* ---- Figures drawn on the page ------------------------------------------------------ */
+.fig-title { font-weight: 700; font-size: 1.02rem; line-height: 1.4; margin: 0 0 0.6rem; }
+.fig-legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1.25rem; font-size: 0.9rem; margin: 0 0 0.25rem; }
+.fig-legend .sw { display: inline-block; width: 0.95rem; height: 0.95rem; border-radius: 2px; vertical-align: -0.12rem; margin-right: 0.4rem; }
+.chart { position: relative; width: 100%; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; font-family: inherit; }
+.chart .hit { fill: transparent; cursor: pointer; outline: none; }
+.chart-tip {
+  position: absolute; z-index: 2; display: none; pointer-events: none; max-width: 16rem;
+  background: var(--ink-background); color: var(--ink-text); border: 1px solid var(--ink-axis); border-radius: 4px;
+  padding: 0.4rem 0.6rem; font-size: 0.85rem; line-height: 1.4; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+.fig-source { font-size: 0.82rem; color: var(--ink-text-muted); margin: 0.4rem 0 0; }
+
 /* ---- References and footer ------------------------------------------------------ */
 .refs li { overflow-wrap: anywhere; }
 footer { margin-top: 3rem; padding-top: 1rem; padding-bottom: 2.5rem; border-top: 1px solid var(--ink-grid); color: var(--ink-text-muted); font-size: 0.9rem; }
@@ -218,10 +232,13 @@ footer { margin-top: 3rem; padding-top: 1rem; padding-bottom: 2.5rem; border-top
 
 <h3 id="eda-dist">4.1 How are scores, Priority 1 violations and risk levels distributed?</h3>
 <figure id="figure-1">
-  <div class="placeholder" role="img" aria-label="Placeholder for Figure 1">
-    <span class="ph-name">Figure 1 will go here</span>
-    <span class="ph-kind"><b>Interactive:</b> hover over a bar</span>
+  <p class="fig-title">Most restaurants score high: median <span data-n="ScoreMedian"></span>, mean <span data-n="ScoreMean"></span>, and the middle half falls between <span data-n="ScoreQone"></span> and <span data-n="ScoreQthree"></span>. One in five inspections (<span data-n="PerfectN"></span>, <span data-n="PerfectPct"></span>%) scored a perfect 100; a thin tail reaches down to <span data-n="ScoreMin"></span>.</p>
+  <div class="fig-legend" aria-hidden="true">
+    <span><i class="sw" style="background: var(--score-100-100)"></i>Perfect score (100)</span>
+    <span><i class="sw" style="background: var(--score-100-below-100)"></i>Below 100</span>
   </div>
+  <div class="chart" id="fig01-chart" role="img" aria-label="Bar chart: share of routine inspections at each inspection score. Hover or tap a bar for its numbers."></div>
+  <p class="fig-source">Source: City of Minneapolis, Food Inspections, Open Data portal (downloaded <span data-n="DownloadDate"></span>). Routine restaurant inspections, <span data-n="YearFirst"></span>–<span data-n="YearLast"></span> (<span data-n="YearLast"></span> partial): <span data-n="NInsp"></span> rows, one per inspection. One bar per score (1-point bins). Hover over or tap a bar for its numbers.</p>
   <figcaption><b>Figure 1.</b> Distribution of routine inspection scores, one bar per score (<span data-n="NInsp"></span> inspections).</figcaption>
 </figure>
 <p><strong>Scores (<a href="#figure-1">Figure 1</a>).</strong> Most restaurants score high: median <span data-n="ScoreMedian"></span>, mean <span data-n="ScoreMean"></span>, and the middle half falls between <span data-n="ScoreQone"></span> and <span data-n="ScoreQthree"></span>. One in five inspections (<span data-n="PerfectN"></span>, <span data-n="PerfectPct"></span>%) scored a perfect 100; a thin tail reaches down to <span data-n="ScoreMin"></span>. <strong>Priority 1 violations.</strong> Finding one is the norm: <span data-n="AnyPoneN"></span> inspections (<span data-n="AnyPonePct"></span>%) found at least one, and <span data-n="TwoPoneN"></span> (<span data-n="TwoPonePct"></span>%) found two or more. <strong>Risk level.</strong> Most inspections are of Level 1, the full-service restaurants: <span data-n="LevOneN"></span> (<span data-n="LevOnePct"></span>%), against <span data-n="LevTwoN"></span> (<span data-n="LevTwoPct"></span>%) at Level 2 and <span data-n="LevThreeN"></span> (<span data-n="LevThreePct"></span>%) at Level 3.</p>
@@ -521,6 +538,136 @@ footer { margin-top: 3rem; padding-top: 1rem; padding-bottom: 2.5rem; border-top
     spans[i].textContent = Object.prototype.hasOwnProperty.call(numbers, key) ? numbers[key] : "[?]";
   }
   window.PAGE_DATA = data;   /* the figures and the explorer will read their data from here */
+})();
+
+/* ---- Figure 1: distribution of routine inspection scores (interactive: hover over a bar) ---- */
+(function () {
+  var view = window.PAGE_DATA && PAGE_DATA.views && PAGE_DATA.views.fig01;
+  var box = document.getElementById("fig01-chart");
+  if (!view || !box) return;
+  var iS = view.fields.indexOf("score"), iN = view.fields.indexOf("inspections");
+  var bins = view.rows.map(function (r) { return { score: r[iS], n: r[iN] }; })
+                      .sort(function (a, b) { return a.score - b.score; });
+  var S = view.summary, N = S.n, TAIL = 70, run = 0;
+  bins.forEach(function (b) { run += b.n; b.cum = run; b.pct = 100 * b.n / N; });
+  var ymax = Math.max.apply(null, bins.map(function (b) { return b.pct; }));
+  var n100 = bins.filter(function (b) { return b.score === 100; }).reduce(function (s, b) { return s + b.n; }, 0);
+  var tail = bins.filter(function (b) { return b.score < TAIL; });
+  var nTail = tail.reduce(function (s, b) { return s + b.n; }, 0);
+
+  function fmt(x) { return Math.round(x).toLocaleString("en-US"); }
+  function pc(x) { return (Math.round(x * 10) / 10).toFixed(1); }
+  function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  function css(v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+
+  var tip = document.createElement("div");
+  tip.className = "chart-tip";
+  tip.setAttribute("role", "status");
+  box.appendChild(tip);
+  var holder = document.createElement("div");
+  box.insertBefore(holder, tip);
+
+  function draw() {
+    var W = Math.max(300, box.clientWidth), narrow = W < 520, fs = narrow ? 10.5 : 12.5;
+    var H = Math.round(Math.min(460, Math.max(320, W * 0.62)));
+    var m = { l: narrow ? 46 : 58, r: 10, t: narrow ? 34 : 40, b: 46 };
+    var pw = W - m.l - m.r, ph = H - m.t - m.b;
+    var x0 = S.min - 1, x1 = 101.5, ytop = ymax * 1.08;   /* as the prototype: 8% headroom above the tallest bar */
+    function X(v) { return m.l + (v - x0) / (x1 - x0) * pw; }
+    function Y(v) { return m.t + ph - v / ytop * ph; }
+    var colTop = css("--score-100-100"), colLow = css("--score-100-below-100"), ink = css("--ink-text"),
+        muted = css("--ink-text-muted"), grid = css("--ink-grid"), axis = css("--ink-axis");
+    var bw = (X(1) - X(0)) * 0.85, s = [];
+    s.push('<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" aria-hidden="true" style="font-size:' + fs + 'px">');
+    /* middle half (first to third quartile), shaded behind the bars */
+    s.push('<rect x="' + X(S.q1 - 0.5) + '" y="' + m.t + '" width="' + (X(S.q3 + 0.5) - X(S.q1 - 0.5)) + '" height="' + ph + '" fill="#F2F2F2"/>');
+    /* horizontal grid lines and y-axis labels */
+    for (var g = 0; g <= ytop + 1e-9; g += 5) {
+      s.push('<line x1="' + m.l + '" x2="' + (m.l + pw) + '" y1="' + Y(g) + '" y2="' + Y(g) + '" stroke="' + (g === 0 ? axis : grid) + '" stroke-width="' + (g === 0 ? 1.5 : 1) + '"/>');
+      s.push('<text x="' + (m.l - 6) + '" y="' + Y(g) + '" dy="0.35em" text-anchor="end" fill="' + muted + '">' + g + '%</text>');
+    }
+    /* x-axis labels */
+    for (var t = 40; t <= 100; t += 10)
+      s.push('<text x="' + X(t) + '" y="' + (m.t + ph + 16) + '" text-anchor="middle" fill="' + muted + '">' + t + '</text>');
+    s.push('<text x="' + (m.l + pw / 2) + '" y="' + (H - 6) + '" text-anchor="middle" fill="' + ink + '">Inspection score (points)</text>');
+    s.push('<text transform="translate(' + (narrow ? 11 : 14) + ',' + (m.t + ph / 2) + ') rotate(-90)" text-anchor="middle" fill="' + ink + '">Share of inspections (% of ' + fmt(N) + ')</text>');
+    /* bars, and a dot for each low score (too short to see as a bar) */
+    bins.forEach(function (b, i) {
+      var col = b.score === 100 ? colTop : colLow;
+      s.push('<rect class="bar" data-i="' + i + '" x="' + (X(b.score) - bw / 2) + '" y="' + Y(b.pct) + '" width="' + bw + '" height="' + (Y(0) - Y(b.pct)) + '" fill="' + col + '"/>');
+      if (b.score < TAIL) s.push('<circle class="dot" data-i="' + i + '" cx="' + X(b.score) + '" cy="' + Y(0) + '" r="' + (narrow ? 3 : 4) + '" fill="' + col + '" stroke="#FFFFFF" stroke-width="1"/>');
+    });
+    /* median (solid) and mean (dashed), labelled */
+    s.push('<line x1="' + X(S.median) + '" x2="' + X(S.median) + '" y1="' + Y(0) + '" y2="' + Y(ymax) + '" stroke="' + ink + '" stroke-width="1.5"/>');
+    s.push('<line x1="' + X(S.mean) + '" x2="' + X(S.mean) + '" y1="' + Y(0) + '" y2="' + Y(ymax) + '" stroke="' + ink + '" stroke-width="1.5" stroke-dasharray="3 3"/>');
+    var lx = X(S.mean) - 5, ly = Y(ymax) + fs;
+    s.push('<text x="' + lx + '" y="' + ly + '" text-anchor="end" fill="' + ink + '">' +
+      '<tspan x="' + lx + '">Mean ' + S.mean.toFixed(2) + ' (dashed)</tspan>' +
+      '<tspan x="' + lx + '" dy="1.2em">Median ' + S.median + ' (solid)</tspan>' +
+      '<tspan x="' + lx + '" dy="1.2em">Middle half ' + S.q1 + ' to ' + S.q3 + ' (shaded)</tspan></text>');
+    /* the two groups compared: 100 and below 100 */
+    s.push('<text x="' + (X(100) + bw / 2) + '" y="' + (Y(ymax) - 6 - 1.15 * fs) + '" text-anchor="end" font-weight="700" fill="' + ink + '">' +
+      '<tspan x="' + (X(100) + bw / 2) + '">100: ' + pc(100 * n100 / N) + '%</tspan><tspan x="' + (X(100) + bw / 2) + '" dy="1.15em">(' + fmt(n100) + ')</tspan></text>');
+    var bx = X(narrow ? 76 : 72), by = Y(ymax * 0.55);
+    s.push('<text x="' + bx + '" y="' + by + '" text-anchor="middle" font-weight="700" fill="' + ink + '">' +
+      '<tspan x="' + bx + '">Below 100: ' + pc(100 * (N - n100) / N) + '%</tspan><tspan x="' + bx + '" dy="1.2em">(' + fmt(N - n100) + ' inspections)</tspan></text>');
+    if (tail.length) {
+      var tx = X(S.min) - 2, ty = Y(ymax * 0.12) - 1.2 * fs;   /* last line sits at 12% of the tallest bar, as in the prototype */
+      s.push('<text x="' + tx + '" y="' + ty + '" fill="' + muted + '">' +
+        '<tspan x="' + tx + '">Scores ' + S.min + ' to ' + tail[tail.length - 1].score + ': ' + fmt(nTail) + ' inspections (' + pc(100 * nTail / N) + '%),</tspan>' +
+        '<tspan x="' + tx + '" dy="1.2em">one dot per score; bars too short to see</tspan></text>');
+    }
+    /* hover targets: one full-height column per score */
+    bins.forEach(function (b, i) {
+      s.push('<rect class="hit" tabindex="0" data-i="' + i + '" x="' + (X(b.score) - (X(1) - X(0)) / 2) + '" y="' + m.t + '" width="' + (X(1) - X(0)) + '" height="' + ph + '" aria-label="Score ' + b.score + ' points: ' + fmt(b.n) + ' inspections"/>');
+    });
+    s.push('</svg>');
+    holder.innerHTML = s.join("");
+    tip.style.display = "none";
+
+    var svg = holder.firstChild;
+    function show(i, evt) {
+      var b = bins[i];
+      svg.querySelectorAll('.bar, .dot').forEach(function (el) {
+        var on = +el.getAttribute("data-i") === i;
+        el.setAttribute("stroke", on ? ink : (el.tagName === "circle" ? "#FFFFFF" : "none"));
+        el.setAttribute("stroke-width", on ? 2 : 1);
+      });
+      tip.innerHTML = "<b>Inspection score: " + esc(b.score) + " points</b><br>" +
+        "Inspections with this score: " + fmt(b.n) + " (" + pc(b.pct) + "% of " + fmt(N) + ")<br>" +
+        "Scoring " + esc(b.score) + " points or less: " + fmt(b.cum) + " (" + pc(100 * b.cum / N) + "%)";
+      tip.style.display = "block";
+      var r = box.getBoundingClientRect(), px, py;
+      if (evt && evt.clientX !== undefined) { px = evt.clientX - r.left; py = evt.clientY - r.top; }
+      else { px = X(b.score) * r.width / W; py = Y(Math.max(b.pct, ymax * 0.5)) * r.height / H; }
+      var tw = tip.offsetWidth, th = tip.offsetHeight;
+      var left = px + 12; if (left + tw > r.width) left = px - tw - 12; if (left < 0) left = 0;
+      var top = py - th - 10; if (top < 0) top = py + 14;
+      tip.style.left = left + "px"; tip.style.top = top + "px";
+    }
+    function hide() {
+      tip.style.display = "none";
+      svg.querySelectorAll('.bar').forEach(function (el) { el.setAttribute("stroke", "none"); });
+      svg.querySelectorAll('.dot').forEach(function (el) { el.setAttribute("stroke", "#FFFFFF"); el.setAttribute("stroke-width", 1); });
+    }
+    svg.querySelectorAll(".hit").forEach(function (el) {
+      var i = +el.getAttribute("data-i");
+      el.addEventListener("pointerenter", function (e) { show(i, e); });
+      el.addEventListener("pointermove", function (e) { show(i, e); });
+      el.addEventListener("pointerdown", function (e) { show(i, e); });
+      el.addEventListener("focus", function () { show(i); });
+      el.addEventListener("blur", hide);
+    });
+    svg.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") hide(); });
+  }
+
+  draw();
+  var w = box.clientWidth, pending = false;
+  window.addEventListener("resize", function () {
+    if (pending || box.clientWidth === w) return;
+    pending = true;
+    requestAnimationFrame(function () { pending = false; w = box.clientWidth; draw(); });
+  });
 })();
 </script>
 </body>
