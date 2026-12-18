@@ -35,7 +35,8 @@ steps <- c(
   "scripts/13_model_pass.R",
   "scripts/14_case_predictions.R",
   "scripts/15_record_versions.R",
-  "scripts/16_report_static.R"
+  "scripts/16_report_static.R",
+  "scripts/17_interactive_data.R"
 )
 packages <- c("curl", "digest", "jsonlite", "readr", "dplyr", "lubridate",
               "ggplot2", "tidyr", "tibble")

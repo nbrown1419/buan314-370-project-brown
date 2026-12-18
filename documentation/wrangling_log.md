@@ -42,3 +42,22 @@ _Written by `scripts/11_model_data.R`. Starts from the processed file (`data/pro
 |---|---|---|---|---|---|
 | 22 | `scripts/11_model_data.R` | Kept the 2026 inspections only (removed 3,421 from 2023-2025). | Statement 2 names 2026 as the training history; earlier years only supply each restaurant's previous result (step 19). | 4,663 | 1,242 |
 | 23 | `scripts/11_model_data.R` | Dropped the 155 inspections with no previous routine inspection (`prev_score` and `prev_pass_no_p1` missing). | Analyst's decision, 2026-12-13: both are model predictors (documentation/model_plan.md). | 1,242 | 1,087 |
+
+## Data for the interactive report (`scripts/17_interactive_data.R`)
+
+_Written by `scripts/17_interactive_data.R`. Each row builds one view's data in `docs/report_data.json` from the processed file; the processed file itself is unchanged. Rows before are processed inspections; rows after are the view's records. Nothing is sampled or rounded: counts are exact and averages, quartiles and correlations keep full precision._
+
+| Step | Script | What changed | Why | Rows before | Rows after |
+|---|---|---|---|---|---|
+| 25 | `scripts/17_interactive_data.R` | Figure 1: counted inspections at each score (summary: mean, median, quartiles, lowest and highest score, unrounded). | The view draws one bar per score. | 4,663 | 28 |
+| 26 | `scripts/17_interactive_data.R` | Figure 2: counted inspections and distinct restaurants per neighborhood; missing neighborhood kept as "(no neighborhood)". | One row per neighborhood. | 4,663 | 85 |
+| 27 | `scripts/17_interactive_data.R` | Figure 3: counted inspections by number of Priority 1 violations. | One bar per count. | 4,663 | 9 |
+| 28 | `scripts/17_interactive_data.R` | Figure 4: counted inspections and distinct restaurants per risk level. | One bar per level. | 4,663 | 3 |
+| 29 | `scripts/17_interactive_data.R` | Figure 5: per neighborhood, n, median, mean, quartiles, lowest and highest score, whiskers (most extreme scores within 1.5 x the box length) and the number below 70; plus every inspection (score, date, Priority 1 count, risk level) with `facility_id` replaced by a restaurant number 1-1,555 (order of `facility_id`). | Boxes need the statistics; dots and hover need each inspection; the restaurant number links a restaurant's inspections without writing its ID. | 4,663 | 4,748 |
+| 30 | `scripts/17_interactive_data.R` | Figure 6: counted inspections and those with a Priority 1 violation per neighborhood. | One point per neighborhood. | 4,663 | 85 |
+| 31 | `scripts/17_interactive_data.R` | Figure 7: counted inspections at each risk level per neighborhood. | One stacked bar per neighborhood. | 4,663 | 85 |
+| 32 | `scripts/17_interactive_data.R` | Figure 8: counted inspections per score and Priority 1 result, with scores below 70 in one row (as in the static figure); plus each group's n, mean and median. | One bar per score row and group. | 4,663 | 36 |
+| 33 | `scripts/17_interactive_data.R` | Figure 9: counted inspections and those with a Priority 1 violation per neighborhood and year, only for the 47 neighborhoods with 30 or more inspections (others and no neighborhood left out); years with none kept as 0; plus the city count per year. | The view draws only neighborhoods with 30 or more inspections (interactive_plan.md). | 4,663 | 192 |
+| 34 | `scripts/17_interactive_data.R` | Figure 10: per neighborhood, inspections and Priority 1 results after a violation, after none, and with no earlier inspection; neighborhoods with no previous result left out. | One row per neighborhood with a previous result. | 4,663 | 83 |
+| 35 | `scripts/17_interactive_data.R` | Heat map: Pearson correlation (pairwise) and rows used for each pair of the 13 numeric variables, as in 06_explore.R. | One cell per pair. | 4,663 | 169 |
+| 36 | `scripts/17_interactive_data.R` | Explorer: kept neighborhood, year, `pass_no_p1` and score for every inspection; all other columns left out. | The page computes counts, shares and medians for any year and minimum size. | 4,663 | 4,663 |

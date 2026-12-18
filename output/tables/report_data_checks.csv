@@ -1,0 +1,13 @@
+"view","number","data_file","output_tables","source_cell","matches"
+"fig01","Mean score, all inspections",93.0752734291229,93.08,"fig01_score_distribution_summary.csv: Mean score",TRUE
+"fig02","Inspections in Downtown West",748,748,"fig02_inspections_per_neighborhood.csv: Downtown West, inspections",TRUE
+"fig03","Inspections with at least one Priority 1 violation",2751,2751,"fig03_priority1_count_summary.csv: At least one Priority 1 violation, n",TRUE
+"fig04","Inspections at Risk Level 1",3848,3848,"fig04_risk_level.csv: risk level 1, inspections",TRUE
+"fig05","Median score, Downtown West",94,94,"fig05_score_by_neighborhood.csv: Downtown West, median",TRUE
+"fig06","Inspections with a Priority 1 violation, sum over neighborhoods",2751,2751,"fig06_priority1_share_by_neighborhood.csv: with_p1, sum",TRUE
+"fig07","Inspections at Levels 2 and 3, sum over neighborhoods",815,815,"fig07_risk_level_by_neighborhood.csv: level23, sum",TRUE
+"fig08","Mean score, inspections with no Priority 1 violation",98.1809623430962,98.18,"fig08_score_by_priority1_result.csv: pass_no_p1 = 1, mean",TRUE
+"fig09","City share with a Priority 1 violation in 2026 (%)",54.9114331723027,54.9,"fig09_neighborhood_by_year_summary.csv: City 2026, share",TRUE
+"fig10","After a Priority 1 violation: with one again, sum over neighborhoods",1283,1283,"fig10_priority1_by_previous_result_summary.csv: after a Priority 1 violation, with one again",TRUE
+"heatmap","Correlation of score with n_priority1",-0.864293238739736,-0.86,"corr_matrix.csv: Inspection score x n_priority1",TRUE
+"explorer","Inspections in 2026",1242,1242,"fig09_neighborhood_by_year_summary.csv: City 2026, inspections",TRUE
