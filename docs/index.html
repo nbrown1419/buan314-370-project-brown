@@ -119,6 +119,11 @@ figcaption b, .caption b { color: var(--ink-text); }
 #fig05-chart .dot.inner { fill-opacity: 0.35; }
 #fig05-chart .dot.same { fill: var(--pass-no-p1-0); fill-opacity: 1; }
 #fig05-chart .dot.active { fill: var(--pass-no-p1-0); fill-opacity: 1; stroke: var(--ink-text); stroke-width: 1.5; }
+.fig-controls input, .fig-controls button { font: inherit; font-size: 0.9rem; padding: 0.2rem 0.4rem; border: 1px solid var(--ink-axis); border-radius: 4px; background: var(--ink-background); color: var(--ink-text); }
+.fig-controls input { width: 15rem; max-width: 60%; }
+.fig-controls button { cursor: pointer; }
+#fig06-chart .pt { cursor: pointer; }
+#fig06-chart .faded { opacity: 0.18; }
 
 /* ---- References and footer ------------------------------------------------------ */
 .refs li { overflow-wrap: anywhere; }
@@ -272,10 +277,17 @@ footer { margin-top: 3rem; padding-top: 1rem; padding-bottom: 2.5rem; border-top
 </figure>
 <p><strong>Score by neighborhood (<a href="#figure-2">Figure 2</a>).</strong> Most neighborhoods sit near the city median of <span data-n="CityMedian"></span>. The extremes are small neighborhoods: the highest median is <span data-n="HighMedName"></span> at <span data-n="HighMed"></span> (<span data-n="HighMedN"></span> inspection), the lowest <span data-n="LowMedName"></span> at <span data-n="LowMed"></span> (<span data-n="LowMedN"></span> inspections).</p>
 <figure id="figure-3">
-  <div class="placeholder tall" role="img" aria-label="Placeholder for Figure 3">
-    <span class="ph-name">Figure 3 will go here</span>
-    <span class="ph-kind"><b>Interactive:</b> hover over a point; pick a neighborhood by name</span>
+  <p class="fig-title">Among the <span data-n="BigNbhd"></span> neighborhoods with <span data-n="MinN"></span> or more inspections, the share ranges from <span data-n="LowShare"></span>% (<span data-n="LowShareName"></span>, <span data-n="LowShareA"></span> of <span data-n="LowShareB"></span>) to <span data-n="HighShare"></span>% (<span data-n="HighShareName"></span>, <span data-n="HighShareA"></span> of <span data-n="HighShareB"></span>), a gap of <span data-n="ShareGap"></span> percentage points, while most medians in Figure 2 sit within a few points of <span data-n="CityMedian"></span>. The neighborhoods at 100% each have <span data-n="AllPoneMaxN"></span> inspections or fewer.</p>
+  <div class="fig-legend" aria-hidden="true">
+    <span><i class="sw" style="background: var(--pass-no-p1-0); border-radius: 50%; width: 0.7rem; height: 0.7rem"></i>Top 5 by share and top 5 by number of inspections</span>
+    <span><i class="sw" style="background: #FFFFFF; border: 1.5px solid #8C8C8C; border-radius: 50%; width: 0.7rem; height: 0.7rem"></i>Other neighborhoods</span>
+    <span><i class="sw" style="background: none; width: 0; height: 0; border-left: 0.4rem solid transparent; border-right: 0.4rem solid transparent; border-bottom: 0.7rem solid var(--ink-text); border-radius: 0"></i>No neighborhood recorded</span>
+    <span><i class="sw" style="background: var(--ink-text-muted); height: 2px; vertical-align: 0.25rem"></i>All inspections</span>
+    <span><i class="sw" style="background: none; height: 0; border-top: 2px dashed var(--ink-axis); vertical-align: 0.25rem; border-radius: 0"></i>30 inspections</span>
   </div>
+  <p class="fig-controls"><label for="fig06-pick">Find a neighborhood:</label> <input id="fig06-pick" list="fig06-names" placeholder="Type or pick a name" autocomplete="off"> <button type="button" id="fig06-clear">Clear</button><datalist id="fig06-names"></datalist></p>
+  <div class="chart" id="fig06-chart" role="img" aria-label="Scatter plot: share of each neighborhood's routine inspections with at least one Priority 1 violation, against its number of inspections. Hover or tap a point for its numbers."></div>
+  <p class="fig-source">Source: City of Minneapolis, Food Inspections, Open Data portal (downloaded <span data-n="DownloadDate"></span>). Routine restaurant inspections, <span data-n="YearFirst"></span>–<span data-n="YearLast"></span> (<span data-n="YearLast"></span> partial): <span data-n="NInsp"></span> rows, one per inspection. One point per neighborhood (<span data-n="NNbhd"></span>). Vertical position: share of the neighborhood's inspections with at least one Priority 1 violation. Triangle: <span data-n="NoNbhdN"></span> inspections with no neighborhood recorded. <span id="fig06-dups"></span> Hover over or tap a point for its numbers.</p>
   <figcaption><b>Figure 3.</b> Share of routine inspections with at least one Priority 1 violation, by neighborhood.</figcaption>
 </figure>
 <p><strong>Priority 1 share by neighborhood (<a href="#figure-3">Figure 3</a>).</strong> Among the <span data-n="BigNbhd"></span> neighborhoods with <span data-n="MinN"></span> or more inspections, the share ranges from <span data-n="LowShare"></span>% (<span data-n="LowShareName"></span>, <span data-n="LowShareA"></span> of <span data-n="LowShareB"></span>) to <span data-n="HighShare"></span>% (<span data-n="HighShareName"></span>, <span data-n="HighShareA"></span> of <span data-n="HighShareB"></span>), a gap of <span data-n="ShareGap"></span> percentage points, while most medians in <a href="#figure-2">Figure 2</a> sit within a few points of <span data-n="CityMedian"></span>. The neighborhoods at 100% each have <span data-n="AllPoneMaxN"></span> inspections or fewer. <strong>Risk mix.</strong> Restaurant types differ too: <span data-n="MixHighPct"></span>% of <span data-n="MixHighName"></span>'s inspections (<span data-n="MixHighA"></span> of <span data-n="MixHighB"></span>) are at Level 2 or 3, against <span data-n="MixLowPct"></span>% of <span data-n="MixLowName"></span>'s (<span data-n="MixLowA"></span> of <span data-n="MixLowB"></span>), so some neighborhood differences may reflect the mix.</p>
@@ -868,6 +880,249 @@ footer { margin-top: 3rem; padding-top: 1rem; padding-bottom: 2.5rem; border-top
   }
 
   every.addEventListener("change", function () { hide(); draw(); });
+  draw();
+  var w = box.clientWidth, pending = false;
+  window.addEventListener("resize", function () {
+    if (pending || box.clientWidth === w) return;
+    pending = true;
+    requestAnimationFrame(function () { pending = false; w = box.clientWidth; draw(); });
+  });
+})();
+
+/* ---- Figure 3: Priority 1 share by neighborhood (interactive: hover a point; pick a name) ---- */
+(function () {
+  var data = window.PAGE_DATA || {}, V = data.views && data.views.fig06;
+  var box = document.getElementById("fig06-chart"), pick = document.getElementById("fig06-pick");
+  if (!V || !box) return;
+  var NS = "http://www.w3.org/2000/svg", NO = "(no neighborhood)", NO_LABEL = "No neighborhood recorded";
+  var MIN_N = parseInt(data.numbers.MinN, 10);
+  var iN = V.fields.indexOf("neighborhood"), iI = V.fields.indexOf("inspections"), iK = V.fields.indexOf("with_p1");
+  var pts = V.rows.map(function (r) {
+    return { nb: r[iN], name: r[iN] === NO ? NO_LABEL : r[iN], n: r[iI], k: r[iK], share: 100 * r[iK] / r[iI] };
+  });
+  var real = pts.filter(function (p) { return p.nb !== NO; }), none = pts.filter(function (p) { return p.nb === NO; })[0];
+  var totN = pts.reduce(function (s, p) { return s + p.n; }, 0), totK = pts.reduce(function (s, p) { return s + p.k; }, 0);
+  var city = 100 * totK / totN;
+  function r1(x) { return Math.round(x * 10) / 10; }
+  /* the ten named neighborhoods, as in the prototype: top 5 by share (ties: more inspections, then name)
+     and top 5 by number of inspections */
+  var byShare = real.slice().sort(function (a, b) { return r1(b.share) - r1(a.share) || b.n - a.n || (a.nb < b.nb ? -1 : 1); });
+  var byN = real.slice().sort(function (a, b) { return b.n - a.n || (a.nb < b.nb ? -1 : 1); });
+  byShare.slice(0, 5).concat(byN.slice(0, 5)).forEach(function (p) { p.named = true; });
+  /* label anchors from the prototype (08_figures.R): x in inspections, y in %, alignment, one or two lines */
+  var LAB = {
+    "Camden Industrial": [4.3, 100, "end", 1], "Folwell": [8, 95, "middle", 1], "Lind - Bohanon": [14, 100, "start", 1],
+    "Cleveland": [7.8, 88.9, "end", 1], "South Uptown": [50, 86.4, "start", 1],
+    "Prospect Park - East River Road": [300, 81, "middle", 2], "North Loop": [240, 72.5, "start", 2],
+    "Whittier": [420, 64, "start", 2], "Marcy Holmes": [200, 55.5, "start", 2], "Downtown West": [700, 47, "middle", 2]
+  };
+  LAB[NO] = [200, 32, "middle", 2];
+  /* neighborhoods drawn at exactly the same place */
+  var spots = {};
+  real.forEach(function (p) { var key = p.n + ":" + p.k; (spots[key] = spots[key] || []).push(p); });
+  var dups = Object.keys(spots).filter(function (k) { return spots[k].length > 1; }).map(function (k) {
+    var g = spots[k]; return g.map(function (p) { return p.nb; }).join(" and ") + " (" + g[0].k + " of " + g[0].n + ")";
+  });
+  document.getElementById("fig06-dups").textContent = dups.length ? "One point each for " + dups.join("; ") + "." : "";
+  var dl = document.getElementById("fig06-names");
+  pts.slice().sort(function (a, b) { return a.name < b.name ? -1 : 1; }).forEach(function (p) {
+    var o = document.createElement("option"); o.value = p.name; dl.appendChild(o);
+  });
+
+  function fmt(x) { return Math.round(x).toLocaleString("en-US"); }
+  function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  var tip = document.createElement("div"); tip.className = "chart-tip"; tip.setAttribute("role", "status");
+  var holder = document.createElement("div"); box.appendChild(holder); box.appendChild(tip);
+  var svg, chosen = null;
+
+  function el(name, attrs, parent, text) {
+    var e = document.createElementNS(NS, name);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text !== undefined) e.textContent = text;
+    (parent || svg).appendChild(e); return e;
+  }
+  function html(p) {
+    return "<b>" + esc(p.name) + "</b><table>" +
+      "<tr><td>Routine inspections</td><td>" + fmt(p.n) + "</td></tr>" +
+      "<tr><td>With at least one Priority 1 violation</td><td>" + fmt(p.k) + " of " + fmt(p.n) + " (" + r1(p.share).toFixed(1) + "%)</td></tr>" +
+      "<tr><td>All inspections in the city</td><td>" + r1(city).toFixed(1) + "%</td></tr></table>";
+  }
+  function show(ev, p) {
+    tip.innerHTML = html(p); tip.style.display = "block";
+    var b = box.getBoundingClientRect(), px, py;
+    if (ev && ev.clientX !== undefined) { px = ev.clientX - b.left; py = ev.clientY - b.top; }
+    else { var s = svg.getBoundingClientRect(), sc = s.width / +svg.getAttribute("width"); px = s.left - b.left + p.cx * sc; py = s.top - b.top + p.cy * sc; }
+    var tw = tip.offsetWidth, th = tip.offsetHeight;
+    var left = px + 14; if (left + tw > b.width) left = px - tw - 14; if (left < 0) left = Math.max(0, (b.width - tw) / 2);
+    var top = py - th - 10; if (top < 0) top = py + 14;
+    tip.style.left = left + "px"; tip.style.top = top + "px";
+  }
+  function hide() { tip.style.display = "none"; }
+
+  function draw() {
+    var W = Math.max(300, box.clientWidth), narrow = W < 520, fs = narrow ? 9.5 : 11;
+    var H = narrow ? Math.round(Math.max(520, W * 1.5)) : Math.round(Math.min(620, Math.max(380, W * 0.95)));
+    var m = { l: narrow ? 52 : 70, r: 12, t: 12, b: 44 }, pw = W - m.l - m.r, ph = H - m.t - m.b;
+    var lx0 = Math.log10(0.8), lx1 = Math.log10(1100);
+    function X(n) { return m.l + (Math.log10(n) - lx0) / (lx1 - lx0) * pw; }
+    function Y(s) { return m.t + ph - (s + 1) / 105 * ph; }
+    var css = getComputedStyle(document.documentElement), C = function (v) { return css.getPropertyValue(v).trim(); };
+    var ink = C("--ink-text"), muted = C("--ink-text-muted"), grid = C("--ink-grid"), axis = C("--ink-axis"), orange = C("--pass-no-p1-0");
+    holder.innerHTML = "";
+    svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("width", W); svg.setAttribute("height", H);
+    svg.setAttribute("aria-hidden", "true"); svg.style.fontSize = fs + "px"; holder.appendChild(svg);
+
+    [0, 25, 50, 75, 100].forEach(function (s) {
+      el("line", { x1: m.l, x2: m.l + pw, y1: Y(s), y2: Y(s), stroke: grid });
+      el("text", { x: m.l - 6, y: Y(s), dy: "0.35em", "text-anchor": "end", fill: muted }, svg, s + "%");
+    });
+    [1, 3, 10, 30, 100, 300, 1000].forEach(function (n) {
+      el("line", { x1: X(n), x2: X(n), y1: m.t, y2: m.t + ph, stroke: grid });
+      el("text", { x: X(n), y: m.t + ph + 15, "text-anchor": "middle", fill: muted }, svg, fmt(n));
+    });
+    el("line", { x1: m.l, x2: m.l + pw, y1: m.t + ph, y2: m.t + ph, stroke: axis, "stroke-width": 1.5 });
+    el("text", { x: m.l + pw / 2, y: H - 6, "text-anchor": "middle", fill: ink }, svg, "Routine inspections in the neighborhood (log scale)");
+    var yt = el("text", { transform: "translate(" + (narrow ? 10 : 14) + "," + (m.t + ph / 2) + ") rotate(-90)", "text-anchor": "middle", fill: ink });
+    el("tspan", { x: 0, dy: "0em" }, yt, "Inspections with at least one");
+    el("tspan", { x: 0, dy: "1.15em" }, yt, "Priority 1 violation (%)");
+    /* 30 inspections (dashed) and the city share (solid) */
+    el("line", { x1: X(MIN_N), x2: X(MIN_N), y1: m.t, y2: m.t + ph, stroke: axis, "stroke-dasharray": "4 3", "stroke-width": 1.2 });
+    el("text", { x: X(MIN_N) + 4, y: Y(3), fill: muted }, svg, MIN_N + " inspections");
+    el("line", { x1: m.l, x2: m.l + pw, y1: Y(city), y2: Y(city), stroke: muted, "stroke-width": 1.2 });
+    var ct = el("text", { x: X(0.85), y: Y(city - 1.5) + fs, fill: muted });
+    el("tspan", { x: X(0.85), dy: 0 }, ct, "All " + fmt(totN) + " inspections:");
+    el("tspan", { x: X(0.85), dy: "1.15em" }, ct, fmt(totK) + " (" + r1(city).toFixed(1) + "%)");
+
+    var layerPts = el("g", {}), layerLab = el("g", {}), placed = [];
+    function overlaps(b) {
+      if (b.x < m.l + 2 || b.x + b.w > W - 2 || b.y < 0 || b.y + b.h > m.t + ph) return true;
+      return placed.some(function (q) { return b.x < q.x + q.w && q.x < b.x + b.w && b.y < q.y + q.h && q.y < b.y + b.h; });
+    }
+    /* narrow screens: try spots around the point and keep the first one that overlaps nothing */
+    function autoPlace(p, lines) {
+      var tw = 0, probe = el("text", {}, svg);
+      lines.forEach(function (s) { probe.textContent = s; tw = Math.max(tw, probe.getComputedTextLength()); });
+      probe.remove();
+      var th = lines.length * fs * 1.15, best = null;
+      [12, 22, 34, 48, 64, 82].some(function (d) {
+        return [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]].some(function (v) {
+          var cx = p.cx + v[0] * d, cy = p.cy + v[1] * d;
+          var x = v[0] > 0 ? cx : v[0] < 0 ? cx - tw : cx - tw / 2, y = v[1] > 0 ? cy : v[1] < 0 ? cy - th : cy - th / 2;
+          var b = { x: x - 2, y: y - 1, w: tw + 4, h: th + 2 };
+          if (!overlaps(b)) { best = { x: x, y: y, anchor: "start" }; return true; }
+          return false;
+        });
+      });
+      return best;
+    }
+    function autoLabel(p, g, a) {
+        var lines = a[3] === 2 || p.name.length > 14 ? [p.name, p.k + " of " + fmt(p.n)] : [p.name + ", " + p.k + " of " + fmt(p.n)];
+        var spot = autoPlace(p, lines);
+        if (spot) {
+          var tx = spot.x, ty = spot.y + fs * 0.85;
+          var near = { x: Math.max(tx, Math.min(p.cx, tx + 1)), y: spot.y };
+          var t2 = el("text", { x: tx, y: ty, fill: p.nb === NO ? muted : ink, "font-style": p.nb === NO ? "italic" : "normal" }, g);
+          lines.forEach(function (s, i) { el("tspan", { x: tx, dy: i ? "1.15em" : 0 }, t2, s); });
+          var b2 = t2.getBBox();
+          var ex = Math.max(b2.x, Math.min(p.cx, b2.x + b2.width)), ey = Math.max(b2.y, Math.min(p.cy, b2.y + b2.height));
+          g.insertBefore(el("line", { x1: p.cx, y1: p.cy, x2: ex, y2: ey, stroke: "#8C8C8C", "stroke-width": 0.8 }, g), t2);
+          g.insertBefore(el("rect", { x: b2.x - 2, y: b2.y - 1, width: b2.width + 4, height: b2.height + 2, fill: "#FFFFFF" }, g), t2);
+          placed.push({ x: b2.x - 2, y: b2.y - 1, w: b2.width + 4, h: b2.height + 2 });
+          return g;
+        }
+        return null;
+    }
+    function label(p, force) {
+      var a = LAB[p.nb] && !force ? LAB[p.nb] : [p.n * (p.n > 100 ? 0.7 : 1.4), Math.min(100, p.share + 6), p.n > 100 ? "end" : "start", 1];
+      var ax = X(a[0]), ay = Y(a[1]), g = el("g", {}, layerLab);
+      if (narrow && autoLabel(p, g, a)) return g;
+      el("line", { x1: p.cx, y1: p.cy, x2: ax, y2: ay, stroke: "#8C8C8C", "stroke-width": 0.8 }, g);
+      var t = el("text", { x: ax, y: ay, "text-anchor": a[2], dy: a[3] === 2 ? "-0.2em" : "0.35em", fill: p.nb === NO ? muted : ink,
+                           "font-style": p.nb === NO ? "italic" : "normal" }, g);
+      if (a[3] === 2) {
+        el("tspan", { x: ax, dy: 0 }, t, p.name);
+        el("tspan", { x: ax, dy: "1.15em" }, t, p.k + " of " + fmt(p.n));
+      } else t.textContent = p.name + ", " + p.k + " of " + fmt(p.n);
+      var bb = t.getBBox(), dx = 0;
+      if ((bb.x < m.l + 3 || bb.x + bb.width > W - 2) && a[3] === 1) {   /* too wide: break it onto two lines first */
+        t.textContent = ""; t.setAttribute("dy", "-0.2em");
+        el("tspan", { x: ax, dy: 0 }, t, p.name);
+        el("tspan", { x: ax, dy: "1.15em" }, t, p.k + " of " + fmt(p.n));
+        bb = t.getBBox();
+      }
+      if (bb.x < m.l + 3) dx = m.l + 3 - bb.x;                          /* keep the label inside the plotting area */
+      else if (bb.x + bb.width > W - 2) dx = W - 2 - bb.x - bb.width;
+      if (dx) {
+        [t].concat([].slice.call(t.querySelectorAll("tspan"))).forEach(function (e) { e.setAttribute("x", +e.getAttribute("x") + dx); });
+        g.querySelector("line").setAttribute("x2", ax + dx);
+        bb = t.getBBox();
+        if (p.cx > bb.x - 6 && p.cx < bb.x + bb.width + 6 && p.cy > bb.y - 6 && p.cy < bb.y + bb.height + 6) {
+          var keep = [].slice.call(g.childNodes);
+          keep.forEach(function (n) { g.removeChild(n); });
+          if (autoLabel(p, g, a)) return g;
+          keep.forEach(function (n) { g.appendChild(n); });
+        }
+      }
+      g.insertBefore(el("rect", { x: bb.x - 2, y: bb.y - 1, width: bb.width + 4, height: bb.height + 2, fill: "#FFFFFF" }, g), t);
+      placed.push({ x: bb.x - 2, y: bb.y - 1, w: bb.width + 4, h: bb.height + 2 });
+      return g;
+    }
+    pts.forEach(function (p) {
+      p.cx = X(p.n); p.cy = Y(p.share);
+      var s;
+      if (p.nb === NO) {
+        var r = narrow ? 5 : 6;
+        s = el("path", { d: "M" + p.cx + "," + (p.cy - r) + " L" + (p.cx + r) + "," + (p.cy + r * 0.8) + " L" + (p.cx - r) + "," + (p.cy + r * 0.8) + " Z",
+                         fill: "#FFFFFF", stroke: ink, "stroke-width": 1.3 }, layerPts);
+      } else if (p.named) s = el("circle", { cx: p.cx, cy: p.cy, r: narrow ? 4.5 : 5.5, fill: orange, stroke: "#FFFFFF", "stroke-width": 1 }, layerPts);
+      else s = el("circle", { cx: p.cx, cy: p.cy, r: narrow ? 3.6 : 4.4, fill: "#FFFFFF", stroke: "#8C8C8C", "stroke-width": 1.2 }, layerPts);
+      s.setAttribute("class", "pt"); s.setAttribute("tabindex", 0);
+      s.setAttribute("aria-label", p.name + ": " + p.k + " of " + p.n + " inspections with a Priority 1 violation");
+      s.addEventListener("pointerenter", function (ev) { show(ev, p); });
+      s.addEventListener("pointermove", function (ev) { show(ev, p); });
+      s.addEventListener("pointerdown", function (ev) { show(ev, p); });
+      s.addEventListener("pointerleave", function (ev) { if (ev.pointerType === "mouse") hide(); });
+      s.addEventListener("focus", function () { show(null, p); });
+      s.addEventListener("blur", hide);
+      p.shape = s;
+    });
+    /* named points and the triangle are kept clear of labels on narrow screens */
+    pts.forEach(function (p) { if (p.named || p.nb === NO) placed.push({ x: p.cx - 6, y: p.cy - 6, w: 12, h: 12 }); });
+    placed.push({ x: m.l, y: Y(city) - 1, w: pw * 0.35, h: 2.4 * fs + 4 });   /* the "All inspections" note */
+    pts.slice().sort(function (a, b) { return b.share - a.share; })
+       .forEach(function (p) { if (p.named || p.nb === NO) p.lab = label(p); });
+    applyPick();
+    hide();
+
+    function applyPick() {
+      var sel = chosen;
+      pts.forEach(function (p) {
+        var on = !sel || p === sel;
+        p.shape.classList.toggle("faded", !on);
+        if (p.lab) p.lab.classList.toggle("faded", !on);
+      });
+      if (svg.pickMark) { svg.pickMark.remove(); svg.pickMark = null; }
+      if (sel) {
+        var g = el("g", {});
+        el("circle", { cx: sel.cx, cy: sel.cy, r: narrow ? 8 : 9.5, fill: "none", stroke: ink, "stroke-width": 2 }, g);
+        if (!sel.lab) g.appendChild(label(sel, true));
+        svg.pickMark = g;
+        show(null, sel);
+      }
+    }
+    draw.applyPick = applyPick;
+  }
+
+  function choose() {
+    var v = pick.value.trim().toLowerCase();
+    chosen = pts.filter(function (p) { return p.name.toLowerCase() === v; })[0] || null;
+    if (draw.applyPick) draw.applyPick();
+    if (!chosen) hide();
+  }
+  pick.addEventListener("input", choose);
+  pick.addEventListener("change", choose);
+  document.getElementById("fig06-clear").addEventListener("click", function () { pick.value = ""; choose(); });
   draw();
   var w = box.clientWidth, pending = false;
   window.addEventListener("resize", function () {
