@@ -1,9 +1,9 @@
 % Section 1: the analyst's text.
 \section{Business problem}\label{sec:problem}
 
-% NOTE FOR NYLA: "every 12, 18 or 24 months" is quoted from the city's Health inspection reports
-% page (recorded in documentation/data_provenance.md), not from the data; consider citing it.
-The Minneapolis Health Department's Environmental Health division inspects the city's licensed food businesses without notice. A routine inspection takes place every \RoutineFreq{} months, depending on the facility's risk level. Each practice that breaks the Minnesota Food Code or city food ordinances is a violation; violation points are subtracted from 100 to give the score, and Priority 1 violations are the most serious. The decision-maker is the division's \textbf{environmental health operations manager}, who decides where limited inspector time goes. The project sets out three problem statements:
+% "every 12, 18 or 24 months" is quoted from the city's Health inspection reports page (recorded in
+% documentation/data_provenance.md), not from the data, so it is cited to that page.
+The Minneapolis Health Department's Environmental Health division inspects the city's licensed food businesses without notice. A routine inspection takes place every \RoutineFreq{} months, depending on the facility's risk level \citep{mpls_inspection_reports}. Each practice that breaks the Minnesota Food Code or city food ordinances is a violation; violation points are subtracted from 100 to give the score, and Priority 1 violations are the most serious. The decision-maker is the division's \textbf{environmental health operations manager}, who decides where limited inspector time goes. The project sets out three problem statements:
 
 \begin{enumerate}
 \item\label{st:desc} \textbf{Descriptive.} A City of Minneapolis Health Department environmental health operations manager needs to see how routine restaurant inspection scores vary across Minneapolis neighborhoods, to understand whether certain neighborhoods pose a higher health risk than others.

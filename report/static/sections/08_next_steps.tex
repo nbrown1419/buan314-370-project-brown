@@ -8,6 +8,6 @@
 \begin{itemize}
 \item \textbf{Decision:} how many routine inspections to schedule in each neighborhood each week of \YearNext.
 \item \textbf{Objective:} maximize the expected number of inspections per week that find a Priority 1 violation (the sum of 1 minus the predicted pass probability).
-\item \textbf{Constraints:} a weekly inspection cap, a minimum frequency for each risk level (every \RoutineFreq{} months), and a revisit-lag limit for follow-ups.
+\item \textbf{Constraints:} a weekly inspection cap, a minimum frequency for each risk level (every \RoutineFreq{} months; \citealp{mpls_inspection_reports}), and a revisit-lag limit for follow-ups.
 \item \textbf{Further data needed:} active restaurants with their last inspection date and next due date; inspector numbers and weekly capacity; the city's frequency and follow-up rules; travel times or inspector areas; and \YearNext{} predictions, capped at 0 and 1 and tested on held-out inspections.
 \end{itemize}
