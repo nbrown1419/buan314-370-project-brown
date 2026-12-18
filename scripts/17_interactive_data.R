@@ -22,6 +22,7 @@
 #         output/tables/model_pass_predictions.csv, model_pass_fit.csv (pass model, Figure 5)
 #         output/tables/report_key_variables.csv, corr_matrix.csv, model_pass_confusion.csv,
 #         model_case_predictions.csv, documentation/wrangling_log.md (Tables 1-6, copied)
+#         output/tables/model_score_estimates.csv, model_pass_estimates.csv (the two fitted equations)
 #         output/tables/fig*.csv, corr_matrix.csv   (only for the checks)
 # Writes: docs/report_data.json
 #         docs/index.html                         (only between PAGE DATA START and END: the same
@@ -180,6 +181,10 @@ t6 <- do.call(rbind, lapply(grep("^\\| [0-9]+ \\|", wl, value = TRUE), function(
 t6 <- t6[t6$script != "17_interactive_data.R", ]
 t6 <- t6[order(t6$step), ]
 
+# ---- Fitted equations (Sections 5.1 and 5.2): every coefficient, full precision -----------------
+eqs <- read.csv(file.path("output", "tables", "model_score_estimates.csv"), stringsAsFactors = FALSE)[, c("term", "estimate")]
+eqp <- read.csv(file.path("output", "tables", "model_pass_estimates.csv"), stringsAsFactors = FALSE)[, c("term", "estimate")]
+
 # ---- Assemble and write --------------------------------------------------------------------------
 num <- function(df) df %>% mutate(across(where(is.factor), as.character))
 views <- list(
@@ -213,6 +218,8 @@ views <- list(
   table4 = view(t4, "Table 4: both models' predictions for the three cases", "one row per case, as output/tables/model_case_predictions.csv"),
   table5 = view(t5, "Table 5: codebook", "one row per variable, as documentation/codebook.md"),
   table6 = view(t6, "Table 6: wrangling log", "one row per step, as documentation/wrangling_log.md (steps of this script left out)"),
+  equation_score = view(eqs, "Section 5.1: fitted equation of the score model", "one row per estimated coefficient, as output/tables/model_score_estimates.csv"),
+  equation_pass = view(eqp, "Section 5.2: fitted equation of the pass model", "one row per estimated coefficient, as output/tables/model_pass_estimates.csv"),
   explorer = view(vex, "Explorer: neighborhoods against the city, by year and size", "one record per inspection; the page computes counts, shares and medians")
 )
 out <- list(
@@ -252,9 +259,9 @@ page_size <- file.size(page_path)
 
 # ---- Records per view ------------------------------------------------------------------------------
 rec <- data.frame(view = c("fig01", "fig02", "fig03", "fig04", "fig05", "fig05 (inspections)", "fig06", "fig07", "fig08",
-                           "fig08 (groups)", "fig09", "fig09 (city)", "fig10", "heatmap", "model_score", "model_pass", "table1", "table2", "table3", "table4", "table5", "table6", "explorer"),
+                           "fig08 (groups)", "fig09", "fig09 (city)", "fig10", "heatmap", "model_score", "model_pass", "table1", "table2", "table3", "table4", "table5", "table6", "equation_score", "equation_pass", "explorer"),
                   records = c(nrow(v01), nrow(v02), nrow(v03), nrow(v04), nrow(v05), nrow(v05i), nrow(v06), nrow(v07),
-                              nrow(v08), nrow(s08), nrow(v09), nrow(s09), nrow(v10), nrow(vhm), nrow(vms), nrow(vmp), nrow(t1), nrow(t2), nrow(t3), nrow(t4), nrow(t5), nrow(t6), nrow(vex)))
+                              nrow(v08), nrow(s08), nrow(v09), nrow(s09), nrow(v10), nrow(vhm), nrow(vms), nrow(vmp), nrow(t1), nrow(t2), nrow(t3), nrow(t4), nrow(t5), nrow(t6), nrow(eqs), nrow(eqp), nrow(vex)))
 rec <- rbind(rec, data.frame(view = c("file size (bytes)", "numbers in the page text", "docs/index.html size (bytes)"),
                              records = c(size, length(used), page_size)))
 write.csv(rec, file.path("output", "tables", "report_data_records.csv"), row.names = FALSE)
@@ -357,7 +364,9 @@ lg <- c(lg, "", HEAD, "",
   sprintf("| 38 | `scripts/17_interactive_data.R` | Pass model (Figure 5): copied the actual result (1 = no Priority 1 violation) and the predicted probability for each of the %s model rows from `output/tables/model_pass_predictions.csv` (written by `13_model_pass.R`), with no IDs, full precision and no capping; plus the cutoff and R-squared. The page counts them in bins 0.025 wide, as in the static figure. | One value per inspection; the histogram is built on the page. | %s | %s |",
           cm_(nrow(vmp)), cm_(nrow(vmp)), cm_(nrow(vmp))),
   sprintf("| 39 | `scripts/17_interactive_data.R` | Tables 1-6: copied the same tables the static report shows, without recomputing them: Table 1 from `output/tables/report_key_variables.csv` (written by `16_report_static.R`), Tables 2-4 from `corr_matrix.csv`, `model_pass_confusion.csv` and `model_case_predictions.csv`, Table 5 from `documentation/codebook.md` and Table 6 from `documentation/wrangling_log.md` (steps %s, the steps of the processed and model files). | The page shows the same tables as the static report. | %s | %s |",
-          paste(range(t6$step), collapse = "-"), cm_(nrow(t1) + nrow(t2) + nrow(t3) + nrow(t4) + nrow(t5) + nrow(t6)), cm_(nrow(t1) + nrow(t2) + nrow(t3) + nrow(t4) + nrow(t5) + nrow(t6))))
+          paste(range(t6$step), collapse = "-"), cm_(nrow(t1) + nrow(t2) + nrow(t3) + nrow(t4) + nrow(t5) + nrow(t6)), cm_(nrow(t1) + nrow(t2) + nrow(t3) + nrow(t4) + nrow(t5) + nrow(t6))),
+  sprintf("| 40 | `scripts/17_interactive_data.R` | Fitted equations: copied every estimated coefficient (term and estimate, full precision) of the score model (%s) and the pass model (%s) from `output/tables/model_score_estimates.csv` and `model_pass_estimates.csv`; the page rounds them as the static report does. | Sections 5.1 and 5.2 give every coefficient. | %s | %s |",
+          nrow(eqs), nrow(eqp), cm_(nrow(eqs) + nrow(eqp)), cm_(nrow(eqs) + nrow(eqp))))
 writeLines(lg, log_path)
 
 cat("Wrote ", out_path, ": ", format(size, big.mark = ","), " bytes; docs/index.html: ", format(page_size, big.mark = ","),
