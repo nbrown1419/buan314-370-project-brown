@@ -20,6 +20,7 @@
 #
 # Reads:  data/processed/model_training_2026.rds (1,087 rows)
 # Writes: output/tables/model_pass_estimates.csv
+#         output/tables/model_pass_predictions.csv (actual 0/1 and predicted probability per inspection)
 #         output/tables/model_pass_fit.csv
 #         output/tables/model_pass_equation.txt
 #         output/tables/model_pass_confusion.csv
@@ -139,6 +140,8 @@ stopifnot(abs(mean(p_hat) - mean(y)) < 1e-10)   # holds for any linear regressio
 # ---- figure: predicted probability for actual yes and actual no rows ------------------
 suppressPackageStartupMessages(library(ggplot2))
 pd <- tibble(p = p_hat, actual = fig_label("pass_no_p1", y))
+# The same numbers as a table (one row per inspection, no IDs), for the interactive report.
+write.csv(data.frame(actual = y, predicted = p_hat), file.path("output", "tables", "model_pass_predictions.csv"), row.names = FALSE)
 counts <- table(pd$actual)
 levels(pd$actual) <- paste0("Actual: ", levels(pd$actual), " (n = ", counts[levels(pd$actual)], ")")
 cols <- setNames(fig_colors("pass_no_p1"), levels(pd$actual))

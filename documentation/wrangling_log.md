@@ -45,7 +45,7 @@ _Written by `scripts/11_model_data.R`. Starts from the processed file (`data/pro
 
 ## Data for the interactive report (`scripts/17_interactive_data.R`)
 
-_Written by `scripts/17_interactive_data.R`. Each row builds one view's data in `docs/report_data.json` from the processed file; the processed file itself is unchanged. Rows before are processed inspections (step 37: model rows); rows after are the view's records. Nothing is sampled or rounded: counts are exact and averages, quartiles and correlations keep full precision._
+_Written by `scripts/17_interactive_data.R`. Each row builds one view's data in `docs/report_data.json` from the processed file; the processed file itself is unchanged. Rows before are processed inspections (steps 37-38: model rows); rows after are the view's records. Nothing is sampled or rounded: counts are exact and averages, quartiles and correlations keep full precision._
 
 | Step | Script | What changed | Why | Rows before | Rows after |
 |---|---|---|---|---|---|
@@ -62,3 +62,4 @@ _Written by `scripts/17_interactive_data.R`. Each row builds one view's data in 
 | 35 | `scripts/17_interactive_data.R` | Heat map: Pearson correlation (pairwise) and rows used for each pair of the 13 numeric variables, as in 06_explore.R. | One cell per pair. | 4,663 | 169 |
 | 36 | `scripts/17_interactive_data.R` | Explorer: kept neighborhood, year, `pass_no_p1` and score for every inspection; all other columns left out. | The page computes counts, shares and medians for any year and minimum size. | 4,663 | 4,663 |
 | 37 | `scripts/17_interactive_data.R` | Score model (Figures 4 and 14): copied the actual score, predicted score and error for each of the 1,087 model rows from `output/tables/model_score_predictions.csv` (written by `12_model_score.R`), with no IDs and full precision; plus the model's R-squared and root mean squared error. | One point per inspection in the model file. | 1,087 | 1,087 |
+| 38 | `scripts/17_interactive_data.R` | Pass model (Figure 5): copied the actual result (1 = no Priority 1 violation) and the predicted probability for each of the 1,087 model rows from `output/tables/model_pass_predictions.csv` (written by `13_model_pass.R`), with no IDs, full precision and no capping; plus the cutoff and R-squared. The page counts them in bins 0.025 wide, as in the static figure. | One value per inspection; the histogram is built on the page. | 1,087 | 1,087 |

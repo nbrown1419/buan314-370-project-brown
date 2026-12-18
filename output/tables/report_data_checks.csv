@@ -12,3 +12,4 @@
 "heatmap","Correlation of score with n_priority1",-0.864293238739736,-0.86,"corr_matrix.csv: Inspection score x n_priority1",TRUE
 "explorer","Inspections in 2026",1242,1242,"fig09_neighborhood_by_year_summary.csv: City 2026, inspections",TRUE
 "model_score","Score model: root mean squared error of the predictions (points)",5.58196530576725,5.582,"model_score_fit.csv: Root mean squared error (points)",TRUE
+"model_pass","Pass model: inspections classified correctly at the cutoff",720,720,"model_pass_fit.csv: Classified correctly (cutoff 0.5)",TRUE

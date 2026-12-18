@@ -19,6 +19,7 @@
 #
 # Reads:  data/processed/restaurant_inspections.rds, documentation/codebook.md
 #         output/tables/model_score_predictions.csv, model_score_fit.csv (score model, Figures 4 and 14)
+#         output/tables/model_pass_predictions.csv, model_pass_fit.csv (pass model, Figure 5)
 #         output/tables/fig*.csv, corr_matrix.csv   (only for the checks)
 # Writes: docs/report_data.json
 #         docs/index.html                         (only between PAGE DATA START and END: the same
@@ -65,7 +66,9 @@ derived <- c(inspections = "Number of routine inspections", restaurants = "Numbe
              wlo = "Lower whisker", whi = "Upper whisker", below_70 = "Scores below 70 (off the axis)",
              variable = "Variable", r = "Pearson correlation", pairs = "Rows used",
              actual = "Actual inspection score (points)", predicted = "Predicted inspection score (points)",
-             error = "Prediction error: actual minus predicted (points)")
+             error = "Prediction error: actual minus predicted (points)",
+             actual_pass = "Actual result: 1 = no Priority 1 violation, 0 = at least one",
+             predicted_probability = "Predicted probability of no Priority 1 violation")
 label_of <- function(f) if (f %in% names(derived)) derived[[f]] else lab(f)
 view <- function(df, title, needs) {
   list(title = title, needs = needs, fields = names(df), labels = unname(vapply(names(df), label_of, "")),
@@ -141,6 +144,15 @@ fit_s <- read.csv(file.path("output", "tables", "model_score_fit.csv"), stringsA
 sms <- list(n = nrow(vms), r_squared = as.numeric(fit_s$value[fit_s$measure == "R-squared"]),
             rmse = as.numeric(fit_s$value[fit_s$measure == "Root mean squared error (points)"]))
 
+# ---- Figure 5: the pass model's predicted probabilities, one per model row -------------------
+# Written by 13_model_pass.R from the linear probability model fitted on the same model file;
+# no IDs, full precision, not capped.
+vmp <- read.csv(file.path("output", "tables", "model_pass_predictions.csv"))
+names(vmp) <- c("actual_pass", "predicted_probability")
+fit_p <- read.csv(file.path("output", "tables", "model_pass_fit.csv"), stringsAsFactors = FALSE)
+smp <- list(n = nrow(vmp), cutoff = as.numeric(fit_p$value[fit_p$measure == "Cutoff for a predicted yes"]),
+            r_squared = as.numeric(fit_p$value[fit_p$measure == "R-squared"]))
+
 # ---- Assemble and write --------------------------------------------------------------------------
 num <- function(df) df %>% mutate(across(where(is.factor), as.character))
 views <- list(
@@ -160,6 +172,8 @@ views <- list(
   heatmap = view(vhm, "Correlation heat map", "one cell per pair of variables (Pearson, pairwise)"),
   model_score = c(view(vms, "Figures 4 and 14: score model, actual and predicted scores", "one point per inspection in the model file"),
                   list(summary = sms)),
+  model_pass = c(view(vmp, "Figure 5: pass model, predicted probabilities by actual result", "one value per inspection in the model file; the page bins them 0.025 wide"),
+                 list(summary = smp)),
   explorer = view(vex, "Explorer: neighborhoods against the city, by year and size", "one record per inspection; the page computes counts, shares and medians")
 )
 out <- list(
@@ -199,9 +213,9 @@ page_size <- file.size(page_path)
 
 # ---- Records per view ------------------------------------------------------------------------------
 rec <- data.frame(view = c("fig01", "fig02", "fig03", "fig04", "fig05", "fig05 (inspections)", "fig06", "fig07", "fig08",
-                           "fig08 (groups)", "fig09", "fig09 (city)", "fig10", "heatmap", "model_score", "explorer"),
+                           "fig08 (groups)", "fig09", "fig09 (city)", "fig10", "heatmap", "model_score", "model_pass", "explorer"),
                   records = c(nrow(v01), nrow(v02), nrow(v03), nrow(v04), nrow(v05), nrow(v05i), nrow(v06), nrow(v07),
-                              nrow(v08), nrow(s08), nrow(v09), nrow(s09), nrow(v10), nrow(vhm), nrow(vms), nrow(vex)))
+                              nrow(v08), nrow(s08), nrow(v09), nrow(s09), nrow(v10), nrow(vhm), nrow(vms), nrow(vmp), nrow(vex)))
 rec <- rbind(rec, data.frame(view = c("file size (bytes)", "numbers in the page text", "docs/index.html size (bytes)"),
                              records = c(size, length(used), page_size)))
 write.csv(rec, file.path("output", "tables", "report_data_records.csv"), row.names = FALSE)
@@ -216,12 +230,13 @@ f5 <- tab("fig05_score_by_neighborhood.csv"); f8 <- tab("fig08_score_by_priority
 kv <- function(t, m) t$value[t$measure == m]
 nb5 <- colc(j$fig05, "neighborhood")
 checks <- data.frame(stringsAsFactors = FALSE,
-  view = c("fig01", "fig02", "fig03", "fig04", "fig05", "fig06", "fig07", "fig08", "fig09", "fig10", "heatmap", "explorer", "model_score"),
+  view = c("fig01", "fig02", "fig03", "fig04", "fig05", "fig06", "fig07", "fig08", "fig09", "fig10", "heatmap", "explorer", "model_score", "model_pass"),
   number = c("Mean score, all inspections", "Inspections in Downtown West", "Inspections with at least one Priority 1 violation",
              "Inspections at Risk Level 1", "Median score, Downtown West", "Inspections with a Priority 1 violation, sum over neighborhoods",
              "Inspections at Levels 2 and 3, sum over neighborhoods", "Mean score, inspections with no Priority 1 violation",
              "City share with a Priority 1 violation in 2026 (%)", "After a Priority 1 violation: with one again, sum over neighborhoods",
-             "Correlation of score with n_priority1", "Inspections in 2026", "Score model: root mean squared error of the predictions (points)"),
+             "Correlation of score with n_priority1", "Inspections in 2026", "Score model: root mean squared error of the predictions (points)",
+             "Pass model: inspections classified correctly at the cutoff"),
   data_file = c(
     sum(col(j$fig01, "score") * col(j$fig01, "inspections")) / sum(col(j$fig01, "inspections")),
     col(j$fig02, "inspections")[colc(j$fig02, "neighborhood") == "Downtown West"],
@@ -235,7 +250,8 @@ checks <- data.frame(stringsAsFactors = FALSE,
     sum(col(j$fig10, "after_p1_with_p1")),
     col(j$heatmap, "r")[colc(j$heatmap, "variable") == "score" & colc(j$heatmap, "variable_2") == "n_priority1"],
     sum(col(j$explorer, "year") == max(col(j$explorer, "year"))),
-    sqrt(mean(col(j$model_score, "error")^2))),
+    sqrt(mean(col(j$model_score, "error")^2)),
+    sum((col(j$model_pass, "predicted_probability") >= j$model_pass$summary$cutoff) == (col(j$model_pass, "actual_pass") == 1))),
   output_tables = c(
     as.numeric(kv(f1, "Mean score")),
     tab("fig02_inspections_per_neighborhood.csv")$inspections[tab("fig02_inspections_per_neighborhood.csv")$neighborhood == "Downtown West"],
@@ -249,16 +265,17 @@ checks <- data.frame(stringsAsFactors = FALSE,
     as.numeric(gsub(",", "", sub(" of.*", "", kv(f10s, "After a Priority 1 violation: with one again (%)")))),
     cm[[which(grepl("^n_priority1", names(cm)))]][cm$Variable == "Inspection score"],
     as.numeric(sub(",.*", "", gsub(",(?=\\d{3})", "", kv(f9s, paste0("City ", max(dat$year), ": inspections, median score, with a Priority 1 violation")), perl = TRUE))),
-    sms$rmse),
+    sms$rmse,
+    as.numeric(sub(" of.*", "", fit_p$value[fit_p$measure == "Classified correctly (cutoff 0.5)"]))),
   source_cell = c("fig01_score_distribution_summary.csv: Mean score", "fig02_inspections_per_neighborhood.csv: Downtown West, inspections",
                   "fig03_priority1_count_summary.csv: At least one Priority 1 violation, n", "fig04_risk_level.csv: risk level 1, inspections",
                   "fig05_score_by_neighborhood.csv: Downtown West, median", "fig06_priority1_share_by_neighborhood.csv: with_p1, sum",
                   "fig07_risk_level_by_neighborhood.csv: level23, sum", "fig08_score_by_priority1_result.csv: pass_no_p1 = 1, mean",
                   "fig09_neighborhood_by_year_summary.csv: City 2026, share", "fig10_priority1_by_previous_result_summary.csv: after a Priority 1 violation, with one again",
                   "corr_matrix.csv: Inspection score x n_priority1", "fig09_neighborhood_by_year_summary.csv: City 2026, inspections",
-                  "model_score_fit.csv: Root mean squared error (points)"))
+                  "model_score_fit.csv: Root mean squared error (points)", "model_pass_fit.csv: Classified correctly (cutoff 0.5)"))
 # The tables round (means to 2 decimals, shares to 1, correlations to 2); compare at the table's precision.
-dp <- c(2, 0, 0, 0, 1, 0, 0, 2, 1, 0, 2, 0, 3)
+dp <- c(2, 0, 0, 0, 1, 0, 0, 2, 1, 0, 2, 0, 3, 0)
 checks$matches <- round(checks$data_file, dp) == round(checks$output_tables, dp)
 write.csv(checks, file.path("output", "tables", "report_data_checks.csv"), row.names = FALSE)
 if (!all(checks$matches)) { print(checks[!checks$matches, ]); stop("A view's number differs from output/tables.", call. = FALSE) }
@@ -274,7 +291,7 @@ n0 <- cm_(nrow(dat))
 step <- function(k, what, why, after) sprintf("| %d | `scripts/17_interactive_data.R` | %s | %s | %s | %s |", k, what, why, n0, cm_(after))
 lg <- c(lg, "", HEAD, "",
   paste0("_Written by `scripts/17_interactive_data.R`. Each row builds one view's data in `docs/report_data.json` from the processed file; ",
-         "the processed file itself is unchanged. Rows before are processed inspections (step 37: model rows); rows after are the view's records. ",
+         "the processed file itself is unchanged. Rows before are processed inspections (steps 37-38: model rows); rows after are the view's records. ",
          "Nothing is sampled or rounded: counts are exact and averages, quartiles and correlations keep full precision._"),
   "", "| Step | Script | What changed | Why | Rows before | Rows after |", "|---|---|---|---|---|---|",
   step(25, "Figure 1: counted inspections at each score (summary: mean, median, quartiles, lowest and highest score, unrounded).", "The view draws one bar per score.", nrow(v01)),
@@ -297,7 +314,9 @@ lg <- c(lg, "", HEAD, "",
   step(36, "Explorer: kept neighborhood, year, `pass_no_p1` and score for every inspection; all other columns left out.",
        "The page computes counts, shares and medians for any year and minimum size.", nrow(vex)),
   sprintf("| 37 | `scripts/17_interactive_data.R` | Score model (Figures 4 and 14): copied the actual score, predicted score and error for each of the %s model rows from `output/tables/model_score_predictions.csv` (written by `12_model_score.R`), with no IDs and full precision; plus the model's R-squared and root mean squared error. | One point per inspection in the model file. | %s | %s |",
-          cm_(nrow(vms)), cm_(nrow(vms)), cm_(nrow(vms))))
+          cm_(nrow(vms)), cm_(nrow(vms)), cm_(nrow(vms))),
+  sprintf("| 38 | `scripts/17_interactive_data.R` | Pass model (Figure 5): copied the actual result (1 = no Priority 1 violation) and the predicted probability for each of the %s model rows from `output/tables/model_pass_predictions.csv` (written by `13_model_pass.R`), with no IDs, full precision and no capping; plus the cutoff and R-squared. The page counts them in bins 0.025 wide, as in the static figure. | One value per inspection; the histogram is built on the page. | %s | %s |",
+          cm_(nrow(vmp)), cm_(nrow(vmp)), cm_(nrow(vmp))))
 writeLines(lg, log_path)
 
 cat("Wrote ", out_path, ": ", format(size, big.mark = ","), " bytes; docs/index.html: ", format(page_size, big.mark = ","),
