@@ -17,6 +17,7 @@
 #         report/static/tables/*.tex       Tables 1-4 and the two fitted equations
 #         report/static/appendix/*.tex     codebook and wrangling log
 #         report/static/references.bib     data citation, data dictionary, city page
+#         output/tables/report_key_variables.csv  Table 1 as plain text, for the interactive report
 #         report/static/figures/*          copies of the figures the report uses (14)
 # Stops:  if a file it needs is missing, or a table does not have the expected shape.
 
@@ -374,6 +375,10 @@ t1 <- c("\\begin{tabular}{@{}>{\\raggedright\\arraybackslash}p{0.2\\linewidth}>{
 writeLines(c("% Written by scripts/16_report_static.R: descriptions are the analyst's (draft Table 1);",
              "% missing counts are computed from data/processed/restaurant_inspections.rds. Do not edit.", t1),
            file.path(out_dir, "tables", "key_variables.tex"))
+# The same table as plain text, for the interactive report (read by 17_interactive_data.R).
+write.csv(data.frame(name = vapply(key, `[`, "", 1), meaning = vapply(key, `[`, "", 2), type = vapply(key, `[`, "", 3),
+                     missing = gsub("\\\\%", "%", vapply(key, `[`, "", 4)), stringsAsFactors = FALSE),
+          file.path("output", "tables", "report_key_variables.csv"), row.names = FALSE)
 
 # ---- References --------------------------------------------------------------------------------------
 url_data <- sub(".*(https://opendata[^ )]+food-inspections).*", "\\1", pv("https://opendata[^ )]+food-inspections"))
