@@ -108,6 +108,17 @@ figcaption b, .caption b { color: var(--ink-text); }
   padding: 0.4rem 0.6rem; font-size: 0.85rem; line-height: 1.4; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
 }
 .fig-source { font-size: 0.82rem; color: var(--ink-text-muted); margin: 0.4rem 0 0; }
+.fig-controls { font-size: 0.9rem; margin: 0.2rem 0 0.4rem; }
+.fig-controls label { cursor: pointer; }
+.chart-tip table { border-collapse: collapse; margin-top: 0.15rem; }
+.chart-tip td { padding: 0 0.6rem 0 0; vertical-align: top; }
+.chart-tip td:first-child { color: var(--ink-text-muted); }
+#fig05-chart .row-hit { fill: transparent; cursor: pointer; outline: none; }
+#fig05-chart .row-hit:hover, #fig05-chart .row-hit:focus { fill: rgba(0, 0, 0, 0.04); }
+#fig05-chart .dot { fill: var(--ink-single); fill-opacity: 0.7; stroke: transparent; stroke-width: 6; cursor: pointer; }
+#fig05-chart .dot.inner { fill-opacity: 0.35; }
+#fig05-chart .dot.same { fill: var(--pass-no-p1-0); fill-opacity: 1; }
+#fig05-chart .dot.active { fill: var(--pass-no-p1-0); fill-opacity: 1; stroke: var(--ink-text); stroke-width: 1.5; }
 
 /* ---- References and footer ------------------------------------------------------ */
 .refs li { overflow-wrap: anywhere; }
@@ -246,10 +257,17 @@ footer { margin-top: 3rem; padding-top: 1rem; padding-bottom: 2.5rem; border-top
 <h3 id="eda-nbhd">4.2 How do neighborhoods differ?</h3>
 <p><strong>Inspections per neighborhood.</strong> Inspections are concentrated: <span data-n="TopNbhdName"></span> alone had <span data-n="TopNbhdN"></span> (<span data-n="TopNbhdRest"></span> restaurants), and the top <span data-n="TopK"></span> neighborhoods account for <span data-n="TopKN"></span> (<span data-n="TopKPct"></span>%). <span data-n="SmallGroups"></span> of the <span data-n="NbhdGroups"></span> neighborhood groups (<span data-n="NNbhd"></span> neighborhoods plus the group with none) have fewer than <span data-n="MinN"></span> inspections.</p>
 <figure id="figure-2">
-  <div class="placeholder tall" role="img" aria-label="Placeholder for Figure 2">
-    <span class="ph-name">Figure 2 will go here</span>
-    <span class="ph-kind"><b>Interactive:</b> hover over a dot or a row; tick "Show every inspection as a dot"</span>
+  <p class="fig-title">Most neighborhoods sit near the city median of <span data-n="CityMedian"></span>. The extremes are small neighborhoods: the highest median is <span data-n="HighMedName"></span> at <span data-n="HighMed"></span> (<span data-n="HighMedN"></span> inspection), the lowest <span data-n="LowMedName"></span> at <span data-n="LowMed"></span> (<span data-n="LowMedN"></span> inspections).</p>
+  <div class="fig-legend" aria-hidden="true">
+    <span><i class="sw" style="background: var(--ink-box-fill); border: 1px solid var(--ink-single)"></i>Middle half (box) and median (line)</span>
+    <span><i class="sw" style="background: var(--ink-single); border-radius: 50%; width: 0.6rem; height: 0.6rem"></i>Score beyond 1.5 × the box length; on the right, the median</span>
+    <span><i class="sw" style="background: var(--ink-text-muted); width: 2px"></i>Median of all inspections</span>
+    <span><i class="sw" style="background: #F0F0F0"></i>No neighborhood recorded</span>
+    <span><i class="sw" style="background: var(--pass-no-p1-0); border-radius: 50%; width: 0.6rem; height: 0.6rem"></i>Same restaurant (on hover)</span>
   </div>
+  <p class="fig-controls"><label><input type="checkbox" id="fig05-all"> Show every inspection as a dot</label></p>
+  <div class="chart" id="fig05-chart" role="img" aria-label="Box plots of inspection scores for each neighborhood, ranked by median score. Hover or tap a row or a dot for its numbers."></div>
+  <p class="fig-source">Source: City of Minneapolis, Food Inspections, Open Data portal (downloaded <span data-n="DownloadDate"></span>). Routine restaurant inspections, <span data-n="YearFirst"></span>–<span data-n="YearLast"></span> (<span data-n="YearLast"></span> partial): <span data-n="NInsp"></span> rows, one per inspection. Upper panel: box = middle half, line = median, dots = scores beyond 1.5 × the box length; a taller box means more inspections. Lower panel: dot = median, line = lowest to highest. Number of inspections in brackets. Axis starts at 70; "k below 70" counts scores off the axis (<span id="fig05-below"></span> in all), still used in every box. Grey band: <span data-n="NoNbhdN"></span> inspections with no neighborhood recorded (not ranked). Hover over or tap a row or a dot for its numbers.</p>
   <figcaption><b>Figure 2.</b> Routine inspection scores by neighborhood, ranked by median score.</figcaption>
 </figure>
 <p><strong>Score by neighborhood (<a href="#figure-2">Figure 2</a>).</strong> Most neighborhoods sit near the city median of <span data-n="CityMedian"></span>. The extremes are small neighborhoods: the highest median is <span data-n="HighMedName"></span> at <span data-n="HighMed"></span> (<span data-n="HighMedN"></span> inspection), the lowest <span data-n="LowMedName"></span> at <span data-n="LowMed"></span> (<span data-n="LowMedN"></span> inspections).</p>
@@ -661,6 +679,195 @@ footer { margin-top: 3rem; padding-top: 1rem; padding-bottom: 2.5rem; border-top
     svg.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") hide(); });
   }
 
+  draw();
+  var w = box.clientWidth, pending = false;
+  window.addEventListener("resize", function () {
+    if (pending || box.clientWidth === w) return;
+    pending = true;
+    requestAnimationFrame(function () { pending = false; w = box.clientWidth; draw(); });
+  });
+})();
+
+/* ---- Figure 2: score by neighborhood (interactive: hover a row or a dot; show every inspection) ---- */
+(function () {
+  var data = window.PAGE_DATA || {}, V = data.views && data.views.fig05, F1 = data.views && data.views.fig01;
+  var box = document.getElementById("fig05-chart"), every = document.getElementById("fig05-all");
+  if (!V || !F1 || !box) return;
+  var NS = "http://www.w3.org/2000/svg", NO = "(no neighborhood)", NO_LABEL = "No neighborhood recorded";
+  var X_MIN = 70, X_MAX = 100.5, MIN_N = parseInt(data.numbers.MinN, 10);
+  var N = F1.summary.n, CITY_MEDIAN = F1.summary.median;
+
+  function col(view, name) { return view.fields.indexOf(name); }
+  var rows = V.rows.map(function (r) {
+    var o = {}; V.fields.forEach(function (f, i) { o[f] = r[i]; }); return o;
+  });
+  rows.sort(function (a, b) {                      /* as the prototype: median, then mean (2 decimals), then name */
+    if ((a.neighborhood === NO) !== (b.neighborhood === NO)) return a.neighborhood === NO ? 1 : -1;
+    var ma = Math.round(a.mean * 100), mb = Math.round(b.mean * 100);
+    return b.median - a.median || mb - ma || (a.neighborhood < b.neighborhood ? -1 : 1);
+  });
+  var rank = 0, nRanked = 0;
+  rows.forEach(function (r) { if (r.neighborhood !== NO) { r.rank = ++rank; nRanked++; } else r.rank = null; });
+
+  var I = V.inspections, iN = col(I, "neighborhood"), iS = col(I, "score"), iR = col(I, "restaurant"),
+      iD = col(I, "inspection_date"), iP = col(I, "n_priority1"), iK = col(I, "risk_level");
+  var byNbhd = {}, byRest = {}, belowAll = 0;
+  I.rows.forEach(function (q) {
+    var p = { nb: q[iN], score: q[iS], rest: q[iR], date: q[iD], p1: q[iP], risk: q[iK] };
+    (byNbhd[p.nb] = byNbhd[p.nb] || []).push(p);
+    (byRest[p.rest] = byRest[p.rest] || []).push(p);
+  });
+  rows.forEach(function (r) {
+    r.insp = byNbhd[r.neighborhood] || [];
+    r.name = r.neighborhood === NO ? NO_LABEL : r.neighborhood;
+    r.label = r.name + " (" + r.n.toLocaleString("en-US") + (r.below_70 > 0 ? "; " + r.below_70 + " below " + X_MIN : "") + ")";
+    belowAll += r.below_70;
+  });
+  document.getElementById("fig05-below").textContent = belowAll.toLocaleString("en-US");
+  var panels = [
+    { title: MIN_N + " or more inspections", rows: rows.filter(function (r) { return r.neighborhood !== NO && r.n >= MIN_N; }) },
+    { title: "Fewer than " + MIN_N, rows: rows.filter(function (r) { return r.neighborhood !== NO && r.n < MIN_N; }) }
+  ];
+  panels[0].title += " (" + panels[0].rows.length + ")";
+  panels[1].title += " (" + panels[1].rows.length + ")";
+  panels[0].rows = panels[0].rows.concat(rows.filter(function (r) { return r.neighborhood === NO; }));
+  var maxN = Math.max.apply(null, panels[0].rows.map(function (r) { return r.n; }));
+
+  function fmt(x) { return Math.round(x).toLocaleString("en-US"); }
+  function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  function jitter(k) { return ((k * 0.6180339887) % 1) - 0.5; }   /* fixed spread, not random */
+
+  var tip = document.createElement("div"); tip.className = "chart-tip"; tip.setAttribute("role", "status");
+  var holder = document.createElement("div");
+  box.appendChild(holder); box.appendChild(tip);
+  var svg, dots = [];
+
+  function el(name, attrs, parent, text) {
+    var e = document.createElementNS(NS, name);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text !== undefined) e.textContent = text;
+    (parent || svg).appendChild(e);
+    return e;
+  }
+
+  function rowHtml(r) {
+    return "<b>" + esc(r.name) + "</b><table>" +
+      "<tr><td>Routine inspections</td><td>" + fmt(r.n) + "</td></tr>" +
+      "<tr><td>Median inspection score</td><td>" + r.median + " points</td></tr>" +
+      "<tr><td>Mean inspection score</td><td>" + r.mean.toFixed(2) + " points</td></tr>" +
+      "<tr><td>Middle half</td><td>" + r.q1 + " to " + r.q3 + " points</td></tr>" +
+      "<tr><td>Lowest to highest</td><td>" + r.min + " to " + r.max + " points</td></tr>" +
+      "<tr><td>Rank by median score</td><td>" + (r.rank === null ? "not ranked" : r.rank + " of " + nRanked) + "</td></tr></table>";
+  }
+  function dotHtml(r, p) {
+    var all = byRest[p.rest].slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    var hist = all.map(function (a) { return esc(a.date) + ": " + a.score + " points"; }).join("<br>");
+    return "<b>" + esc(r.name) + "</b><table>" +
+      "<tr><td>Inspection score</td><td>" + p.score + " points</td></tr>" +
+      "<tr><td>Date of the inspection</td><td>" + esc(p.date) + "</td></tr>" +
+      "<tr><td>Priority 1 violations found</td><td>" + p.p1 + "</td></tr>" +
+      "<tr><td>Facility risk level</td><td>Level " + p.risk + "</td></tr>" +
+      "<tr><td>Restaurant</td><td>number " + p.rest + "</td></tr>" +
+      "<tr><td>This restaurant's " + all.length + " inspection" + (all.length > 1 ? "s" : "") + "</td><td>" + hist + "</td></tr></table>";
+  }
+  function place(ev, fx, fy) {
+    tip.style.display = "block";
+    var b = box.getBoundingClientRect(), px, py;
+    if (ev && ev.clientX !== undefined) { px = ev.clientX - b.left; py = ev.clientY - b.top; }
+    else { var s = svg.getBoundingClientRect(); px = s.left - b.left + fx; py = s.top - b.top + fy; }
+    var tw = tip.offsetWidth, th = tip.offsetHeight;
+    var left = px + 14; if (left + tw > b.width) left = px - tw - 14; if (left < 0) left = Math.max(0, (b.width - tw) / 2);
+    var top = py - th / 2; if (top < 0) top = 0;
+    tip.style.left = left + "px"; tip.style.top = top + "px";
+  }
+  function show(ev, html, fx, fy) { tip.innerHTML = html; place(ev, fx, fy); }
+  function hide() { tip.style.display = "none"; dots.forEach(function (d) { d.c.classList.remove("same", "active"); }); }
+  function focusDot(p, c) {
+    dots.forEach(function (d) { d.c.classList.toggle("same", d.p.rest === p.rest); d.c.classList.remove("active"); });
+    c.classList.add("active");
+  }
+
+  function draw() {
+    var W = Math.max(300, box.clientWidth);
+    /* width of the longest row name, measured on the page, sets the name column */
+    var probe = document.createElementNS(NS, "svg"), pt = document.createElementNS(NS, "text");
+    probe.style.cssText = "position:absolute;visibility:hidden;font-size:11px"; probe.appendChild(pt); box.appendChild(probe);
+    var labelW = 0;
+    rows.forEach(function (r) { pt.textContent = r.label; labelW = Math.max(labelW, pt.getComputedTextLength()); });
+    box.removeChild(probe);
+    var narrow = W < 560 || labelW + 40 > W * 0.56, fs = narrow ? 10 : 11;
+    var ROW = narrow ? 30 : 18, BOX_H = narrow ? 13 : 15, BAND_X = narrow ? 0 : 24;
+    var left = narrow ? 6 : Math.ceil(labelW) + 34, right = W - 12, TITLE_H = 22, AXIS_H = 42, GAP = 26, TOP = narrow ? 18 : 4;
+    var H = TOP;
+    panels.forEach(function (p) { H += TITLE_H + p.rows.length * ROW + AXIS_H + GAP; });
+    holder.innerHTML = "";
+    svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("width", W); svg.setAttribute("height", H);
+    svg.setAttribute("aria-hidden", "true"); svg.style.fontSize = fs + "px";
+    holder.appendChild(svg);
+    dots = [];
+    var css = getComputedStyle(document.documentElement);
+    var C = function (v) { return css.getPropertyValue(v).trim(); };
+    var single = C("--ink-single"), boxFill = C("--ink-box-fill"), ink = C("--ink-text"), muted = C("--ink-text-muted"),
+        grid = C("--ink-grid"), axis = C("--ink-axis");
+    function sx(v) { return left + (Math.max(v, X_MIN) - X_MIN) / (X_MAX - X_MIN) * (right - left); }
+    var yTitle = "Neighborhood where the restaurant is located (inspections)";
+    if (narrow) el("text", { x: 0, y: 12, fill: ink }, svg, yTitle);
+    else el("text", { transform: "translate(11," + (H / 2) + ") rotate(-90)", "text-anchor": "middle", fill: ink }, svg, yTitle);
+
+    var y = TOP;
+    panels.forEach(function (pnl, pi) {
+      el("text", { x: narrow ? 0 : left, y: y + 15, "font-weight": "700", fill: ink }, svg, pnl.title);
+      var top = y + TITLE_H, bottom = top + pnl.rows.length * ROW;
+      for (var t = X_MIN; t <= 100; t += 10) {
+        el("line", { x1: sx(t), x2: sx(t), y1: top, y2: bottom, stroke: grid });
+        el("text", { x: sx(t), y: bottom + 14, "text-anchor": "middle", fill: muted }, svg, t);
+      }
+      el("line", { x1: left, x2: right, y1: bottom, y2: bottom, stroke: axis, "stroke-width": 1.5 });
+      el("text", { x: (left + right) / 2, y: bottom + 32, "text-anchor": "middle", fill: ink }, svg, "Inspection score (points)");
+
+      pnl.rows.forEach(function (r, k) {
+        var rt = top + k * ROW, yc = narrow ? rt + ROW - BOX_H / 2 - 3 : rt + ROW / 2;
+        if (r.neighborhood === NO) el("rect", { x: BAND_X, y: rt, width: right - BAND_X, height: ROW, fill: "#F0F0F0" });
+        if (narrow) el("text", { x: left, y: rt + 11, fill: muted }, svg, r.label);
+        else el("text", { x: left - 6, y: yc + 3.5, "text-anchor": "end", fill: muted }, svg, r.label);
+        var hit = el("rect", { x: BAND_X, y: rt, width: right - BAND_X, height: ROW, "class": "row-hit", tabindex: 0,
+                               "aria-label": r.name + ": " + fmt(r.n) + " inspections, median score " + r.median + " points" });
+        hit.addEventListener("pointermove", function (ev) { hide(); show(ev, rowHtml(r)); });
+        hit.addEventListener("pointerdown", function (ev) { hide(); show(ev, rowHtml(r)); });
+        hit.addEventListener("focus", function () { show(null, rowHtml(r), (left + right) / 2, yc); });
+        hit.addEventListener("pointerleave", function (ev) { if (ev.pointerType === "mouse") hide(); });
+        hit.addEventListener("blur", hide);
+
+        if (pi === 0) {
+          var bh = Math.max(3, (BOX_H - 1) * Math.sqrt(r.n / maxN));   /* taller box = more inspections */
+          el("line", { x1: sx(r.wlo), x2: sx(r.q1), y1: yc, y2: yc, stroke: single });
+          el("line", { x1: sx(r.q3), x2: sx(r.whi), y1: yc, y2: yc, stroke: single });
+          el("rect", { x: sx(r.q1), y: yc - bh / 2, width: Math.max(sx(r.q3) - sx(r.q1), 0.5), height: bh, fill: boxFill, stroke: single });
+          el("line", { x1: sx(r.median), x2: sx(r.median), y1: yc - bh / 2, y2: yc + bh / 2, stroke: single, "stroke-width": 2.4 });
+        } else {
+          el("line", { x1: sx(r.min), x2: sx(r.max), y1: yc, y2: yc, stroke: single, "stroke-width": 1.2 });
+          el("circle", { cx: sx(r.median), cy: yc, r: 3.4, fill: single });
+        }
+        r.insp.forEach(function (p, i) {
+          if (p.score < X_MIN) return;                           /* off the axis, counted in the label */
+          var outer = pi === 0 && (p.score < r.wlo || p.score > r.whi);
+          if (!outer && !every.checked) return;
+          var c = el("circle", { cx: sx(p.score), cy: yc + jitter(i + 1) * (BOX_H - 4), r: 2.2, "class": "dot" + (outer ? "" : " inner") });
+          c.addEventListener("pointerenter", function (ev) { focusDot(p, c); show(ev, dotHtml(r, p)); });
+          c.addEventListener("pointermove", function (ev) { show(ev, dotHtml(r, p)); });
+          c.addEventListener("pointerdown", function (ev) { ev.stopPropagation(); focusDot(p, c); show(ev, dotHtml(r, p)); });
+          c.addEventListener("pointerleave", function (ev) { if (ev.pointerType === "mouse") hide(); });
+          dots.push({ c: c, p: p });
+        });
+      });
+      el("line", { x1: sx(CITY_MEDIAN), x2: sx(CITY_MEDIAN), y1: top, y2: bottom, stroke: muted, "stroke-width": 1.4 });
+      y = bottom + AXIS_H + GAP;
+    });
+    tip.style.display = "none";
+  }
+
+  every.addEventListener("change", function () { hide(); draw(); });
   draw();
   var w = box.clientWidth, pending = false;
   window.addEventListener("resize", function () {
