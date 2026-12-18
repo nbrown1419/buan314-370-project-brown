@@ -160,6 +160,26 @@ table.data code { white-space: nowrap; }
 .eq-var { font-style: italic; }
 .eq-hat { display: inline-block; position: relative; font-style: italic; text-indent: 0; }
 .eq-hat::before { content: "^"; position: absolute; left: 0; right: 0; top: -0.3em; text-align: center; font-style: normal; line-height: 1; transform: scaleX(var(--hat-w, 1.2)); }
+/* ---- Explorer ---- */
+.explorer-how { margin: 0 0 0.6rem; }
+.explorer-controls { display: grid; grid-template-columns: auto 1fr; gap: 0.5rem 0.8rem; align-items: center; padding: 0.7rem 0.9rem; background: #F6F8FB; border: 1px solid var(--ink-grid); border-radius: 6px; margin: 0 0 0.7rem; }
+.ex-years { grid-column: 1 / -1; border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+.ex-years legend { float: left; margin-right: 0.6rem; padding: 0; }
+.ex-years label { position: relative; }
+.ex-years input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.ex-years span { display: inline-block; padding: 0.4rem 0.75rem; min-height: 2.4rem; line-height: 1.6; border: 1px solid var(--ink-axis); border-radius: 999px; background: var(--ink-background); cursor: pointer; }
+.ex-years input:checked + span { background: var(--ink-single); border-color: var(--ink-single); color: #FFFFFF; font-weight: 600; }
+.ex-years input:focus-visible + span { outline: 2px solid var(--ink-text); outline-offset: 2px; }
+.explorer-controls input[type="range"] { width: 100%; min-height: 2.4rem; accent-color: var(--ink-single); }
+.explorer-controls output { font-weight: 700; font-variant-numeric: tabular-nums; }
+.explorer-controls label[for="ex-min"] { grid-column: 1 / -1; margin-bottom: -0.4rem; }
+.explorer-controls #ex-min { grid-column: 1 / -1; }
+.explorer-summary { font-weight: 700; margin: 0 0 0.15rem; }
+.explorer-city { color: var(--ink-text-muted); margin: 0 0 0.5rem; }
+.explorer-empty { padding: 1.2rem; text-align: center; border: 2px dashed var(--ink-axis); border-radius: 6px; color: var(--ink-text-muted); }
+#ex-table { margin-top: 0.8rem; }
+#ex-table table.data { min-width: 30rem; }
+#ex-table .group th { background: #F6F8FB; font-weight: 600; }
 @media (max-width: 600px) { .eq { font-size: 0.92rem; padding: 0.5rem 0.6rem; } }
 
 /* ---- References and footer ------------------------------------------------------ */
@@ -333,10 +353,23 @@ footer { margin-top: 3rem; padding-top: 1rem; padding-bottom: 2.5rem; border-top
 <p>The city's Priority 1 share fell each year: <span data-n="ShareA"></span>% (<span data-n="WithA"></span> of <span data-n="NYearA"></span>) in <span data-n="YearA"></span>, <span data-n="ShareB"></span>% in <span data-n="YearB"></span>, <span data-n="ShareC"></span>% in <span data-n="YearC"></span> and <span data-n="ShareD"></span>% (<span data-n="WithD"></span> of <span data-n="ND"></span>) in <span data-n="YearD"></span>, which runs only to <span data-n="LastDayMonth"></span>. The median score rose from <span data-n="MedC"></span> in <span data-n="YearC"></span> to <span data-n="MedD"></span> in <span data-n="YearD"></span>. Of the neighborhoods with at least <span data-n="MinN"></span> inspections, <span data-n="AboveAllWord"></span> were above the city share in all four years (for example South Uptown, Lyndale and Downtown East) and <span data-n="BelowAllWord"></span> were below it in all four.</p>
 
 <figure id="explorer">
-  <div class="placeholder tall explorer" role="img" aria-label="Placeholder for the explorer">
-    <span class="ph-name">Explorer: neighborhoods against the city, by year and size</span>
-    <span class="ph-kind"><b>Interactive:</b> choose a year and a minimum number of inspections; the ranked chart, the summary line and the top-5 and bottom-5 table update</span>
+  <p class="fig-title">Explorer: neighborhoods against the city, by year and size</p>
+  <p class="explorer-how">Choose a year and the smallest number of inspections a neighborhood needs to be shown; the chart, the summary and the table update at once.</p>
+  <div class="explorer-controls">
+    <fieldset class="ex-years" id="ex-year"><legend>Year</legend></fieldset>
+    <label for="ex-min">Minimum inspections: <output id="ex-min-out" for="ex-min"></output></label>
+    <input type="range" id="ex-min" min="1" max="100" step="1" value="30" aria-describedby="ex-min-out">
   </div>
+  <p class="explorer-summary" id="ex-summary" aria-live="polite"></p>
+  <p class="explorer-city" id="ex-city"></p>
+  <div class="fig-legend" aria-hidden="true">
+    <span><i class="sw" style="background: var(--pass-no-p1-0); border-radius: 50%; width: 0.7rem; height: 0.7rem"></i>Share of the neighborhood's inspections with at least one Priority 1 violation</span>
+    <span><i class="sw" style="background: var(--ink-text-muted); width: 2px"></i>City share that year</span>
+    <span><i class="sw" style="background: #F0F0F0"></i>No neighborhood recorded (not ranked)</span>
+  </div>
+  <div class="chart" id="ex-chart" role="img" aria-label="Dot chart: share of each shown neighborhood's inspections with at least one Priority 1 violation, ranked from highest to lowest. Hover or tap a dot for its numbers."></div>
+  <div class="table-wrap" id="ex-table" tabindex="0" role="region" aria-label="Five highest and five lowest neighborhoods shown" aria-live="polite"></div>
+  <p class="fig-source">Source: City of Minneapolis, Food Inspections, Open Data portal (downloaded <span data-n="DownloadDate"></span>). Routine restaurant inspections, <span data-n="YearFirst"></span>–<span data-n="YearLast"></span> (<span data-n="YearLast"></span> partial, to <span data-n="LastDayMonth"></span>): <span data-n="NInsp"></span> rows, one per inspection; the page counts them for the chosen year and minimum. Share: inspections with at least one Priority 1 violation, of the neighborhood's inspections. Hover over or tap a dot for its numbers.</p>
 </figure>
 
 <h3 id="eda-prev">4.5 Do restaurants with a Priority 1 violation last time have one again?</h3>
@@ -2014,6 +2047,101 @@ var FIG = (function () {
   }
   build("equation_score", "equation-score-body", '<span class="eq-hat" style="--hat-w: 3.4">score</span>', { "(Intercept)": 2, prev_score: 3, prev_pass_no_p1: 3, other: 2 });
   build("equation_pass", "equation-pass-body", '<span class="eq-hat">P</span>(pass)', { "(Intercept)": 3, prev_score: 4, other: 3 });
+})();
+
+/* ---- Explorer: neighborhoods against the city, by year and minimum size ---- */
+(function () {
+  var V = FIG.view("explorer"), box = document.getElementById("ex-chart");
+  var yBox = document.getElementById("ex-year"), minIn = document.getElementById("ex-min"), minOut = document.getElementById("ex-min-out");
+  if (!V || !box || !yBox || !minIn) return;
+  var nums = (window.PAGE_DATA || {}).numbers || {};
+  var iN = V.fields.indexOf("neighborhood"), iY = V.fields.indexOf("year"), iP = V.fields.indexOf("pass_no_p1"), iS = V.fields.indexOf("score");
+  var ins = V.rows.map(function (r) { return { nb: r[iN], year: r[iY], p1: r[iP] === 0 ? 1 : 0, score: r[iS] }; });
+  var years = []; ins.forEach(function (r) { if (years.indexOf(r.year) < 0) years.push(r.year); }); years.sort();
+  var last = years[years.length - 1];
+  var allNb = []; ins.forEach(function (r) { if (r.nb !== FIG.NO && allNb.indexOf(r.nb) < 0) allNb.push(r.nb); });
+  var NB = allNb.length;
+  /* controls: starting values All years and 30 (the cut-off used in figures 5 to 10) */
+  /* the year choice is a group of radio buttons: tap or click one, or Tab to the group and use the arrow keys */
+  yBox.insertAdjacentHTML("beforeend", [["all", "All years"]].concat(years.map(function (y) { return [String(y), y + (y === last ? " (partial year, to " + (nums.LastDayMonth || "") + ")" : "")]; }))
+    .map(function (o, i) { return '<label><input type="radio" name="ex-year" value="' + o[0] + '"' + (i === 0 ? " checked" : "") + "><span>" + FIG.esc(o[1]) + "</span></label>"; }).join(""));
+  minIn.value = 30;
+  function yearValue() { var c = yBox.querySelector("input:checked"); return c ? c.value : "all"; }
+  function median(a) { var b = a.slice().sort(function (x, y) { return x - y; }), n = b.length; return n % 2 ? b[(n - 1) / 2] : (b[n / 2 - 1] + b[n / 2]) / 2; }
+  function medFmt(x) { return x % 1 ? x.toFixed(1) : String(x); }
+  function state() {
+    var yv = yearValue(), min = +minIn.value, sel = ins.filter(function (r) { return yv === "all" || r.year === +yv; });
+    var g = {};
+    sel.forEach(function (r) { var o = g[r.nb] = g[r.nb] || { nb: r.nb, n: 0, k: 0, scores: [] }; o.n++; o.k += r.p1; o.scores.push(r.score); });
+    var groups = Object.keys(g).map(function (k) { var o = g[k]; o.share = 100 * o.k / o.n; o.median = median(o.scores); return o; });
+    var shown = groups.filter(function (o) { return o.nb !== FIG.NO && o.n >= min; })
+      .sort(function (a, b) { return b.share - a.share || b.n - a.n || (a.nb < b.nb ? -1 : 1); });
+    shown.forEach(function (o, i) { o.rank = i + 1; });
+    var none = groups.filter(function (o) { return o.nb === FIG.NO && o.n >= min; })[0] || null;
+    var cityK = sel.reduce(function (t, r) { return t + r.p1; }, 0), cityN = sel.length;
+    return { yv: yv, yLabel: yv === "all" ? "all years" : yv + (+yv === last ? " (partial year)" : ""), min: min, shown: shown, none: none,
+             cityK: cityK, cityN: cityN, city: cityN ? 100 * cityK / cityN : 0, inShown: shown.reduce(function (t, o) { return t + o.n; }, 0) };
+  }
+  var cur = state();
+  function draw(W, tips) {
+    var st = cur, k = FIG.inks(), fs = 11;
+    if (!st.shown.length && !st.none) return '<div class="explorer-empty">No neighborhood has ' + st.min + " or more inspections in " + FIG.esc(st.yLabel) +
+      ". Lower the minimum or choose another year to see the chart.</div>";
+    var rows = st.shown.concat(st.none ? [st.none] : []), labelW = 0;
+    rows.forEach(function (o) { o.label = (o.nb === FIG.NO ? FIG.NO_LABEL : o.nb) + " (" + o.k + " of " + o.n + ")"; labelW = Math.max(labelW, FIG.textW(o.label, fs)); });
+    var narrow = W < 520 || labelW + 40 > W * 0.6; if (narrow) fs = 10;
+    var ROW = narrow ? 28 : 19, left = narrow ? 12 : Math.ceil(labelW) + 30, right = W - (narrow ? 18 : 14), top = 18;
+    function X(p) { return left + p / 100 * (right - left); }
+    var bottom = top + rows.length * ROW + (st.none ? 6 : 0), H = bottom + 44, s = [], orange = FIG.css("--pass-no-p1-0");
+    FIG.ticks(0, 100, 25).forEach(function (t) {
+      s.push(FIG.tag("line", { x1: X(t), x2: X(t), y1: top, y2: bottom, stroke: k.grid }));
+      s.push(FIG.tag("text", { x: X(t), y: bottom + 15, "text-anchor": "middle", fill: k.muted }, t + "%"));
+    });
+    s.push(FIG.tag("line", { x1: left, x2: right, y1: bottom, y2: bottom, stroke: k.axis, "stroke-width": 1.5 }));
+    var y = top;
+    rows.forEach(function (o) {
+      if (o.nb === FIG.NO) { s.push(FIG.tag("line", { x1: narrow ? 0 : 20, x2: right, y1: y + 3, y2: y + 3, stroke: k.ink, "stroke-dasharray": "3 3" })); y += 6;
+        s.push(FIG.tag("rect", { x: narrow ? 0 : 20, y: y, width: right - (narrow ? 0 : 20), height: ROW, fill: "#F0F0F0" })); }
+      var yc = narrow ? y + ROW - 9 : y + ROW / 2;
+      if (narrow) s.push(FIG.tag("text", { x: left, y: y + 10, fill: k.muted }, (o.rank ? o.rank + ". " : "") + o.label));
+      else s.push(FIG.tag("text", { x: left - 6, y: yc, dy: "0.35em", "text-anchor": "end", fill: k.muted }, (o.rank ? o.rank + ". " : "") + o.label));
+      s.push(FIG.tag("line", { x1: left, x2: X(o.share), y1: yc, y2: yc, stroke: "#D0D0D0", "stroke-width": 1 }));
+      s.push(FIG.tag("circle", FIG.merge({ cx: X(o.share), cy: yc, r: narrow ? 4.5 : 5.5, fill: orange, stroke: "#FFFFFF", "stroke-width": 1 },
+        FIG.hit(tips, FIG.table((o.nb === FIG.NO ? FIG.NO_LABEL : o.nb) + ", " + st.yLabel, [
+          ["With at least one Priority 1 violation", o.k + " of " + FIG.fmt(o.n) + " (" + FIG.p1(o.share) + "%)"],
+          ["City that year", FIG.p1(st.city) + "%"], ["Difference", FIG.signed(o.share - st.city) + " percentage points"],
+          ["Median inspection score", medFmt(o.median) + " points"], ["Rank", o.rank ? o.rank + " of " + st.shown.length : "not ranked"]]),
+          o.label + ": " + FIG.p1(o.share) + "%"))));
+      y += ROW;
+    });
+    s.push(FIG.tag("line", { x1: X(st.city), x2: X(st.city), y1: top - 6, y2: bottom, stroke: k.muted, "stroke-width": 1.5 }));
+    s.push(FIG.tag("text", { x: X(st.city), y: top - 7, "text-anchor": st.city > 70 ? "end" : "middle", fill: k.muted }, "City: " + FIG.p1(st.city) + "%"));
+    var xTitle = "Inspections with at least one Priority 1 violation (% of the neighborhood's)";
+    if (FIG.textW(xTitle, fs) > W - 8) xTitle = "Inspections with a Priority 1 violation (%)";
+    s.push(FIG.tag("text", { x: W / 2, y: H - 8, "text-anchor": "middle", fill: k.ink }, xTitle));
+    return FIG.svg(W, H, fs, s.join(""));
+  }
+  function summary() {
+    var st = cur, pct = st.cityN ? FIG.p1(100 * st.inShown / st.cityN) : "0.0";
+    document.getElementById("ex-summary").textContent = "Showing " + st.shown.length + " of " + NB + " neighborhoods: " + FIG.fmt(st.inShown) + " of " + FIG.fmt(st.cityN) +
+      " inspections in " + st.yLabel + " (" + pct + "%)";
+    document.getElementById("ex-city").textContent = "City share with at least one Priority 1 violation, " + st.yLabel + ": " + FIG.fmt(st.cityK) + " of " + FIG.fmt(st.cityN) + " (" + FIG.p1(st.city) + "%)";
+    var t = document.getElementById("ex-table"), sh = st.shown;
+    if (!sh.length) { t.innerHTML = ""; return; }
+    function row(o) { return "<tr><td class=\"num\">" + o.rank + "</td><td>" + FIG.esc(o.nb) + '</td><td class="num">' + FIG.fmt(o.n) + '</td><td class="num">' + FIG.fmt(o.k) +
+      '</td><td class="num">' + FIG.p1(o.share) + '%</td><td class="num">' + medFmt(o.median) + "</td></tr>"; }
+    var body;
+    if (sh.length <= 10) body = '<tr class="group"><th colspan="6" scope="colgroup">All ' + sh.length + " neighborhoods shown</th></tr>" + sh.map(row).join("");
+    else body = '<tr class="group"><th colspan="6" scope="colgroup">Five highest shares</th></tr>' + sh.slice(0, 5).map(row).join("") +
+                '<tr class="group"><th colspan="6" scope="colgroup">Five lowest shares</th></tr>' + sh.slice(-5).map(row).join("");
+    t.innerHTML = '<table class="data"><thead><tr><th scope="col" class="num">Rank</th><th scope="col">Neighborhood</th><th scope="col" class="num">Inspections</th>' +
+      '<th scope="col" class="num">With a Priority 1 violation</th><th scope="col" class="num">Share</th><th scope="col" class="num">Median score</th></tr></thead><tbody>' + body + "</tbody></table>";
+  }
+  var c = FIG.chart(box, draw);
+  function update() { minOut.textContent = minIn.value; cur = state(); summary(); c.redraw(); }
+  yBox.addEventListener("change", update);
+  minIn.addEventListener("input", update);   /* slider: drag, tap, or arrow keys / Page Up / Page Down / Home / End */
+  update();
 })();
 </script>
 </body>
