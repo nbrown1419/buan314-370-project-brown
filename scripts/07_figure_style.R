@@ -77,7 +77,9 @@ for (r in names(fig_sequential)) {
 message("Sequential ramps pass: each step darkens by at least 0.06")
 
 css_name <- function(v, value) {
-  paste0("--", gsub("_", "-", v), "-", ifelse(value == "NA", "missing", value))
+  # A CSS variable name may hold only letters, digits and hyphens, so any other
+  # character in a category value (for example the space in "below 100") becomes a hyphen.
+  paste0("--", gsub("_", "-", v), "-", gsub("[^A-Za-z0-9-]+", "-", ifelse(value == "NA", "missing", value)))
 }
 css <- c(
   "/* figure_colors.css - written by scripts/07_figure_style.R. Do not edit by hand.",
@@ -92,6 +94,9 @@ css <- c(
            fig_sequential[[r]], ";  /* ramp, light (1) to dark */"))),
   "}"
 )
+bad_names <- grep("^  --", css, value = TRUE)
+bad_names <- bad_names[!grepl("^  --[A-Za-z0-9-]+: ", bad_names)]
+if (length(bad_names)) stop("Invalid CSS variable names: ", paste(trimws(bad_names), collapse = "; "), call. = FALSE)
 writeLines(css, "docs/figure_colors.css")
 message("Saved docs/figure_colors.css")
 
