@@ -1,6 +1,8 @@
 # Interactive report plan (docs/index.html)
 
-**Status:** plan only, written 2026-12-07. Nothing below is built yet except figure 5 (built 2026-12-07, prompt-log row 82).
+**Status:** plan written 2026-12-07. On 2026-12-18 `docs/index.html` was rewritten by hand with every section of the static report, a table of contents and a labeled placeholder for each figure, table and the explorer; no view is drawn yet. The earlier figure 5 (prompt-log row 82) is in git history (commit d931987). The page's data are written into it by `scripts/17_interactive_data.R`, and its colors by `scripts/09_report_data.R`.
+
+**Numbering:** the page uses the static report's figure numbers (Figures 1-5 in the text, 6-14 in Appendix D). The "Figure 1 ... Figure 10" rows below are the analysis figures (`fig01` ... `fig10`).
 
 **Reader:** a City of Minneapolis Health Department environmental health operations manager (problem statement in `documentation/eda_plan.md`).
 

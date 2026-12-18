@@ -20,6 +20,8 @@
 # Reads:  data/processed/restaurant_inspections.rds, documentation/codebook.md
 #         output/tables/fig*.csv, corr_matrix.csv   (only for the checks)
 # Writes: docs/report_data.json
+#         docs/index.html                         (only between PAGE DATA START and END: the same
+#                                                 data plus every number in the page's text)
 #         documentation/wrangling_log.md            (this script's own section)
 #         output/tables/report_data_records.csv     (records per view, file size)
 #         output/tables/report_data_checks.csv      (one number per view, both routes)
@@ -155,12 +157,40 @@ out <- list(
 writeLines(toJSON(out, auto_unbox = TRUE, digits = NA, na = "null", null = "null"), out_path, useBytes = TRUE)
 size <- file.size(out_path)
 
+# ---- The same data, written into the page (docs/index.html, PAGE DATA block) ------------------
+# The page must carry its own data, so this block is rewritten on every run. It also holds every
+# number quoted in the page's text: the values the static report uses (report/static/numbers.tex,
+# written by 16_report_static.R), in plain text, so text and figures can never disagree.
+nt <- readLines(file.path("report", "static", "numbers.tex"), warn = FALSE)
+nt <- regmatches(nt, regexec("^\\\\newcommand\\{\\\\([A-Za-z]+)\\}\\{(.*)\\}$", nt))
+nt <- nt[lengths(nt) == 3]
+numbers <- setNames(lapply(nt, function(m) gsub("--", "–", gsub("$-$", "−", m[3], fixed = TRUE), fixed = TRUE)),
+                    vapply(nt, `[`, "", 2))
+yr <- function(x) sub(".* ", "", x)            # last word of a date, e.g. "2 December 2026" -> "2026"
+numbers$RefYearCity <- yr(numbers$DownloadDate)   # city page, retrieved on the download date
+numbers$RefYearData <- yr(numbers$UpdateDate)     # data set, last updated
+numbers$RefYearDict <- yr(numbers$DictVersion)    # data dictionary version
+page_path <- file.path("docs", "index.html")
+html <- readLines(page_path, warn = FALSE, encoding = "UTF-8")
+used <- unique(unlist(regmatches(html, gregexpr('(?<=data-n=")[A-Za-z]+(?=")', html, perl = TRUE))))
+missing <- setdiff(used, names(numbers))
+if (length(missing)) stop("The page uses numbers with no value: ", paste(missing, collapse = ", "), call. = FALSE)
+page_json <- toJSON(list(about = out$about, numbers = numbers[sort(used)], views = views),
+                    auto_unbox = TRUE, digits = NA, na = "null", null = "null")
+page_json <- gsub("</", "<\\/", page_json, fixed = TRUE)   # cannot end the <script> early
+i <- grep("<!-- PAGE DATA START -->", html, fixed = TRUE); k <- grep("<!-- PAGE DATA END -->", html, fixed = TRUE)
+if (length(i) != 1 || length(k) != 1 || i > k) stop("docs/index.html needs one PAGE DATA START and one PAGE DATA END marker.", call. = FALSE)
+html <- c(html[seq_len(i)], '<script id="page-data" type="application/json">', page_json, "</script>", html[k:length(html)])
+writeLines(html, page_path, useBytes = TRUE)
+page_size <- file.size(page_path)
+
 # ---- Records per view ------------------------------------------------------------------------------
 rec <- data.frame(view = c("fig01", "fig02", "fig03", "fig04", "fig05", "fig05 (inspections)", "fig06", "fig07", "fig08",
                            "fig08 (groups)", "fig09", "fig09 (city)", "fig10", "heatmap", "explorer"),
                   records = c(nrow(v01), nrow(v02), nrow(v03), nrow(v04), nrow(v05), nrow(v05i), nrow(v06), nrow(v07),
                               nrow(v08), nrow(s08), nrow(v09), nrow(s09), nrow(v10), nrow(vhm), nrow(vex)))
-rec <- rbind(rec, data.frame(view = "file size (bytes)", records = size))
+rec <- rbind(rec, data.frame(view = c("file size (bytes)", "numbers in the page text", "docs/index.html size (bytes)"),
+                             records = c(size, length(used), page_size)))
 write.csv(rec, file.path("output", "tables", "report_data_records.csv"), row.names = FALSE)
 
 # ---- Checks: one number per view, from the data file and from output/tables --------------------------
@@ -252,6 +282,7 @@ lg <- c(lg, "", HEAD, "",
        "The page computes counts, shares and medians for any year and minimum size.", nrow(vex)))
 writeLines(lg, log_path)
 
-cat("Wrote ", out_path, ": ", format(size, big.mark = ","), " bytes\n", sep = "")
+cat("Wrote ", out_path, ": ", format(size, big.mark = ","), " bytes; docs/index.html: ", format(page_size, big.mark = ","),
+    " bytes with ", length(used), " numbers for its text\n", sep = "")
 print(rec, row.names = FALSE)
 print(checks[, c("view", "number", "data_file", "output_tables", "matches")], row.names = FALSE)
