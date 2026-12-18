@@ -169,7 +169,13 @@ views <- list(
   fig09 = c(view(v09, "Figure 9: neighborhoods against the city, by year", "one dot per neighborhood and year (neighborhoods with 30 or more inspections)"),
             list(city = view(s09, "Figure 9: city share by year", "one row per year"))),
   fig10 = view(v10, "Figure 10: Priority 1 result by previous result", "one row per neighborhood with a previous result"),
-  heatmap = view(vhm, "Correlation heat map", "one cell per pair of variables (Pearson, pairwise)"),
+  heatmap = c(view(vhm, "Correlation heat map", "one cell per pair of variables (Pearson, pairwise)"),
+              list(summary = list(variables = cvars,
+                                  # axis labels as in 06_explore.R: the codebook label, or the name marked "(no label yet)"
+                                 
+                                  axis_labels = unname(vapply(cvars, function(v) { l <- cbl$label[cbl$name == v]
+                                    if (length(l) && !is.na(l) && nzchar(l)) l else paste0(v, " (no label yet)") }, "")),
+                                  rows = nrow(dat), rows_with_previous = sum(!is.na(dat$prev_score))))),
   model_score = c(view(vms, "Figures 4 and 14: score model, actual and predicted scores", "one point per inspection in the model file"),
                   list(summary = sms)),
   model_pass = c(view(vmp, "Figure 5: pass model, predicted probabilities by actual result", "one value per inspection in the model file; the page bins them 0.025 wide"),

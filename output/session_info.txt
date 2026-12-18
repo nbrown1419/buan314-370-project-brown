@@ -1,5 +1,5 @@
-Run finished: 2026-12-18 12:29:44 PST
-Total time: 29 seconds
+Run finished: 2026-12-18 12:44:59 PST
+Total time: 29.6 seconds
 
 R version 4.6.1 (2026-06-24)
 Platform: aarch64-apple-darwin23
