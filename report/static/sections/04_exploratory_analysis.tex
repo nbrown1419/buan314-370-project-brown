@@ -1,9 +1,5 @@
 % Section 4: the analyst's text. Figures are copies of output/figures; Table 2 is built from
 % output/tables/corr_matrix.csv.
-% NOTE FOR NYLA: the captions marked "DRAFT CAPTION" below are Claude's drafts for the figures your
-% draft did not place; approve or rewrite them. To point to those figures, a reference was added to
-% your text in the lead-in or at the end of a sentence, each marked "ADDED REFERENCE"; no other
-% wording changed. The tall neighborhood charts are set at 65% of the text width to save space.
 \section{Exploratory analysis}\label{sec:eda}
 
 This section follows the \SubQWord{} sub-questions of the analysis plan and uses all \NInsp{} inspections unless stated. Neighborhoods with fewer than \MinN{} inspections are shown but should be read with care.
@@ -16,40 +12,17 @@ This section follows the \SubQWord{} sub-questions of the analysis plan and uses
 \caption{Distribution of routine inspection scores, one bar per score (\NInsp{} inspections).}\label{fig:scores}
 \end{figure}
 
-% ADDED REFERENCE: "(Figure ...)" in the lead-ins "Priority 1 violations" and "Risk level".
-\textbf{Scores (Figure~\ref{fig:scores}).} Most restaurants score high: median \ScoreMedian, mean \ScoreMean, and the middle half falls between \ScoreQone{} and \ScoreQthree. One in five inspections (\PerfectN, \PerfectPct\%) scored a perfect 100; a thin tail reaches down to \ScoreMin. \textbf{Priority 1 violations (Figure~\ref{fig:ponecount}).} Finding one is the norm: \AnyPoneN{} inspections (\AnyPonePct\%) found at least one, and \TwoPoneN{} (\TwoPonePct\%) found two or more. \textbf{Risk level (Figure~\ref{fig:risk}).} Most inspections are of Level 1, the full-service restaurants: \LevOneN{} (\LevOnePct\%), against \LevTwoN{} (\LevTwoPct\%) at Level 2 and \LevThreeN{} (\LevThreePct\%) at Level 3.
-
-\begin{figure}[htbp]
-\centering
-\begin{minipage}[t]{0.48\linewidth}
-\centering
-\includegraphics[width=\linewidth]{fig03_priority1_count.pdf}
-% DRAFT CAPTION
-\caption{Number of Priority 1 violations per routine inspection (\NInsp{} inspections).}\label{fig:ponecount}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.48\linewidth}
-\centering
-\includegraphics[width=\linewidth]{fig04_risk_level.pdf}
-% DRAFT CAPTION
-\caption{Routine inspections by facility risk level (\NInsp{} inspections).}\label{fig:risk}
-\end{minipage}
-\end{figure}
+% NOTE FOR NYLA: the Priority 1 counts and the risk levels in this paragraph have figures in
+% output/figures (fig03, fig04) that your draft does not use, so they are not in the report.
+\textbf{Scores (Figure~\ref{fig:scores}).} Most restaurants score high: median \ScoreMedian, mean \ScoreMean, and the middle half falls between \ScoreQone{} and \ScoreQthree. One in five inspections (\PerfectN, \PerfectPct\%) scored a perfect 100; a thin tail reaches down to \ScoreMin. \textbf{Priority 1 violations.} Finding one is the norm: \AnyPoneN{} inspections (\AnyPonePct\%) found at least one, and \TwoPoneN{} (\TwoPonePct\%) found two or more. \textbf{Risk level.} Most inspections are of Level 1, the full-service restaurants: \LevOneN{} (\LevOnePct\%), against \LevTwoN{} (\LevTwoPct\%) at Level 2 and \LevThreeN{} (\LevThreePct\%) at Level 3.
 
 \subsection{How do neighborhoods differ?}\label{subsec:nbhd}
 
-% ADDED REFERENCE: "(Figure ...)" in the lead-in.
-\textbf{Inspections per neighborhood (Figure~\ref{fig:nbhdcount}).} Inspections are concentrated: \TopNbhdName{} alone had \TopNbhdN{} (\TopNbhdRest{} restaurants), and the top \TopK{} neighborhoods account for \TopKN{} (\TopKPct\%). \SmallGroups{} of the \NbhdGroups{} neighborhood groups (\NNbhd{} neighborhoods plus the group with none) have fewer than \MinN{} inspections.
+\textbf{Inspections per neighborhood.} Inspections are concentrated: \TopNbhdName{} alone had \TopNbhdN{} (\TopNbhdRest{} restaurants), and the top \TopK{} neighborhoods account for \TopKN{} (\TopKPct\%). \SmallGroups{} of the \NbhdGroups{} neighborhood groups (\NNbhd{} neighborhoods plus the group with none) have fewer than \MinN{} inspections.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.65\linewidth,height=0.9\textheight,keepaspectratio]{fig02_inspections_per_neighborhood.pdf}
-% DRAFT CAPTION
-\caption{Routine inspections and distinct restaurants inspected, by neighborhood (\NInsp{} inspections of \Restaurants{} restaurants).}\label{fig:nbhdcount}
-\end{figure}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.65\linewidth,height=0.9\textheight,keepaspectratio]{fig05_score_by_neighborhood.pdf}
+\includegraphics[width=\linewidth,height=0.9\textheight,keepaspectratio]{fig05_score_by_neighborhood.pdf}
 \caption{Routine inspection scores by neighborhood, ranked by median score.}\label{fig:nbhdscore}
 \end{figure}
 
@@ -57,60 +30,27 @@ This section follows the \SubQWord{} sub-questions of the analysis plan and uses
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.65\linewidth]{fig06_priority1_share_by_neighborhood.pdf}
+\includegraphics[width=\linewidth]{fig06_priority1_share_by_neighborhood.pdf}
 \caption{Share of routine inspections with at least one Priority 1 violation, by neighborhood.}\label{fig:nbhdshare}
 \end{figure}
 
-% ADDED REFERENCE: "(Figure ...)" in the lead-in "Risk mix".
-\textbf{Priority 1 share by neighborhood (Figure~\ref{fig:nbhdshare}).} Among the \BigNbhd{} neighborhoods with \MinN{} or more inspections, the share ranges from \LowShare\% (\LowShareName, \LowShareA{} of \LowShareB) to \HighShare\% (\HighShareName, \HighShareA{} of \HighShareB), a gap of \ShareGap{} percentage points, while most medians in Figure~\ref{fig:nbhdscore} sit within a few points of \CityMedian. The neighborhoods at 100\% each have \AllPoneMaxN{} inspections or fewer. \textbf{Risk mix (Figure~\ref{fig:riskmix}).} Restaurant types differ too: \MixHighPct\% of \MixHighName's inspections (\MixHighA{} of \MixHighB) are at Level 2 or 3, against \MixLowPct\% of \MixLowName's (\MixLowA{} of \MixLowB), so some neighborhood differences may reflect the mix.
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.65\linewidth,height=0.9\textheight,keepaspectratio]{fig07_risk_level_by_neighborhood.pdf}
-% DRAFT CAPTION
-\caption{Share of each neighborhood's routine inspections at each facility risk level, ranked by the share at Levels 2 and 3.}\label{fig:riskmix}
-\end{figure}
+\textbf{Priority 1 share by neighborhood (Figure~\ref{fig:nbhdshare}).} Among the \BigNbhd{} neighborhoods with \MinN{} or more inspections, the share ranges from \LowShare\% (\LowShareName, \LowShareA{} of \LowShareB) to \HighShare\% (\HighShareName, \HighShareA{} of \HighShareB), a gap of \ShareGap{} percentage points, while most medians in Figure~\ref{fig:nbhdscore} sit within a few points of \CityMedian. The neighborhoods at 100\% each have \AllPoneMaxN{} inspections or fewer. \textbf{Risk mix.} Restaurant types differ too: \MixHighPct\% of \MixHighName's inspections (\MixHighA{} of \MixHighB) are at Level 2 or 3, against \MixLowPct\% of \MixLowName's (\MixLowA{} of \MixLowB), so some neighborhood differences may reflect the mix.
 
 \subsection{How closely do scores line up with the Priority 1 result?}\label{subsec:scorep1}
 
-% ADDED REFERENCE: "(Figure ...)" at the end of the first sentence.
-Inspections with no Priority 1 violation have a median score of \MedNoPone; those with at least one, \MedPone{} (Figure~\ref{fig:scorep1}). Even so, \OverlapN{} inspections with no Priority 1 violation (\OverlapPct\% of \NoPoneN) scored in the same range as those with one, so a score alone does not reveal whether one was found.
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.6\linewidth]{fig08_score_by_priority1_result.pdf}
-% DRAFT CAPTION
-\caption{Number of inspections at each score, without and with a Priority 1 violation (\NInsp{} inspections).}\label{fig:scorep1}
-\end{figure}
+Inspections with no Priority 1 violation have a median score of \MedNoPone; those with at least one, \MedPone. Even so, \OverlapN{} inspections with no Priority 1 violation (\OverlapPct\% of \NoPoneN) scored in the same range as those with one, so a score alone does not reveal whether one was found.
 
 \subsection{Do the same neighborhoods stand out in every year?}\label{subsec:years}
 
-% ADDED REFERENCE: "(Figure ...)" at the end of the last sentence.
-The city's Priority 1 share fell each year: \ShareA\% (\WithA{} of \NYearA) in \YearA, \ShareB\% in \YearB, \ShareC\% in \YearC{} and \ShareD\% (\WithD{} of \ND) in \YearD, which runs only to \LastDayMonth. The median score rose from \MedC{} in \YearC{} to \MedD{} in \YearD. Of the neighborhoods with at least \MinN{} inspections, \AboveAllWord{} were above the city share in all four years (for example South Uptown, Lyndale and Downtown East) and \BelowAllWord{} were below it in all four (Figure~\ref{fig:years}).
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.65\linewidth,height=0.9\textheight,keepaspectratio]{fig09_neighborhood_by_year.pdf}
-% DRAFT CAPTION
-\caption{Share of each neighborhood's inspections with at least one Priority 1 violation, minus the city's share that year, for neighborhoods with \MinN{} or more inspections.}\label{fig:years}
-\end{figure}
+The city's Priority 1 share fell each year: \ShareA\% (\WithA{} of \NYearA) in \YearA, \ShareB\% in \YearB, \ShareC\% in \YearC{} and \ShareD\% (\WithD{} of \ND) in \YearD, which runs only to \LastDayMonth. The median score rose from \MedC{} in \YearC{} to \MedD{} in \YearD. Of the neighborhoods with at least \MinN{} inspections, \AboveAllWord{} were above the city share in all four years (for example South Uptown, Lyndale and Downtown East) and \BelowAllWord{} were below it in all four.
 
 \subsection{Do restaurants with a Priority 1 violation last time have one again?}\label{subsec:prev}
 
-% ADDED REFERENCE: "(Figure ...)" at the end of the last sentence.
-After a Priority 1 violation, \AfterPonePct\% of inspections (\AfterPoneA{} of \AfterPoneB) found one again; after an inspection without one, \AfterNonePct\% (\AfterNoneA{} of \AfterNoneB) did. The pattern holds in \PatternHolds{} of the \PatternOf{} neighborhoods with \MinN{} or more inspections that have a previous result (Figure~\ref{fig:prev}).
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.65\linewidth,height=0.9\textheight,keepaspectratio]{fig10_priority1_by_previous_result.pdf}
-% DRAFT CAPTION
-\caption{Share of inspections with at least one Priority 1 violation, by the result of the restaurant's previous routine inspection, by neighborhood.}\label{fig:prev}
-\end{figure}
+After a Priority 1 violation, \AfterPonePct\% of inspections (\AfterPoneA{} of \AfterPoneB) found one again; after an inspection without one, \AfterNonePct\% (\AfterNoneA{} of \AfterNoneB) did. The pattern holds in \PatternHolds{} of the \PatternOf{} neighborhoods with \MinN{} or more inspections that have a previous result.
 
 \subsection{Correlation matrix}\label{subsec:corr}
 
-% ADDED REFERENCE: "; heat map in Figure ..." inside the brackets of the first sentence.
-Table~\ref{tab:corr} gives the Pearson correlations of the numeric variables; each pair uses the rows where both are present (\CorrRowsMin{} to \CorrRowsMax; heat map in Figure~\ref{fig:heatmap}). The score correlates \rScorePone{} with Priority 1 violations and \rScoreViol{} with all violations, as expected since it is 100 minus the violation points, and \rScorePass{} with passing. Of the variables known in advance, the previous score correlates \rPrevScore{} with the score and \rPrevPass{} with passing, the previous result \rPrevPassScore{} and \rPrevPassPass. Year and month correlate no more than \rYearMonthMax{} in size with anything.
+Table~\ref{tab:corr} gives the Pearson correlations of the numeric variables; each pair uses the rows where both are present (\CorrRowsMin{} to \CorrRowsMax). The score correlates \rScorePone{} with Priority 1 violations and \rScoreViol{} with all violations, as expected since it is 100 minus the violation points, and \rScorePass{} with passing. Of the variables known in advance, the previous score correlates \rPrevScore{} with the score and \rPrevPass{} with passing, the previous result \rPrevPassScore{} and \rPrevPassPass. Year and month correlate no more than \rYearMonthMax{} in size with anything.
 
 \begin{table}[htbp]
 \centering
@@ -118,10 +58,3 @@ Table~\ref{tab:corr} gives the Pearson correlations of the numeric variables; ea
 \setlength{\tabcolsep}{3pt}
 \resizebox{\linewidth}{!}{\input{tables/correlation_matrix}}
 \end{table}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.6\linewidth]{corr_heatmap.png}
-% DRAFT CAPTION
-\caption{Correlation heat map of the numeric variables (the values in Table~\ref{tab:corr}).}\label{fig:heatmap}
-\end{figure}

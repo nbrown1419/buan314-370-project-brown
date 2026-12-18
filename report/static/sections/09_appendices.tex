@@ -28,3 +28,65 @@ I used Claude Code (Anthropic's AI coding assistant) throughout this project.
 \item \textbf{How it is recorded:} the standing rules I gave the assistant are in \texttt{CLAUDE.md}, and every prompt I gave, with what came back and the files changed, is in \texttt{documentation/prompt\_log.md}.
 \item \textbf{How it was checked:} each step was checked against printed summary tables, with counts shown beside every average and share. The whole analysis reruns from the raw data with one script.
 \end{itemize}
+
+\clearpage
+\section{Additional figures}\label{app:figures}
+
+% NOTE FOR NYLA: this appendix and its captions are Claude's drafts, not your wording; please
+% approve or rewrite them. The figures are the finished ones in output/figures that the main
+% text does not show; the main text does not refer to them.
+The figures in this appendix are the other finished figures from the analysis (\texttt{output/figures}); the main text does not show them.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth,height=0.9\textheight,keepaspectratio]{fig02_inspections_per_neighborhood.pdf}
+\caption{Routine inspections and distinct restaurants inspected, by neighborhood (\NInsp{} inspections of \Restaurants{} restaurants).}\label{fig:nbhdcount}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig03_priority1_count.pdf}
+\caption{Number of Priority 1 violations per routine inspection (\NInsp{} inspections).}\label{fig:ponecount}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig04_risk_level.pdf}
+\caption{Routine inspections by facility risk level, Level 1 against Levels 2 and 3 combined (\NInsp{} inspections).}\label{fig:risk}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth,height=0.9\textheight,keepaspectratio]{fig07_risk_level_by_neighborhood.pdf}
+\caption{Share of each neighborhood's routine inspections at each facility risk level, ranked by the share at Levels 2 and 3.}\label{fig:riskmix}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig08_score_by_priority1_result.pdf}
+\caption{Number of inspections at each score, without and with a Priority 1 violation (\NInsp{} inspections).}\label{fig:scorep1}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth,height=0.9\textheight,keepaspectratio]{fig09_neighborhood_by_year.pdf}
+\caption{Share of each neighborhood's inspections with at least one Priority 1 violation, minus the city's share that year, for neighborhoods with \MinN{} or more inspections.}\label{fig:years}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth,height=0.9\textheight,keepaspectratio]{fig10_priority1_by_previous_result.pdf}
+\caption{Share of inspections with at least one Priority 1 violation, by the result of the restaurant's previous routine inspection, by neighborhood.}\label{fig:prev}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\linewidth]{corr_heatmap.png}
+\caption{Correlation heat map of the numeric variables (the values in Table~\ref{tab:corr}).}\label{fig:heatmap}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{model_score_errors_vs_predicted.pdf}
+\caption{Score model: prediction error (actual minus predicted) against predicted score (\NModel{} inspections).}\label{fig:scoreerr}
+\end{figure}

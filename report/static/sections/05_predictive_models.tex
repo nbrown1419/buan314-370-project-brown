@@ -19,22 +19,12 @@ Neighborhood was left out because it overlaps almost completely with ward (Cram\
 
 \textbf{Slopes,} holding the others fixed: each extra point of previous score goes with \SPrev{} more points now (t = \SPrevT, the largest in the model). Passing last time adds only \SPrevPass{} points (p = \SPrevPassP) once the previous score is known. Levels 2 and 3 score \SRiskTwo{} and \SRiskThree{} points above Level 1 (\RiskTwoRows{} and \RiskThreeRows{} rows). Every month from February to November averages below January, by \SMonLow{} (\SMonLowName) to \SMonHigh{} points (\SMonHighName). Every ward averages below Ward 1, by \SWardLow{} (\SWardLowName) to \SWardHigh{} points (\SWardHighName, \WardFourRows{} rows). The intercept (\SIntercept) is the prediction for a previous score of 0, outside the data (\PrevMin--\PrevMax), so it has no meaning on its own.
 
-% ADDED REFERENCE: "(errors in Figure ...)" after "compares predicted and actual scores".
-\textbf{Fit.} $R^2$ is \SRsq{} (adjusted \SAdjRsq): the model explains about a quarter of the variation in scores. The root mean squared error is \SRmse{} points. Figure~\ref{fig:scorefit} compares predicted and actual scores (errors in Figure~\ref{fig:scoreerr}). All of these come from the same \NModel{} rows the model was fitted on.
+\textbf{Fit.} $R^2$ is \SRsq{} (adjusted \SAdjRsq): the model explains about a quarter of the variation in scores. The root mean squared error is \SRmse{} points. Figure~\ref{fig:scorefit} compares predicted and actual scores. All of these come from the same \NModel{} rows the model was fitted on.
 
 \begin{figure}[htbp]
 \centering
-\begin{minipage}[t]{0.48\linewidth}
-\centering
-\includegraphics[width=\linewidth]{model_score_predicted_vs_actual.pdf}
+\includegraphics[width=0.85\linewidth]{model_score_predicted_vs_actual.pdf}
 \caption{Score model: predicted against actual score (\NModel{} inspections).}\label{fig:scorefit}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.48\linewidth}
-\centering
-\includegraphics[width=\linewidth]{model_score_errors_vs_predicted.pdf}
-% DRAFT CAPTION (NOTE FOR NYLA: approve or rewrite)
-\caption{Score model: prediction error (actual minus predicted) against predicted score (\NModel{} inspections).}\label{fig:scoreerr}
-\end{minipage}
 \end{figure}
 
 \subsection{Classification problem: no Priority 1 violation}\label{subsec:passmodel}

@@ -6,7 +6,8 @@
 # and never touched here, so no number in the report is typed by hand.
 #
 # Reads:  output/tables/*.csv              numbers in the text, and every table
-#         output/figures/*.pdf, corr_heatmap.png  every finished figure (copied; all 14 are in the report)
+#         output/figures/*.pdf, corr_heatmap.png  the five figures the draft uses, and the other
+#                                          nine finished figures for Appendix D (all copied)
 #         data/processed/*.rds             date range, restaurant, ward and column counts
 #         documentation/codebook.md        Appendix A and Table 1's definitions
 #         documentation/wrangling_log.md   Appendix B and the cleaning counts
@@ -16,7 +17,7 @@
 #         report/static/tables/*.tex       Tables 1-4 and the two fitted equations
 #         report/static/appendix/*.tex     codebook and wrangling log
 #         report/static/references.bib     data citation, data dictionary, city page
-#         report/static/figures/*          copies of the 14 figures the report uses
+#         report/static/figures/*          copies of the figures the report uses (14)
 # Stops:  if a file it needs is missing, or a table does not have the expected shape.
 
 out_dir <- file.path("report", "static")
@@ -399,12 +400,15 @@ bib <- c("% Written by scripts/16_report_static.R from documentation/data_proven
 writeLines(bib, file.path(out_dir, "references.bib"))
 
 # ---- Figures the draft uses (copied) ----------------------------------------------------------------
-figs <- c(sprintf("%s.pdf", c("fig01_score_distribution", "fig02_inspections_per_neighborhood", "fig03_priority1_count",
-          "fig04_risk_level", "fig05_score_by_neighborhood", "fig06_priority1_share_by_neighborhood",
-          "fig07_risk_level_by_neighborhood", "fig08_score_by_priority1_result", "fig09_neighborhood_by_year",
-          "fig10_priority1_by_previous_result", "model_score_predicted_vs_actual", "model_score_errors_vs_predicted",
-          "model_pass_predicted_by_actual")), "corr_heatmap.png")
-for (f in figs) file.copy(need(file.path("output", "figures", f)), file.path(out_dir, "figures", f), overwrite = TRUE)
+figs <- c("fig01_score_distribution", "fig05_score_by_neighborhood", "fig06_priority1_share_by_neighborhood",
+          "model_score_predicted_vs_actual", "model_pass_predicted_by_actual")
+for (f in figs) file.copy(need(file.path("output", "figures", paste0(f, ".pdf"))), file.path(out_dir, "figures", paste0(f, ".pdf")), overwrite = TRUE)
+# The other finished figures, shown in Appendix D ("Additional figures").
+extra <- c(paste0(c("fig02_inspections_per_neighborhood", "fig03_priority1_count", "fig04_risk_level",
+                    "fig07_risk_level_by_neighborhood", "fig08_score_by_priority1_result", "fig09_neighborhood_by_year",
+                    "fig10_priority1_by_previous_result", "model_score_errors_vs_predicted"), ".pdf"), "corr_heatmap.png")
+for (f in extra) file.copy(need(file.path("output", "figures", f)), file.path(out_dir, "figures", f), overwrite = TRUE)
+figs <- c(figs, extra)
 
 # ---- numbers.tex ---------------------------------------------------------------------------------------
 bad <- names(M)[!grepl("^[A-Za-z]+$", names(M))]
