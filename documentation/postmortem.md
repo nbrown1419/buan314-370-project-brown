@@ -19,3 +19,28 @@ Rating: strong partner, useful with supervision, or left more to be desired.
 | The replication package | Strong Partner | In row 101 (Dec 14), I asked for a fresh copy from GitHub, run using only the README, with every problem listed before anything was fixed. In that run, step 1 downloaded the city's current file, not the Dec 2 one, step 3 stopped (39,875 comments vs. 41,432 expected), and steps 4–15 never ran. It also said the package-restore step wasn't really tested, because this Mac already had the packages. I pushed for "Yes, Option 1" (row 103), a shareable copy of the data without InspectorComments. A fresh GitHub copy then ran all 15 steps in 23.9 s and matched. | I demanded the fresh-copy test and the list-before-fixing rule, and I chose Option 1. The package-restore caveat is still untested. |
 | The static report in LaTeX | Strong Partner | In row 111 (Dec 18), Overleaf failed with "Float too large for page by 58.13332pt", and I asked for the cause, with only what the error required changed. It came back with the cause: Figure 2 was 9.5 inches tall against 9 inches of text height. It limited that figure's height on line 25 of 04_exploratory_analysis.tex and rebuilt the zip. | I compiled in Overleaf and brought back the error, since Claude can't run Overleaf. I also rebuilt the report from a new draft (row 108). Five LaTeX commits have no prompt-log row. |
 | Preparing the presentation | N/A | N/A | The presentation aspect of the project was no longer required by Dr. Levkoff as of Dec 9. |
+
+## Questions
+
+### 1. Where was the assistant the strongest partner, and what about that task made it so?
+
+
+
+### 2. Where did it leave the most to be desired, and what did that cost you: time, a wrong turn, an error that nearly reached a report?
+
+
+
+### 3. Describe one mistake by the assistant that you caught, and how you caught it. Then describe one you nearly missed.
+
+
+
+### 4. Show one prompt from early in the project and one from late, for similar tasks. What changed in how you ask?
+
+
+
+### 5. Which part of this project could you now do without an assistant? Which part could you not?
+
+
+
+### 6. In three sentences, what would you tell a student starting this project next term?
+
