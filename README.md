@@ -23,7 +23,7 @@ The proposal and its viability scorecard are in [documentation/proposal.md](docu
 
 | Deliverable | Link |
 |---|---|
-| Static report (PDF, compiled from the LaTeX source in `report/static/`) | [file:///Users/nylabrown/Desktop/BUAN-314%20Downloadable%20Sources/BUAN_314_F26_NYLA_BROWN.pdf](url) |
+| Static report (PDF, compiled from the LaTeX source in `report/static/`) | [https://www.overleaf.com/project/6b263b839cf88478245d2c7a/share#2c79e5cc7b63b17a931579118bd22d75ba98cec8eede2de0](url) |
 | Interactive report (`docs/index.html`, served by GitHub Pages) | [file:///Users/nylabrown/BUAN-314%20Final%20Project/docs/index.html](url) |
 | Video recording | No Longer Required |
 
