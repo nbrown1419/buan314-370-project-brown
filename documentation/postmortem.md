@@ -24,23 +24,28 @@ Rating: strong partner, useful with supervision, or left more to be desired.
 
 ### 1. Where was the assistant the strongest partner, and what about that task made it so?
 
-
+The assistant was the strongest during the interactive HTML report and creating the figures. As someone who hasn't really used Claude prior to this project, I found its visualization stages really fascinating. There was a very large amount of data that I provided for this project, and seeing Claude able to comb through it and create over 10 visualizations made the project a lot easier. It was also easier to interpret my findings since Claude was able to summarize it in an aesthetically pleasing figure.
 
 ### 2. Where did it leave the most to be desired, and what did that cost you: time, a wrong turn, an error that nearly reached a report?
 
-
+Since there was so much data, Claude would occasionally give me incorrect values or not count some things altogether. It cost me a lot of time to go back and try to troubleshoot, especially if there were errors that weren't detected until later steps. Also, many of the steps took a long time (10+ minutes) to carry out, so that cost me a lot of time as well, especially when I was on a time crunch. 
 
 ### 3. Describe one mistake by the assistant that you caught, and how you caught it. Then describe one you nearly missed.
 
-
+In the beginning, when I was trying to find viable data, the assistant would give me lots of websites, but they were outdated or not publicly accessible. I had to troubleshoot to find data that I could access. Then, the data would not pass the viability test so I thought I had to find new data. Eventually, I was just told to proceed due to time. A mistake I nearly missed was towards the end when my links to my interactive HTML report and my Overleaf PDF were not working, so I had to figure out how to fix them.
 
 ### 4. Show one prompt from early in the project and one from late, for similar tasks. What changed in how you ask?
 
+"add these three problem statements to the proposal.md tab of the GitHub repository: [three statements pasted]"
 
+"can you create a draft table to go into my repository with these columns: [Task; Rating (strong partner, useful with supervision, or left more to be desired); Evidence; What I had to supply or catch] and these criteria: [the 15 tasks] i will fill in the information myself, but can you create it so I can work on it in the Git Hub? put it in postmortem.md"
+
+In the earlier one, I could have added more information about the statements that could have made my process easier. In the later one, I was more specific about what I wanted, where I wanted it, and exactly how I wanted to complete it to make sure that the AI assistant did not do more than I needed.
 
 ### 5. Which part of this project could you now do without an assistant? Which part could you not?
 
-
+After completing this project, I would be able to write the analysis report on my own with all of my findings. I have written one in the past, so I know the layout fairly well. I would also be able to create some of the figures and charts on my own. I would not be able to come up with the code scripts on my own as I have little experience doing that and the AI assistant completed all of the coding for me. I also would not be able to build the HTML report since that uses platforms I have no experience with outside of this project.
 
 ### 6. In three sentences, what would you tell a student starting this project next term?
 
+The first thing I would say is to not procrastinate on the project as it can be very time consuming and the AI assistant can only complete so many tasks in a certain time frame. The second thing I would say is to check in with Dr. Levkoff after selecting a topic so that you can talk through it and figure everything out with him before you get too deep into the project. The last thing I would say is to have fun during the project, especially with seeing the capabilities of Claude in a world full of AI.
