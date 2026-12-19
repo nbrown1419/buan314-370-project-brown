@@ -23,8 +23,8 @@ The proposal and its viability scorecard are in [documentation/proposal.md](docu
 
 | Deliverable | Link |
 |---|---|
-| Static report (PDF, compiled from the LaTeX source in `report/static/`) | [LINK TO STATIC REPORT PDF] |
-| Interactive report (`docs/index.html`, served by GitHub Pages) | [LINK TO INTERACTIVE REPORT] |
+| Static report (PDF, compiled from the LaTeX source in `report/static/`) | [report/BUAN_314_F26_NYLA_BROWN.pdf](report/BUAN_314_F26_NYLA_BROWN.pdf) |
+| Interactive report (`docs/index.html`, served by GitHub Pages) | https://nbrown1419.github.io/buan314-370-project-brown/ |
 | Video recording | [LINK TO VIDEO RECORDING] |
 
 ## Data
@@ -83,6 +83,7 @@ You need only R and RStudio installed.
 | `output/figures/` | Every figure (PNG and PDF), used in the static report and the slides |
 | `output/run_summary.csv`, `run_files.csv`, `session_info.txt` | The record of the last full run |
 | `docs/` | The interactive report (`index.html`, one hand-written file that carries its own styling, scripts and data, and opens offline by double-clicking), the shared colors (`figure_colors.css`) and a separate copy of the page data (`report_data.json`); `09_report_data.R` and `17_interactive_data.R` write the page's colors and data blocks |
+| `report/BUAN_314_F26_NYLA_BROWN.pdf` | The static report, compiled in Overleaf from `report/static/` |
 | `report/static/` | LaTeX source of the static report, compiled in Overleaf: `main.tex` and `sections/` (the author's text), plus `numbers.tex`, `tables/`, `appendix/`, `figures/` and `references.bib`, written by `16_report_static.R` |
 | `presentation/` | Slides and the link to the recording |
 | `scratch/` | Quick trials; ignored by Git and not part of the project |
