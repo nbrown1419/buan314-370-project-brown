@@ -309,7 +309,7 @@ checks <- data.frame(stringsAsFactors = FALSE,
     f8$mean[f8$pass_no_p1 == 1],
     as.numeric(sub("%\\).*", "", sub(".*\\(", "", kv(f9s, paste0("City ", max(dat$year), ": inspections, median score, with a Priority 1 violation"))))),
     as.numeric(gsub(",", "", sub(" of.*", "", kv(f10s, "After a Priority 1 violation: with one again (%)")))),
-    cm[[which(grepl("^n_priority1", names(cm)))]][cm$Variable == "Inspection score"],
+    cm[[which(cvars == "n_priority1") + 1]][which(cvars == "score")],   # by position: the headers are codebook labels
     as.numeric(sub(",.*", "", gsub(",(?=\\d{3})", "", kv(f9s, paste0("City ", max(dat$year), ": inspections, median score, with a Priority 1 violation")), perl = TRUE))),
     sms$rmse,
     as.numeric(sub(" of.*", "", fit_p$value[fit_p$measure == "Classified correctly (cutoff 0.5)"]))),

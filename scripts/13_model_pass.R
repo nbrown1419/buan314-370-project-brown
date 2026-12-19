@@ -69,8 +69,10 @@ grp_n <- function(t) {
   NA_integer_
 }
 est <- tibble(term = rownames(co), label = vapply(rownames(co), term_label, ""),
-              estimate = round(co[, 1], 4), std_error = round(co[, 2], 4),
-              t_value = round(co[, 3], 3), p_value = signif(co[, 4], 3),
+              # full precision: the reports round each number once, when they show it (rounding a
+              # rounded value can be off by one in the last digit, e.g. t = 11.4953 -> 11.495 -> 11.49)
+              estimate = unname(co[, 1]), std_error = unname(co[, 2]),
+              t_value = unname(co[, 3]), p_value = unname(co[, 4]),
               rows_in_group = vapply(rownames(co), grp_n, 1L))
 write.csv(est, file.path("output", "tables", "model_pass_estimates.csv"), row.names = FALSE, na = "")
 

@@ -1,30 +1,30 @@
 Rank (by absolute value),Variable 1,Variable 2,Correlation,Rows used (n)
-1,n_violations (no label yet),n_priority3 (no label yet),0.87,4663
-2,Inspection score,n_priority1 (no label yet),-0.86,4663
-3,Inspection score,n_violations (no label yet),-0.79,4663
-4,Inspection score,n_priority2 (no label yet),-0.76,4663
-5,n_violations (no label yet),n_priority2 (no label yet),0.76,4663
-6,pass_no_p1 (no label yet),n_priority1 (no label yet),-0.72,4663
-7,n_violations (no label yet),n_priority1 (no label yet),0.68,4663
-8,Inspection score,pass_no_p1 (no label yet),0.6,4663
-9,prev_score (no label yet),prev_pass_no_p1 (no label yet),0.59,3108
-10,pass_no_p1 (no label yet),n_violations (no label yet),-0.47,4663
-11,n_priority1 (no label yet),n_priority2 (no label yet),0.45,4663
-12,Inspection score,prev_score (no label yet),0.44,3108
-13,Inspection score,n_priority3 (no label yet),-0.44,4663
-14,n_priority2 (no label yet),n_priority3 (no label yet),0.43,4663
-15,prev_score (no label yet),n_violations (no label yet),-0.41,3108
-16,n_priority1 (no label yet),n_priority3 (no label yet),0.39,4663
-17,prev_score (no label yet),n_priority2 (no label yet),-0.35,3108
-18,prev_score (no label yet),n_priority1 (no label yet),-0.33,3108
-19,prev_score (no label yet),n_priority3 (no label yet),-0.31,3108
-20,pass_no_p1 (no label yet),n_priority2 (no label yet),-0.29,4663
-21,pass_no_p1 (no label yet),n_priority3 (no label yet),-0.27,4663
-22,prev_pass_no_p1 (no label yet),n_violations (no label yet),-0.27,3108
-23,prev_pass_no_p1 (no label yet),n_priority1 (no label yet),-0.26,3108
-24,Inspection score,prev_pass_no_p1 (no label yet),0.26,3108
-25,pass_no_p1 (no label yet),prev_score (no label yet),0.26,3108
-26,pass_no_p1 (no label yet),prev_pass_no_p1 (no label yet),0.25,3108
-27,Inspection score,score_mismatch (no label yet),-0.24,4663
-28,prev_pass_no_p1 (no label yet),n_priority2 (no label yet),-0.21,3108
-29,prev_score (no label yet),score_mismatch (no label yet),-0.21,3108
+1,Number of violations,Number of Priority 3 violations,0.87,4663
+2,Inspection score,Number of Priority 1 violations,-0.86,4663
+3,Inspection score,Number of violations,-0.79,4663
+4,Inspection score,Number of Priority 2 violations,-0.76,4663
+5,Number of violations,Number of Priority 2 violations,0.76,4663
+6,"No Priority 1 violation (1 = yes, 0 = no)",Number of Priority 1 violations,-0.72,4663
+7,Number of violations,Number of Priority 1 violations,0.68,4663
+8,Inspection score,"No Priority 1 violation (1 = yes, 0 = no)",0.6,4663
+9,Score at the previous routine inspection,No Priority 1 violation at the previous inspection (1 = yes),0.59,3108
+10,"No Priority 1 violation (1 = yes, 0 = no)",Number of violations,-0.47,4663
+11,Number of Priority 1 violations,Number of Priority 2 violations,0.45,4663
+12,Inspection score,Score at the previous routine inspection,0.44,3108
+13,Inspection score,Number of Priority 3 violations,-0.44,4663
+14,Number of Priority 2 violations,Number of Priority 3 violations,0.43,4663
+15,Score at the previous routine inspection,Number of violations,-0.41,3108
+16,Number of Priority 1 violations,Number of Priority 3 violations,0.39,4663
+17,Score at the previous routine inspection,Number of Priority 2 violations,-0.35,3108
+18,Score at the previous routine inspection,Number of Priority 1 violations,-0.33,3108
+19,Score at the previous routine inspection,Number of Priority 3 violations,-0.31,3108
+20,"No Priority 1 violation (1 = yes, 0 = no)",Number of Priority 2 violations,-0.29,4663
+21,"No Priority 1 violation (1 = yes, 0 = no)",Number of Priority 3 violations,-0.27,4663
+22,No Priority 1 violation at the previous inspection (1 = yes),Number of violations,-0.27,3108
+23,No Priority 1 violation at the previous inspection (1 = yes),Number of Priority 1 violations,-0.26,3108
+24,Inspection score,No Priority 1 violation at the previous inspection (1 = yes),0.26,3108
+25,"No Priority 1 violation (1 = yes, 0 = no)",Score at the previous routine inspection,0.26,3108
+26,"No Priority 1 violation (1 = yes, 0 = no)",No Priority 1 violation at the previous inspection (1 = yes),0.25,3108
+27,Inspection score,Score differs from 100 minus violation points (flag),-0.24,4663
+28,No Priority 1 violation at the previous inspection (1 = yes),Number of Priority 2 violations,-0.21,3108
+29,Score at the previous routine inspection,Score differs from 100 minus violation points (flag),-0.21,3108

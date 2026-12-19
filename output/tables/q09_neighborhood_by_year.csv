@@ -1,4 +1,4 @@
-Neighborhood where the restaurant is located,Year the inspection was completed,Year note,Inspections (n),Inspection score - median,pass_no_p1 (no label yet) = 0 (at least one Priority 1 violation) (n),pass_no_p1 (no label yet) = 0 (at least one Priority 1 violation) (%),Fewer than 30 rows
+Neighborhood where the restaurant is located,Year the inspection was completed,Year note,Inspections (n),Inspection score - median,"No Priority 1 violation (1 = yes, 0 = no) = 0 (at least one Priority 1 violation) (n)","No Priority 1 violation (1 = yes, 0 = no) = 0 (at least one Priority 1 violation) (%)",Fewer than 30 rows
 (no neighborhood),2023,,19,96,9,47.4,yes
 (no neighborhood),2024,,24,96,16,66.7,yes
 (no neighborhood),2025,,29,96,19,65.5,yes

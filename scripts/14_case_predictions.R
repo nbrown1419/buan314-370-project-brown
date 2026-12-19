@@ -31,7 +31,7 @@ f_score <- lm(score ~ prev_score + prev_pass_no_p1 + risk_level + month + ward, 
 f_pass  <- lm(pass_no_p1 ~ prev_score + prev_pass_no_p1 + risk_level + month + ward, data = md)
 same <- function(fit, file) {
   saved <- read.csv(file.path("output", "tables", file))
-  all(abs(round(coef(fit), 4) - saved$estimate) < 1e-9)
+  all(abs(coef(fit) - saved$estimate) < 1e-9)   # the estimates tables hold full precision
 }
 stopifnot(same(f_score, "model_score_estimates.csv"), same(f_pass, "model_pass_estimates.csv"))
 

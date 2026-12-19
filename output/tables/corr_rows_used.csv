@@ -1,14 +1,14 @@
-Variable,Year the inspection was completed,month (no label yet),Inspection score,pass_no_p1 (no label yet),prev_score (no label yet),prev_pass_no_p1 (no label yet),n_violations (no label yet),n_priority1 (no label yet),n_priority2 (no label yet),n_priority3 (no label yet),same_day_pair (no label yet),score_mismatch (no label yet),low_inspection_id (no label yet)
+Variable,Year the inspection was completed,Month the inspection was completed,Inspection score,"No Priority 1 violation (1 = yes, 0 = no)",Score at the previous routine inspection,No Priority 1 violation at the previous inspection (1 = yes),Number of violations,Number of Priority 1 violations,Number of Priority 2 violations,Number of Priority 3 violations,Same-day inspection pair (flag),Score differs from 100 minus violation points (flag),Unusually low inspection ID (flag)
 Year the inspection was completed,4663,4663,4663,4663,3108,3108,4663,4663,4663,4663,4663,4663,4663
-month (no label yet),4663,4663,4663,4663,3108,3108,4663,4663,4663,4663,4663,4663,4663
+Month the inspection was completed,4663,4663,4663,4663,3108,3108,4663,4663,4663,4663,4663,4663,4663
 Inspection score,4663,4663,4663,4663,3108,3108,4663,4663,4663,4663,4663,4663,4663
-pass_no_p1 (no label yet),4663,4663,4663,4663,3108,3108,4663,4663,4663,4663,4663,4663,4663
-prev_score (no label yet),3108,3108,3108,3108,3108,3108,3108,3108,3108,3108,3108,3108,3108
-prev_pass_no_p1 (no label yet),3108,3108,3108,3108,3108,3108,3108,3108,3108,3108,3108,3108,3108
-n_violations (no label yet),4663,4663,4663,4663,3108,3108,4663,4663,4663,4663,4663,4663,4663
-n_priority1 (no label yet),4663,4663,4663,4663,3108,3108,4663,4663,4663,4663,4663,4663,4663
-n_priority2 (no label yet),4663,4663,4663,4663,3108,3108,4663,4663,4663,4663,4663,4663,4663
-n_priority3 (no label yet),4663,4663,4663,4663,3108,3108,4663,4663,4663,4663,4663,4663,4663
-same_day_pair (no label yet),4663,4663,4663,4663,3108,3108,4663,4663,4663,4663,4663,4663,4663
-score_mismatch (no label yet),4663,4663,4663,4663,3108,3108,4663,4663,4663,4663,4663,4663,4663
-low_inspection_id (no label yet),4663,4663,4663,4663,3108,3108,4663,4663,4663,4663,4663,4663,4663
+"No Priority 1 violation (1 = yes, 0 = no)",4663,4663,4663,4663,3108,3108,4663,4663,4663,4663,4663,4663,4663
+Score at the previous routine inspection,3108,3108,3108,3108,3108,3108,3108,3108,3108,3108,3108,3108,3108
+No Priority 1 violation at the previous inspection (1 = yes),3108,3108,3108,3108,3108,3108,3108,3108,3108,3108,3108,3108,3108
+Number of violations,4663,4663,4663,4663,3108,3108,4663,4663,4663,4663,4663,4663,4663
+Number of Priority 1 violations,4663,4663,4663,4663,3108,3108,4663,4663,4663,4663,4663,4663,4663
+Number of Priority 2 violations,4663,4663,4663,4663,3108,3108,4663,4663,4663,4663,4663,4663,4663
+Number of Priority 3 violations,4663,4663,4663,4663,3108,3108,4663,4663,4663,4663,4663,4663,4663
+Same-day inspection pair (flag),4663,4663,4663,4663,3108,3108,4663,4663,4663,4663,4663,4663,4663
+Score differs from 100 minus violation points (flag),4663,4663,4663,4663,3108,3108,4663,4663,4663,4663,4663,4663,4663
+Unusually low inspection ID (flag),4663,4663,4663,4663,3108,3108,4663,4663,4663,4663,4663,4663,4663

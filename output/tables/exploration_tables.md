@@ -106,7 +106,7 @@ File: `output/tables/q02_inspections_per_neighborhood.csv`. 85 rows; 37 flagged 
 
 File: `output/tables/q03a_priority1_result.csv`. 2 rows; 0 flagged as fewer than 30 rows.
 
-| pass_no_p1 (no label yet) | Inspections (n) | All inspections (n) | Share of all inspections (%) | Fewer than 30 rows |
+| No Priority 1 violation (1 = yes, 0 = no) | Inspections (n) | All inspections (n) | Share of all inspections (%) | Fewer than 30 rows |
 |---|---|---|---|---|
 | 0 = at least one Priority 1 violation | 2751 | 4663 | 59 |  |
 | 1 = no Priority 1 violation | 1912 | 4663 | 41 |  |
@@ -115,7 +115,7 @@ File: `output/tables/q03a_priority1_result.csv`. 2 rows; 0 flagged as fewer than
 
 File: `output/tables/q03b_priority1_count.csv`. 9 rows; 3 flagged as fewer than 30 rows.
 
-| n_priority1 (no label yet) | Inspections (n) | All inspections (n) | Share of all inspections (%) | Fewer than 30 rows |
+| Number of Priority 1 violations | Inspections (n) | All inspections (n) | Share of all inspections (%) | Fewer than 30 rows |
 |---|---|---|---|---|
 | 0 | 1912 | 4663 | 41 |  |
 | 1 | 1563 | 4663 | 33.5 |  |
@@ -233,7 +233,7 @@ File: `output/tables/q05_score_by_neighborhood.csv`. 85 rows; 37 flagged as fewe
 
 File: `output/tables/q06_priority1_share_by_neighborhood.csv`. 85 rows; 37 flagged as fewer than 30 rows.
 
-| Rank (by share) | Neighborhood where the restaurant is located | Inspections (n) | pass_no_p1 (no label yet) = 0 (at least one Priority 1 violation) (n) | pass_no_p1 (no label yet) = 0 (at least one Priority 1 violation) (%) | Fewer than 30 rows |
+| Rank (by share) | Neighborhood where the restaurant is located | Inspections (n) | No Priority 1 violation (1 = yes, 0 = no) = 0 (at least one Priority 1 violation) (n) | No Priority 1 violation (1 = yes, 0 = no) = 0 (at least one Priority 1 violation) (%) | Fewer than 30 rows |
 |---|---|---|---|---|---|
 | 1 | Lind - Bohanon | 12 | 12 | 100 | yes |
 | 2 | Folwell | 8 | 8 | 100 | yes |
@@ -417,7 +417,7 @@ File: `output/tables/q07_risk_level_by_neighborhood.csv`. 85 rows; 37 flagged as
 
 File: `output/tables/q08_score_by_priority1_result.csv`. 2 rows; 0 flagged as fewer than 30 rows.
 
-| pass_no_p1 (no label yet) | Inspections (n) | Inspection score - mean | Inspection score - median | Inspection score - first quartile | Inspection score - third quartile | Inspection score - minimum | Inspection score - maximum | Inspections with a score inside the other group's minimum-maximum range (n) | Inspections with a score inside the other group's minimum-maximum range (%) | Fewer than 30 rows |
+| No Priority 1 violation (1 = yes, 0 = no) | Inspections (n) | Inspection score - mean | Inspection score - median | Inspection score - first quartile | Inspection score - third quartile | Inspection score - minimum | Inspection score - maximum | Inspections with a score inside the other group's minimum-maximum range (n) | Inspections with a score inside the other group's minimum-maximum range (%) | Fewer than 30 rows |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 0 = at least one Priority 1 violation | 2751 | 89.53 | 92 | 86 | 94 | 32 | 96 | 2749 | 99.9 |  |
 | 1 = no Priority 1 violation | 1912 | 98.18 | 100 | 98 | 100 | 44 | 100 | 404 | 21.1 |  |
@@ -426,7 +426,7 @@ File: `output/tables/q08_score_by_priority1_result.csv`. 2 rows; 0 flagged as fe
 
 File: `output/tables/q09_neighborhood_by_year.csv`. 333 rows; 305 flagged as fewer than 30 rows.
 
-| Neighborhood where the restaurant is located | Year the inspection was completed | Year note | Inspections (n) | Inspection score - median | pass_no_p1 (no label yet) = 0 (at least one Priority 1 violation) (n) | pass_no_p1 (no label yet) = 0 (at least one Priority 1 violation) (%) | Fewer than 30 rows |
+| Neighborhood where the restaurant is located | Year the inspection was completed | Year note | Inspections (n) | Inspection score - median | No Priority 1 violation (1 = yes, 0 = no) = 0 (at least one Priority 1 violation) (n) | No Priority 1 violation (1 = yes, 0 = no) = 0 (at least one Priority 1 violation) (%) | Fewer than 30 rows |
 |---|---|---|---|---|---|---|---|
 | (no neighborhood) | 2023 |  | 19 | 96 | 9 | 47.4 | yes |
 | (no neighborhood) | 2024 |  | 24 | 96 | 16 | 66.7 | yes |
@@ -766,7 +766,7 @@ File: `output/tables/q09_neighborhood_by_year.csv`. 333 rows; 305 flagged as few
 
 File: `output/tables/q10_priority1_by_previous_result.csv`. 247 rows; 212 flagged as fewer than 30 rows.
 
-| Neighborhood where the restaurant is located | prev_pass_no_p1 (no label yet) | Inspections (n) | pass_no_p1 (no label yet) = 0 (at least one Priority 1 violation) (n) | pass_no_p1 (no label yet) = 0 (at least one Priority 1 violation) (%) | Fewer than 30 rows |
+| Neighborhood where the restaurant is located | No Priority 1 violation at the previous inspection (1 = yes) | Inspections (n) | No Priority 1 violation (1 = yes, 0 = no) = 0 (at least one Priority 1 violation) (n) | No Priority 1 violation (1 = yes, 0 = no) = 0 (at least one Priority 1 violation) (%) | Fewer than 30 rows |
 |---|---|---|---|---|---|
 | (no neighborhood) | Previous 0 = at least one Priority 1 violation | 39 | 31 | 79.5 |  |
 | (no neighborhood) | Previous 1 = no Priority 1 violation | 24 | 10 | 41.7 | yes |
@@ -1020,41 +1020,41 @@ File: `output/tables/q10_priority1_by_previous_result.csv`. 247 rows; 212 flagge
 
 File: `output/tables/corr_matrix.csv`. 13 rows; 0 flagged as fewer than 30 rows.
 
-| Variable | Year the inspection was completed | month (no label yet) | Inspection score | pass_no_p1 (no label yet) | prev_score (no label yet) | prev_pass_no_p1 (no label yet) | n_violations (no label yet) | n_priority1 (no label yet) | n_priority2 (no label yet) | n_priority3 (no label yet) | same_day_pair (no label yet) | score_mismatch (no label yet) | low_inspection_id (no label yet) |
+| Variable | Year the inspection was completed | Month the inspection was completed | Inspection score | No Priority 1 violation (1 = yes, 0 = no) | Score at the previous routine inspection | No Priority 1 violation at the previous inspection (1 = yes) | Number of violations | Number of Priority 1 violations | Number of Priority 2 violations | Number of Priority 3 violations | Same-day inspection pair (flag) | Score differs from 100 minus violation points (flag) | Unusually low inspection ID (flag) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Year the inspection was completed | 1 | -0.06 | 0.06 | 0.05 | 0.05 | 0.02 | -0.08 | -0.04 | -0.07 | -0.07 | -0.02 | -0.03 | -0.05 |
-| month (no label yet) | -0.06 | 1 | -0.02 | -0.04 | -0.01 | -0.03 | 0.02 | 0.03 | 0.01 | 0.02 | -0.01 | -0.03 | 0 |
+| Month the inspection was completed | -0.06 | 1 | -0.02 | -0.04 | -0.01 | -0.03 | 0.02 | 0.03 | 0.01 | 0.02 | -0.01 | -0.03 | 0 |
 | Inspection score | 0.06 | -0.02 | 1 | 0.6 | 0.44 | 0.26 | -0.79 | -0.86 | -0.76 | -0.44 | 0 | -0.24 | 0.03 |
-| pass_no_p1 (no label yet) | 0.05 | -0.04 | 0.6 | 1 | 0.26 | 0.25 | -0.47 | -0.72 | -0.29 | -0.27 | 0 | 0.02 | 0.02 |
-| prev_score (no label yet) | 0.05 | -0.01 | 0.44 | 0.26 | 1 | 0.59 | -0.41 | -0.33 | -0.35 | -0.31 | -0.01 | -0.21 |  |
-| prev_pass_no_p1 (no label yet) | 0.02 | -0.03 | 0.26 | 0.25 | 0.59 | 1 | -0.27 | -0.26 | -0.21 | -0.19 | 0 | 0.03 |  |
-| n_violations (no label yet) | -0.08 | 0.02 | -0.79 | -0.47 | -0.41 | -0.27 | 1 | 0.68 | 0.76 | 0.87 | 0 | -0.01 | -0.01 |
-| n_priority1 (no label yet) | -0.04 | 0.03 | -0.86 | -0.72 | -0.33 | -0.26 | 0.68 | 1 | 0.45 | 0.39 | -0.01 | 0 | -0.03 |
-| n_priority2 (no label yet) | -0.07 | 0.01 | -0.76 | -0.29 | -0.35 | -0.21 | 0.76 | 0.45 | 1 | 0.43 | 0.01 | 0.02 | -0.01 |
-| n_priority3 (no label yet) | -0.07 | 0.02 | -0.44 | -0.27 | -0.31 | -0.19 | 0.87 | 0.39 | 0.43 | 1 | 0 | -0.03 | 0.01 |
-| same_day_pair (no label yet) | -0.02 | -0.01 | 0 | 0 | -0.01 | 0 | 0 | -0.01 | 0.01 | 0 | 1 | -0.01 | 0 |
-| score_mismatch (no label yet) | -0.03 | -0.03 | -0.24 | 0.02 | -0.21 | 0.03 | -0.01 | 0 | 0.02 | -0.03 | -0.01 | 1 | 0 |
-| low_inspection_id (no label yet) | -0.05 | 0 | 0.03 | 0.02 |  |  | -0.01 | -0.03 | -0.01 | 0.01 | 0 | 0 | 1 |
+| No Priority 1 violation (1 = yes, 0 = no) | 0.05 | -0.04 | 0.6 | 1 | 0.26 | 0.25 | -0.47 | -0.72 | -0.29 | -0.27 | 0 | 0.02 | 0.02 |
+| Score at the previous routine inspection | 0.05 | -0.01 | 0.44 | 0.26 | 1 | 0.59 | -0.41 | -0.33 | -0.35 | -0.31 | -0.01 | -0.21 |  |
+| No Priority 1 violation at the previous inspection (1 = yes) | 0.02 | -0.03 | 0.26 | 0.25 | 0.59 | 1 | -0.27 | -0.26 | -0.21 | -0.19 | 0 | 0.03 |  |
+| Number of violations | -0.08 | 0.02 | -0.79 | -0.47 | -0.41 | -0.27 | 1 | 0.68 | 0.76 | 0.87 | 0 | -0.01 | -0.01 |
+| Number of Priority 1 violations | -0.04 | 0.03 | -0.86 | -0.72 | -0.33 | -0.26 | 0.68 | 1 | 0.45 | 0.39 | -0.01 | 0 | -0.03 |
+| Number of Priority 2 violations | -0.07 | 0.01 | -0.76 | -0.29 | -0.35 | -0.21 | 0.76 | 0.45 | 1 | 0.43 | 0.01 | 0.02 | -0.01 |
+| Number of Priority 3 violations | -0.07 | 0.02 | -0.44 | -0.27 | -0.31 | -0.19 | 0.87 | 0.39 | 0.43 | 1 | 0 | -0.03 | 0.01 |
+| Same-day inspection pair (flag) | -0.02 | -0.01 | 0 | 0 | -0.01 | 0 | 0 | -0.01 | 0.01 | 0 | 1 | -0.01 | 0 |
+| Score differs from 100 minus violation points (flag) | -0.03 | -0.03 | -0.24 | 0.02 | -0.21 | 0.03 | -0.01 | 0 | 0.02 | -0.03 | -0.01 | 1 | 0 |
+| Unusually low inspection ID (flag) | -0.05 | 0 | 0.03 | 0.02 |  |  | -0.01 | -0.03 | -0.01 | 0.01 | 0 | 0 | 1 |
 
 ## Rows used for each correlation
 
 File: `output/tables/corr_rows_used.csv`. 13 rows; 0 flagged as fewer than 30 rows.
 
-| Variable | Year the inspection was completed | month (no label yet) | Inspection score | pass_no_p1 (no label yet) | prev_score (no label yet) | prev_pass_no_p1 (no label yet) | n_violations (no label yet) | n_priority1 (no label yet) | n_priority2 (no label yet) | n_priority3 (no label yet) | same_day_pair (no label yet) | score_mismatch (no label yet) | low_inspection_id (no label yet) |
+| Variable | Year the inspection was completed | Month the inspection was completed | Inspection score | No Priority 1 violation (1 = yes, 0 = no) | Score at the previous routine inspection | No Priority 1 violation at the previous inspection (1 = yes) | Number of violations | Number of Priority 1 violations | Number of Priority 2 violations | Number of Priority 3 violations | Same-day inspection pair (flag) | Score differs from 100 minus violation points (flag) | Unusually low inspection ID (flag) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Year the inspection was completed | 4663 | 4663 | 4663 | 4663 | 3108 | 3108 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 |
-| month (no label yet) | 4663 | 4663 | 4663 | 4663 | 3108 | 3108 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 |
+| Month the inspection was completed | 4663 | 4663 | 4663 | 4663 | 3108 | 3108 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 |
 | Inspection score | 4663 | 4663 | 4663 | 4663 | 3108 | 3108 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 |
-| pass_no_p1 (no label yet) | 4663 | 4663 | 4663 | 4663 | 3108 | 3108 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 |
-| prev_score (no label yet) | 3108 | 3108 | 3108 | 3108 | 3108 | 3108 | 3108 | 3108 | 3108 | 3108 | 3108 | 3108 | 3108 |
-| prev_pass_no_p1 (no label yet) | 3108 | 3108 | 3108 | 3108 | 3108 | 3108 | 3108 | 3108 | 3108 | 3108 | 3108 | 3108 | 3108 |
-| n_violations (no label yet) | 4663 | 4663 | 4663 | 4663 | 3108 | 3108 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 |
-| n_priority1 (no label yet) | 4663 | 4663 | 4663 | 4663 | 3108 | 3108 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 |
-| n_priority2 (no label yet) | 4663 | 4663 | 4663 | 4663 | 3108 | 3108 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 |
-| n_priority3 (no label yet) | 4663 | 4663 | 4663 | 4663 | 3108 | 3108 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 |
-| same_day_pair (no label yet) | 4663 | 4663 | 4663 | 4663 | 3108 | 3108 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 |
-| score_mismatch (no label yet) | 4663 | 4663 | 4663 | 4663 | 3108 | 3108 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 |
-| low_inspection_id (no label yet) | 4663 | 4663 | 4663 | 4663 | 3108 | 3108 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 |
+| No Priority 1 violation (1 = yes, 0 = no) | 4663 | 4663 | 4663 | 4663 | 3108 | 3108 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 |
+| Score at the previous routine inspection | 3108 | 3108 | 3108 | 3108 | 3108 | 3108 | 3108 | 3108 | 3108 | 3108 | 3108 | 3108 | 3108 |
+| No Priority 1 violation at the previous inspection (1 = yes) | 3108 | 3108 | 3108 | 3108 | 3108 | 3108 | 3108 | 3108 | 3108 | 3108 | 3108 | 3108 | 3108 |
+| Number of violations | 4663 | 4663 | 4663 | 4663 | 3108 | 3108 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 |
+| Number of Priority 1 violations | 4663 | 4663 | 4663 | 4663 | 3108 | 3108 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 |
+| Number of Priority 2 violations | 4663 | 4663 | 4663 | 4663 | 3108 | 3108 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 |
+| Number of Priority 3 violations | 4663 | 4663 | 4663 | 4663 | 3108 | 3108 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 |
+| Same-day inspection pair (flag) | 4663 | 4663 | 4663 | 4663 | 3108 | 3108 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 |
+| Score differs from 100 minus violation points (flag) | 4663 | 4663 | 4663 | 4663 | 3108 | 3108 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 |
+| Unusually low inspection ID (flag) | 4663 | 4663 | 4663 | 4663 | 3108 | 3108 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 | 4663 |
 
 ## Pairs with a correlation of 0.2 or more in absolute value, strongest first
 
@@ -1062,32 +1062,32 @@ File: `output/tables/corr_pairs_0.2_or_more.csv`. 29 rows; 0 flagged as fewer th
 
 | Rank (by absolute value) | Variable 1 | Variable 2 | Correlation | Rows used (n) |
 |---|---|---|---|---|
-| 1 | n_violations (no label yet) | n_priority3 (no label yet) | 0.87 | 4663 |
-| 2 | Inspection score | n_priority1 (no label yet) | -0.86 | 4663 |
-| 3 | Inspection score | n_violations (no label yet) | -0.79 | 4663 |
-| 4 | Inspection score | n_priority2 (no label yet) | -0.76 | 4663 |
-| 5 | n_violations (no label yet) | n_priority2 (no label yet) | 0.76 | 4663 |
-| 6 | pass_no_p1 (no label yet) | n_priority1 (no label yet) | -0.72 | 4663 |
-| 7 | n_violations (no label yet) | n_priority1 (no label yet) | 0.68 | 4663 |
-| 8 | Inspection score | pass_no_p1 (no label yet) | 0.6 | 4663 |
-| 9 | prev_score (no label yet) | prev_pass_no_p1 (no label yet) | 0.59 | 3108 |
-| 10 | pass_no_p1 (no label yet) | n_violations (no label yet) | -0.47 | 4663 |
-| 11 | n_priority1 (no label yet) | n_priority2 (no label yet) | 0.45 | 4663 |
-| 12 | Inspection score | prev_score (no label yet) | 0.44 | 3108 |
-| 13 | Inspection score | n_priority3 (no label yet) | -0.44 | 4663 |
-| 14 | n_priority2 (no label yet) | n_priority3 (no label yet) | 0.43 | 4663 |
-| 15 | prev_score (no label yet) | n_violations (no label yet) | -0.41 | 3108 |
-| 16 | n_priority1 (no label yet) | n_priority3 (no label yet) | 0.39 | 4663 |
-| 17 | prev_score (no label yet) | n_priority2 (no label yet) | -0.35 | 3108 |
-| 18 | prev_score (no label yet) | n_priority1 (no label yet) | -0.33 | 3108 |
-| 19 | prev_score (no label yet) | n_priority3 (no label yet) | -0.31 | 3108 |
-| 20 | pass_no_p1 (no label yet) | n_priority2 (no label yet) | -0.29 | 4663 |
-| 21 | pass_no_p1 (no label yet) | n_priority3 (no label yet) | -0.27 | 4663 |
-| 22 | prev_pass_no_p1 (no label yet) | n_violations (no label yet) | -0.27 | 3108 |
-| 23 | prev_pass_no_p1 (no label yet) | n_priority1 (no label yet) | -0.26 | 3108 |
-| 24 | Inspection score | prev_pass_no_p1 (no label yet) | 0.26 | 3108 |
-| 25 | pass_no_p1 (no label yet) | prev_score (no label yet) | 0.26 | 3108 |
-| 26 | pass_no_p1 (no label yet) | prev_pass_no_p1 (no label yet) | 0.25 | 3108 |
-| 27 | Inspection score | score_mismatch (no label yet) | -0.24 | 4663 |
-| 28 | prev_pass_no_p1 (no label yet) | n_priority2 (no label yet) | -0.21 | 3108 |
-| 29 | prev_score (no label yet) | score_mismatch (no label yet) | -0.21 | 3108 |
+| 1 | Number of violations | Number of Priority 3 violations | 0.87 | 4663 |
+| 2 | Inspection score | Number of Priority 1 violations | -0.86 | 4663 |
+| 3 | Inspection score | Number of violations | -0.79 | 4663 |
+| 4 | Inspection score | Number of Priority 2 violations | -0.76 | 4663 |
+| 5 | Number of violations | Number of Priority 2 violations | 0.76 | 4663 |
+| 6 | No Priority 1 violation (1 = yes, 0 = no) | Number of Priority 1 violations | -0.72 | 4663 |
+| 7 | Number of violations | Number of Priority 1 violations | 0.68 | 4663 |
+| 8 | Inspection score | No Priority 1 violation (1 = yes, 0 = no) | 0.6 | 4663 |
+| 9 | Score at the previous routine inspection | No Priority 1 violation at the previous inspection (1 = yes) | 0.59 | 3108 |
+| 10 | No Priority 1 violation (1 = yes, 0 = no) | Number of violations | -0.47 | 4663 |
+| 11 | Number of Priority 1 violations | Number of Priority 2 violations | 0.45 | 4663 |
+| 12 | Inspection score | Score at the previous routine inspection | 0.44 | 3108 |
+| 13 | Inspection score | Number of Priority 3 violations | -0.44 | 4663 |
+| 14 | Number of Priority 2 violations | Number of Priority 3 violations | 0.43 | 4663 |
+| 15 | Score at the previous routine inspection | Number of violations | -0.41 | 3108 |
+| 16 | Number of Priority 1 violations | Number of Priority 3 violations | 0.39 | 4663 |
+| 17 | Score at the previous routine inspection | Number of Priority 2 violations | -0.35 | 3108 |
+| 18 | Score at the previous routine inspection | Number of Priority 1 violations | -0.33 | 3108 |
+| 19 | Score at the previous routine inspection | Number of Priority 3 violations | -0.31 | 3108 |
+| 20 | No Priority 1 violation (1 = yes, 0 = no) | Number of Priority 2 violations | -0.29 | 4663 |
+| 21 | No Priority 1 violation (1 = yes, 0 = no) | Number of Priority 3 violations | -0.27 | 4663 |
+| 22 | No Priority 1 violation at the previous inspection (1 = yes) | Number of violations | -0.27 | 3108 |
+| 23 | No Priority 1 violation at the previous inspection (1 = yes) | Number of Priority 1 violations | -0.26 | 3108 |
+| 24 | Inspection score | No Priority 1 violation at the previous inspection (1 = yes) | 0.26 | 3108 |
+| 25 | No Priority 1 violation (1 = yes, 0 = no) | Score at the previous routine inspection | 0.26 | 3108 |
+| 26 | No Priority 1 violation (1 = yes, 0 = no) | No Priority 1 violation at the previous inspection (1 = yes) | 0.25 | 3108 |
+| 27 | Inspection score | Score differs from 100 minus violation points (flag) | -0.24 | 4663 |
+| 28 | No Priority 1 violation at the previous inspection (1 = yes) | Number of Priority 2 violations | -0.21 | 3108 |
+| 29 | Score at the previous routine inspection | Score differs from 100 minus violation points (flag) | -0.21 | 3108 |

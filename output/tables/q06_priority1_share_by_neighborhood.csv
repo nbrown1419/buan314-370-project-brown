@@ -1,4 +1,4 @@
-Rank (by share),Neighborhood where the restaurant is located,Inspections (n),pass_no_p1 (no label yet) = 0 (at least one Priority 1 violation) (n),pass_no_p1 (no label yet) = 0 (at least one Priority 1 violation) (%),Fewer than 30 rows
+Rank (by share),Neighborhood where the restaurant is located,Inspections (n),"No Priority 1 violation (1 = yes, 0 = no) = 0 (at least one Priority 1 violation) (n)","No Priority 1 violation (1 = yes, 0 = no) = 0 (at least one Priority 1 violation) (%)",Fewer than 30 rows
 1,Lind - Bohanon,12,12,100,yes
 2,Folwell,8,8,100,yes
 3,Camden Industrial,5,5,100,yes
